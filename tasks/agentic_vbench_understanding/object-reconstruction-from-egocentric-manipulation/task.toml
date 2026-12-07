@@ -28,3 +28,6 @@ timeout_sec = 3600.0
 [steps.verifier]
 # Point-cloud alignment + F-score for three meshes.
 timeout_sec = 600.0
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]

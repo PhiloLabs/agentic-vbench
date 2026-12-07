@@ -218,7 +218,8 @@ def main():
     result = score(args.output_mp4, args.output_json, args.original,
                    args.gt_swap_json)
     args.reward_json.parent.mkdir(parents=True, exist_ok=True)
-    args.reward_json.write_text(json.dumps(result, indent=2))
+    args.reward_json.with_name("details.json").write_text(json.dumps(result, indent=2))
+    args.reward_json.write_text(json.dumps({"reward": round(result["reward"], 6)}))
     args.reward_txt.write_text(f"{result['reward']:.6f}\n")
     print(json.dumps(result, indent=2))
     return 0

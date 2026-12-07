@@ -137,7 +137,8 @@ def main():
                    "+ w*weapon-F1 over aligned kills, w=0.15 when the GT has kills else 0 "
                    "(so the oracle = 1.0 for any render)" % TIME_TOL}
     a.reward_json.parent.mkdir(parents=True, exist_ok=True)
-    a.reward_json.write_text(json.dumps({"reward": round(reward,4), "details": det}, indent=2))
+    a.reward_json.with_name("details.json").write_text(json.dumps({"reward": round(reward,4), "details": det}, indent=2))
+    a.reward_json.write_text(json.dumps({"reward": round(reward,4)}, indent=2))
     a.reward_txt.write_text(f"{round(reward,4)}\n")
 
 if __name__ == "__main__": main()

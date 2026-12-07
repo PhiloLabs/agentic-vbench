@@ -197,12 +197,7 @@ def main() -> None:
     args.reward_json.parent.mkdir(parents=True, exist_ok=True)
     args.reward_json.write_text(
         json.dumps(
-            {
-                "reward": round(reward, 4),
-                "precision": round(precision, 4),
-                "recall": round(recall, 4),
-                "exact_iou": round(reward, 4),
-            },
+            {"reward": round(reward, 4)},
             indent=2,
         )
         + "\n",

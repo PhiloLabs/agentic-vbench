@@ -268,8 +268,11 @@ def main() -> None:
     result["details"]["reason"] = reason
     args.reward_json.parent.mkdir(parents=True, exist_ok=True)
     args.reward_txt.parent.mkdir(parents=True, exist_ok=True)
-    args.reward_json.write_text(
+    args.reward_json.with_name("details.json").write_text(
         json.dumps(result, indent=2) + "\n", encoding="utf-8"
+    )
+    args.reward_json.write_text(
+        json.dumps({"reward": result["reward"]}, indent=2) + "\n", encoding="utf-8"
     )
     args.reward_txt.write_text(f"{result['reward']}\n", encoding="utf-8")
 

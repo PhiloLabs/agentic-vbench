@@ -239,10 +239,11 @@ def main():
     )
     details["reason"] = reason
     args.reward_json.parent.mkdir(parents=True, exist_ok=True)
-    args.reward_json.write_text(
+    args.reward_json.with_name("details.json").write_text(
         json.dumps({"reward": round(reward, 6), "details": details}, indent=2)
         + "\n"
     )
+    args.reward_json.write_text(json.dumps({"reward": round(reward, 6)}, indent=2) + "\n")
     args.reward_txt.write_text(f"{round(reward, 6)}\n")
 
 

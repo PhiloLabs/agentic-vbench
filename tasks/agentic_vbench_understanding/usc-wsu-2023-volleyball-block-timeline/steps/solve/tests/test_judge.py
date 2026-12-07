@@ -29,7 +29,7 @@ def run_judge(events):
     subprocess.run([sys.executable, str(JUDGE), "--solution", str(sol),
                     "--reward-json", str(d / "r.json"), "--reward-txt", str(d / "t.txt")],
                    check=True, capture_output=True)
-    return json.loads((d / "r.json").read_text())
+    return json.loads((d / "details.json").read_text())
 
 
 def details(events):

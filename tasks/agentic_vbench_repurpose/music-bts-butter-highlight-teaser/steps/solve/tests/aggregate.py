@@ -1,8 +1,8 @@
 """Aggregate per-pillar judge JSONs into a Harbor-compliant reward.json.
 
-Harbor parses reward.json as `dict[str, float|int]` — flat only, no nested
-dicts, no string values. The rich per-pillar breakdown is written to a
-side artifact for forensics.
+Harbor parses reward.json as `dict[str, float|int]` and treats every key as a
+reward, so it holds only `reward`. The flat per-pillar numbers go to
+details.json next to it, and the rich breakdown to a side artifact.
 """
 import json
 import sys
@@ -29,13 +29,13 @@ def main():
 
     reward = max(0.0, min(1.0, total / ceiling)) if ceiling > 0 else 0.0
 
-    # Flat reward.json — strict Harbor schema (float/int values only).
     flat = {"reward": reward, "raw": total, "ceiling": ceiling}
     for pname, pdata in pillars.items():
         flat[f"{pname}_total"] = pdata["total"]
         flat[f"{pname}_max"] = pdata["max"]
     reward_path.parent.mkdir(parents=True, exist_ok=True)
-    reward_path.write_text(json.dumps(flat, indent=2))
+    reward_path.with_name("details.json").write_text(json.dumps(flat, indent=2))
+    reward_path.write_text(json.dumps({"reward": reward}, indent=2))
 
     # Rich breakdown for humans / debugging.
     if breakdown_path is not None:

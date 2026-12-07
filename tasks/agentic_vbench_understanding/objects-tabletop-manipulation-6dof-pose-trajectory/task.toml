@@ -30,3 +30,6 @@ timeout_sec = 3600.0
 
 [steps.verifier]
 timeout_sec = 600.0
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]

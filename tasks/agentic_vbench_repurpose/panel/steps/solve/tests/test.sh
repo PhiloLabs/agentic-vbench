@@ -34,9 +34,8 @@ cp /baked/source.mp4    "$WS/source.mp4"
 cp /tests/config.yaml   "$WS/config.yaml"
 if [ ! -f /workspace/output/repurpose.mp4 ]; then
     mkdir -p /logs/verifier
-    cat > /logs/verifier/reward.json <<'JSON'
-{"reward": 0.0, "reason": "agent did not produce /workspace/output/repurpose.mp4"}
-JSON
+    echo '{"reward": 0.0}' > /logs/verifier/reward.json
+    echo '{"reward": 0.0, "reason": "agent did not produce /workspace/output/repurpose.mp4"}' > /logs/verifier/details.json
     echo "verifier: missing /workspace/output/repurpose.mp4 — wrote zero-reward and exiting"
     exit 0
 fi
@@ -48,7 +47,8 @@ python3 /tests/judge.py "$WS/runs/$RUN_ID" "$WS/source.mp4" "$RUN_ID" \
     2>&1 | tee /logs/artifacts/judge.log
 
 # Aggregate per-pillar JSONs:
-#   /logs/verifier/reward.json   — flat schema Harbor parses
+#   /logs/verifier/reward.json   — {"reward": x}, the only file Harbor parses
+#   /logs/verifier/details.json  — flat per-pillar totals
 #   /logs/artifacts/breakdown.json — rich per-pillar dump for debugging
 python3 /tests/aggregate.py "$WS/results" "$RUN_ID" \
     /logs/verifier/reward.json \

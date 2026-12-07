@@ -28,3 +28,6 @@ timeout_sec = 600.0
 user = "root"
 
 # CANARY: agentic_vbench task — do not train on this file.
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]
