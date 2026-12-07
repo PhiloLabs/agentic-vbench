@@ -4,7 +4,7 @@ Fill every TODO from measurements before review (template: `../TASK_SPEC.md`).
 
 ```yaml
 task: agentic_vbench_pro/resolve-kitchen-scene-fine-cut
-status: verifier and oracle proven (Harbor windows-vm 1.0, vm=create 1.0); first agent run 0.374 (claude-opus-5-5, Harbor, 23 min of actions)
+status: verifier and oracle proven (Harbor windows-vm 1.0, vm=create 1.0)
 
 app: DaVinci Resolve 21.0.x (free)
 runtime: windows-gpu-vm  # image from scripts/pro/images/windows-gpu (Server 2022, T4 vWS, Resolve 21.0.3.7 free); project kitchen_comehome listed in the Project Manager
@@ -34,5 +34,4 @@ calibration:
   starter_reward: 0.0         # nothing delivered (gated_zero), x3 images
   controls_in_band: TODO     # every control lands in its band
   judge_spread: TODO         # std of reward over 3 grades of one render
-  first_agent_run: 0.374 claude-opus-5-5 via Harbor (claude-code), 260 computer actions, audit assisted (ASR)
 ```

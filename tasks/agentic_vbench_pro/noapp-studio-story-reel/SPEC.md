@@ -4,7 +4,7 @@ Fill every TODO from measurements before review (template: `../TASK_SPEC.md`).
 
 ```yaml
 task: agentic_vbench_pro/noapp-studio-story-reel
-status: v3.5 verifier proven offline (./avb grade, docker, no judge key); first agent run 0.2926
+status: v3.5 verifier proven offline (./avb grade, docker, no judge key)
 
 app: none (shell, ffmpeg, any CLI)
 runtime: linux-container

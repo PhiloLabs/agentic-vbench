@@ -12,7 +12,7 @@ runtime = "windows-gpu-vm (cloud) | local-desktop"
 default_env = "windows-vm"
 judge = "gemini-4-hydrogen"
 source = "philo-labs/agentic-vbench-pro (task=resolve-dinner-scene-cut)"
-status = "verifier and oracle proven (Harbor windows-vm 1.0); first agent run 0.3064 (claude-opus-5-5, Harbor, 30 min of actions)"
+status = "verifier and oracle proven (Harbor windows-vm 1.0)"
 
 [environment]
 os = "linux"

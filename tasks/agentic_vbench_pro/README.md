@@ -91,16 +91,16 @@ Runtime and grader contract: [`docs/PRO_RUNTIME.md`](../../docs/PRO_RUNTIME.md).
 
 ## Calibration
 
-Graded through `./avb grade`. The full table for each task is in its `SPEC.md`; measured agent runs are in
-`calibration/scores.md`.
+Graded through `./avb grade`. The full table for each task is in its `SPEC.md`. For model scores, see the
+[leaderboard](https://agenticvbench.com/leaderboard).
 
-| task | reference | starter / empty | control renders in band | first Claude Code run (claude-opus-5-5) |
-|---|---|---|---|---|
-| Kdenlive | 1.0 | 0 / 0 | 33/33 | 0.2421 |
-| no-app | 0.9891 | – / 0 | 22/22 + 11/11 probe fixtures | 0.2926 |
-| Premiere | 1.0 | 0 / 0 | 52/52 | — |
-| Resolve dinner | 1.0 (×3) | – / 0 | 18/19 | — |
-| Resolve kitchen | 1.0 (×3) | 0 / 0 | 50/54 | — |
+| task | reference | starter / empty | control renders in band |
+|---|---|---|---|
+| Kdenlive | 1.0 | 0 / 0 | 33/33 |
+| no-app | 0.9891 | – / 0 | 22/22 + 11/11 probe fixtures |
+| Premiere | 1.0 | 0 / 0 | 52/52 |
+| Resolve dinner | 1.0 (×3) | – / 0 | 18/19 |
+| Resolve kitchen | 1.0 (×3) | 0 / 0 | 50/54 |
 
 ## Disclosures
 
@@ -124,10 +124,9 @@ tasks/agentic_vbench_pro/<task>/
 ├── SPEC.md                         # spec card: app, budget, verifier, calibration, disclosures
 ├── task.toml                       # Harbor 0.28 schema; separate verifier
 ├── environment/                    # agent image (Linux tasks) or operator image (desktop tasks)
-├── steps/solve/
-│   ├── instruction.md              # the brief and the exact deliverables
-│   ├── workdir/setup.sh            # Linux tasks: copy materials into the workspace, start the desktop
-│   ├── tests/                      # grader image (Dockerfile, materials.json) + test.sh
-│   └── solution/solve.sh           # oracle: writes the reference deliverables
-└── calibration/scores.md           # measured runs, public model names only
+└── steps/solve/
+    ├── instruction.md              # the brief and the exact deliverables
+    ├── workdir/setup.sh            # Linux tasks: copy materials into the workspace, start the desktop
+    ├── tests/                      # grader image (Dockerfile, materials.json) + test.sh
+    └── solution/solve.sh           # oracle: writes the reference deliverables
 ```
