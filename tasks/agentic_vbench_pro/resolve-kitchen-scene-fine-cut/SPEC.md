@@ -4,7 +4,7 @@ Fill every TODO from measurements before review (template: `../TASK_SPEC.md`).
 
 ```yaml
 task: agentic_vbench_pro/resolve-kitchen-scene-fine-cut
-status: verifier and oracle proven (Harbor windows-vm 1.0, vm=create 1.0)
+status: verifier and oracle proven (Harbor windows-vm 1.0, fresh cloud VM 1.0)
 
 app: DaVinci Resolve 21.0.x (free)
 runtime: windows-gpu-vm  # image from scripts/pro/images/windows-gpu (Server 2022, T4 vWS, Resolve 21.0.3.7 free); project kitchen_comehome listed in the Project Manager
@@ -30,7 +30,7 @@ verifier:
   reward: TODO  # how checks and judge combine into reward.json "reward"
 
 calibration:
-  oracle_reward: 1.0          # ./avb run -a oracle -e windows-vm (attach, and vm=create from the Mac); reference through the VM path 1.0 (P2 0.998) x3 images
+  oracle_reward: 1.0          # ./avb run -a oracle -e windows-vm (an existing VM, and a fresh cloud VM per trial); reference through the VM path 1.0 (P2 0.998) x3 images
   starter_reward: 0.0         # nothing delivered (gated_zero), x3 images
   controls_in_band: TODO     # every control lands in its band
   judge_spread: TODO         # std of reward over 3 grades of one render

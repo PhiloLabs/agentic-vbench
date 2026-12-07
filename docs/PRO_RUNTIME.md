@@ -18,7 +18,7 @@ can import the support code below by path.
 | kind | tasks | `-e` | agent runs in | app runs on |
 |---|---|---|---|---|
 | Linux | Kdenlive, no-app | `docker`, `modal`, any Harbor executor | the task container | the task container (Kdenlive on Xvfb) |
-| desktop, cloud | Resolve | `windows-vm` | operator container | Windows GPU VM |
+| desktop, Windows GPU machine | Resolve | `windows-vm` | operator container | a Windows GPU VM or PC |
 | desktop, local | Premiere, and any app installed locally | `local-desktop` | operator container on local Docker | the user's machine |
 
 In all three, the verifier is **separate**: Harbor builds it from
@@ -48,11 +48,12 @@ The app reset is part of `stage` in both implementations (`Desktop.reset` is a n
 
 Implementations:
 
-- `WindowsGpuVM` (`windows_vm.py`, `-e windows-vm`): GCE, in gcloud's current project. `vm=attach` (default) uses a VM
-  you made from the image: `--ek vm_name=<vm> [--ek gce_zone=<zone>]`, or `--ek vm_host=<address>` without gcloud;
-  `vm=create` makes a fresh one from the `avb-pro-windows-gpu` image family (or `vm_image`, `vm_image_project`) and deletes
-  it at stop (`vm_on_stop=stop` keeps it, stopped). Missing options give a usage error before anything starts.
-  Use `container=docker`: the gate is reached through an ssh tunnel on the Harbor host, which a Modal container cannot reach.
+- `WindowsGpuVM` (`windows_vm.py`, `-e windows-vm`): a Windows GPU machine set up with `scripts/pro/images/windows-gpu/`
+  (any cloud VM or PC), reached over ssh: `--ek vm_host=<address> [--ek ssh_key=<key>]`. Used as it is and left running.
+  Missing options give a usage error before anything starts. Use `container=docker`: the gate is reached through an ssh
+  tunnel on the Harbor host, which a Modal container cannot reach.
+- Optional cloud providers subclass it to create the machine per trial: `GceWindowsVM` (`scripts/pro/providers/gce/`,
+  `-e gce-windows-vm`) makes a fresh GCE VM from its image and deletes it at stop.
 - `LocalDesktop` (`local_desktop.py`, `-e local-desktop`): the user's machine,
   any OS with the app installed and signed in. The gate runs on the host and
   listens on this host only (127.0.0.1 on macOS / Windows, reached from the
@@ -68,10 +69,10 @@ Implementations:
 
 ## Windows GPU image
 
-`scripts/pro/images/windows-gpu/build_gce.sh`: a builder VM from licence-included Windows Server 2022 (default; a
-bring-your-own-licence Windows 10/11 image with `--base image:...`) on `n1-standard-8` + T4 virtual-workstation GPU runs the
-`setup/` steps on the VM itself and saves image family `avb-pro-windows-gpu`. Resolve comes from your own installer
-(checked against the pinned SHA256; never redistributed). Proven from scratch; see `docs/PRO_WINDOWS.md`.
+`scripts/pro/images/windows-gpu/`: `bootstrap.ps1` (ssh + the desktop user) and `setup.ps1` (the `setup/` steps) on any
+Windows 10/11 or Server 2022 machine with an NVIDIA GPU. Resolve comes from your own installer (checked against the pinned
+SHA256; never redistributed). `scripts/pro/providers/gce/build_image.sh` runs the same steps on a GCE builder and saves an
+image; proven from scratch. See `docs/PRO_WINDOWS.md`.
 
 ## Materials and the HF token
 

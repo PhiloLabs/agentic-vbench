@@ -76,6 +76,8 @@ PRO_SUPPORT = REPO / "scripts" / "pro"
 CUSTOM_ENVS = {
     "windows-vm":    "avb_pro.envs.windows_vm:WindowsGpuVM",
     "local-desktop": "avb_pro.envs.local_desktop:LocalDesktop",
+    # optional cloud provider (scripts/pro/providers/gce/): a fresh GCE VM per trial
+    "gce-windows-vm": "providers.gce.windows_vm:GceWindowsVM",
 }
 EXECUTORS = ["docker", "modal", *CUSTOM_ENVS]
 MODAL_HF = "avb_pro.envs.modal_hf:ModalHF"

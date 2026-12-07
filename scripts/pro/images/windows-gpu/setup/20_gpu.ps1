@@ -1,13 +1,27 @@
-# 20_gpu.ps1 -- NVIDIA GRID driver (needed for the vWS GPU types: full-resolution desktop + GPU decode/render in Resolve).
-# Silent install; the caller reboots afterwards.
+# 20_gpu.ps1 [-Driver <NVIDIA driver installer: path|https URL> [-Sha256 <hex>]]
+# The NVIDIA driver Resolve needs (GPU decode/render, a full-resolution desktop). Without -Driver an NVIDIA driver that is
+# already installed is kept (a PC, or a cloud image that ships one). With -Driver that installer runs silently (-clean), e.g.
+# your cloud's driver for its virtual-workstation GPU types; the caller reboots afterwards.
+param([string]$Driver = '', [string]$Sha256 = '')
 . "$PSScriptRoot\lib.ps1"
 $have = Get-CimInstance Win32_VideoController | ? { $_.Name -match 'NVIDIA' }
-# skip only when WE installed this driver: a base image's own copy of the same version (another project's settings) gave a
+$show = { (Get-CimInstance Win32_VideoController | % { $_.Name + ' ' + $_.DriverVersion }) -join '; ' }
+if (-not $Driver) {
+  if ($have) { "GPU-OK existing driver: $(& $show)"; exit 0 }
+  throw "no NVIDIA driver found (adapters: $(& $show)). Install your GPU's NVIDIA driver, or pass -GpuDriver <installer> to setup.ps1"
+}
+# skip only when WE installed this same driver: a base image's own copy of the same version (other settings) gave a
 # 1366x768 maximum desktop on Windows 10, a clean install of the same package gives 1920x1200
-if ((Test-Path "$AV\gpu_driver.txt") -and $have -and ($have.DriverVersion -replace '\.', '') -match '158216$') { "GPU-OK already $($have.Name) $($have.DriverVersion)"; exit 0 }
-$exe = Get-Pinned $PINS.grid.url $PINS.grid.sha
-# the NVIDIA package forwards its switches to the bundled setup.exe: -s silent, -noreboot (the build reboots), -clean
+$mark = "$AV\gpu_driver.txt"
+if ($have -and (Test-Path $mark) -and ((Get-Content $mark -Raw) -match [regex]::Escape($Driver))) { "GPU-OK already $(& $show)"; exit 0 }
+$exe = if (Test-Path -LiteralPath $Driver) { $Driver } else {
+  if (-not $Sha256) { throw '-GpuDriverSha256 is required for a downloaded driver' }
+  Get-Pinned $Driver $Sha256.ToLower()
+}
+if ($Sha256 -and (Get-Sha256 $exe) -ne $Sha256.ToLower()) { throw "GPU driver sha256 mismatch: $exe" }
+# NVIDIA packages forward their switches to the bundled setup.exe: -s silent, -noreboot (the build reboots), -clean
 $p = Start-Process -FilePath $exe -ArgumentList '-s', '-noreboot', '-noeula', '-clean' -Wait -PassThru
 "nvidia setup rc=$($p.ExitCode)"
-if ($p.ExitCode -eq 0) { Set-Content "$AV\gpu_driver.txt" "582.16 clean install $(Get-Date -f s)" -Encoding ascii }
-"GPU-INSTALLED (reboot required) adapters: $((Get-CimInstance Win32_VideoController | % { $_.Name + ' ' + $_.DriverVersion }) -join '; ')"
+if ($p.ExitCode -ne 0) { throw "NVIDIA driver setup exited $($p.ExitCode)" }
+Set-Content $mark "$Driver clean install $(Get-Date -f s)" -Encoding ascii
+"GPU-INSTALLED (reboot required) adapters: $(& $show)"

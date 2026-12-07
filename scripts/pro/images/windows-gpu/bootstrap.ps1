@@ -1,14 +1,14 @@
-# bootstrap.ps1 -- GCE windows-startup-script-ps1 for builder and runner VMs (runs as SYSTEM at every boot).
-# - OpenSSH server (key only) for the local admin account "avbp"; the public key comes from the instance metadata
-#   attribute "avbp-ssh-pubkey" (yours; nothing is baked into the image).
-# - On first boot creates "avbp" (Administrators) with a random password that is never printed. setup\10_base.ps1 later
-#   stores it as the LSA autologon secret so the desktop session starts unattended.
-# - Extends C: into free space at the end of the boot disk when possible.
+# bootstrap.ps1 [<ssh public key, or a .pub file>] -- first step on a Windows machine for the app tasks (run elevated; safe to
+# run again, e.g. at every boot from a cloud VM's startup script).
+# - OpenSSH server (key only) for the local admin account "avbp", with your public key.
+# - On first run creates "avbp" (Administrators) with a random password that is never printed. setup\10_base.ps1 later
+#   stores it as the LSA autologon secret so the desktop session starts unattended. Use a dedicated machine or VM.
+# - Extends C: into free space at the end of the disk when possible.
+# A cloud provider can set $PubKey before this script instead of passing the key (see scripts/pro/providers/).
 $ErrorActionPreference = 'Continue'
 $U = 'avbp'
-function Meta($k) {
-  try { (Invoke-RestMethod -Headers @{ 'Metadata-Flavor' = 'Google' } -TimeoutSec 5 -Uri "http://metadata.google.internal/computeMetadata/v1/instance/attributes/$k").ToString() } catch { '' }
-}
+if (-not (Get-Variable PubKey -ea 0) -or -not $PubKey) { $PubKey = if ($args.Count) { "$($args[0])" } else { '' } }
+if ($PubKey -and (Test-Path -LiteralPath $PubKey -ea 0)) { $PubKey = Get-Content -Raw -LiteralPath $PubKey }
 New-Item -ItemType Directory -Force C:\ProgramData\avbp | Out-Null
 icacls C:\ProgramData\avbp /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' | Out-Null
 if (-not (Get-LocalUser $U -ea 0)) {
@@ -32,9 +32,8 @@ if (-not (Get-Service sshd -ea 0)) {
   Expand-Archive $z 'C:\Program Files' -Force
   & 'C:\Program Files\OpenSSH-Win64\install-sshd.ps1'
 }
-$key = Meta 'avbp-ssh-pubkey'
-if ($key) {
-  Set-Content -Path C:\ProgramData\ssh\administrators_authorized_keys -Value $key.Trim() -Encoding ascii
+if ($PubKey) {
+  Set-Content -Path C:\ProgramData\ssh\administrators_authorized_keys -Value $PubKey.Trim() -Encoding ascii
   icacls C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant '*S-1-5-32-544:F' /grant '*S-1-5-18:F' | Out-Null
 }
 $cfg = 'C:\ProgramData\ssh\sshd_config'

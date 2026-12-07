@@ -1,4 +1,4 @@
-# 40_resolve.ps1 -Installer <path|https URL|gs://...> [-Sha256 <hex>]
+# 40_resolve.ps1 -Installer <path|https URL> [-Sha256 <hex>]
 # DaVinci Resolve (free) from YOUR copy of Blackmagic Design's installer (get it with get_resolve.py, or download it from
 # blackmagicdesign.com yourself). It is never bundled or redistributed. The SHA256 must match the pinned 21.0.3 build unless
 # you pass -Sha256 for another build (then re-validate the tasks: docs/PRO_WINDOWS.md).

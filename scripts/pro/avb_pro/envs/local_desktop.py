@@ -35,7 +35,7 @@ import time
 from avb_pro.envs.desktop import Desktop, DesktopEnvironment, DesktopHandle, DesktopOptions
 from avb_pro.envs.package import package_dir
 from avb_pro.envs.ssh_desktop import SshDesktop, docker_host_addr
-from avb_pro.standalone.gce_run import VM
+from avb_pro.sshhost import SshHost
 
 APPHOST = Path(__file__).resolve().parent.parent / "apphost"
 REQS = APPHOST.parents[1] / "images" / "windows-gpu" / "setup" / "requirements-win.txt"
@@ -108,8 +108,7 @@ class LocalDesktop(DesktopEnvironment):
         o = self.options
         if o.ssh:
             user, host = o.ssh.split("@", 1)
-            vm = VM(host, "", os.path.expanduser(o.ssh_key), user=user, port=o.ssh_port, known_hosts=True)
-            vm.ip = host
+            vm = SshHost(host, os.path.expanduser(o.ssh_key), user=user, port=o.ssh_port, known_hosts=True)
             root = o.remote_root.rstrip("\\")
             return SshDesktop(vm, py=o.remote_python, apphost=root + r"\runtime\apphost", root=root, desktop_user=user, sandbox=False,
                               local_port=o.desktop_port, start_cu=o.cu_port, materials=o.materials, desktop_url=o.desktop_url,

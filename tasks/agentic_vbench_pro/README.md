@@ -82,9 +82,10 @@ started; only the judged tasks call Gemini.
 
 ## 5. Desktop tasks: Resolve and Premiere
 
-- **Resolve, cloud.** The agent's container drives Resolve on a Windows GPU VM over a computer-use MCP and a shell:
-  `./avb run resolve-dinner-scene-cut -a claude-code -m <model> -e windows-vm --ek vm=create --ek gce_zone=<zone>`.
-  You build the Windows image once from your own Resolve installer (`scripts/pro/images/windows-gpu/`).
+- **Resolve.** The agent's container drives Resolve on a Windows GPU machine (a VM on any cloud, or a dedicated PC) over a
+  computer-use MCP and a shell: `./avb run resolve-dinner-scene-cut -a claude-code -m <model> -e windows-vm --ek vm_host=<address>`.
+  You set the machine up once from your own Resolve installer (`scripts/pro/images/windows-gpu/`, `docs/PRO_WINDOWS.md`).
+  Optional: `scripts/pro/providers/gce/` creates a fresh Google Compute Engine VM per trial.
 - **Premiere, or any app on your own machine.** `-e local-desktop`, or
   `scripts/pro/avb_pro/standalone/local_run.py`. The run takes over the desktop and resets the app's local projects,
   so use a dedicated machine or user account.
