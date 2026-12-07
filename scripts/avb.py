@@ -3,7 +3,7 @@
 
 Thin discoverability + ergonomics layer over the Harbor harness.
 Sandbox execution and scoring still happen through `harbor run` /
-`harbor check`; this CLI just lists tasks, knows the env-var
+`harbor lint`; this CLI just lists tasks, knows the env-var
 requirements per family, and aggregates per-trial rewards.
 
 Usage:
@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -59,11 +60,13 @@ FAMILY_VERIFIER_ENV = {
     "agentic_vbench_pro":       ["GEMINI_API_KEY"],
 }
 
-# Families pinned to a different Harbor than the one `scripts/install-harbor.sh`
-# puts on PATH. They run through `uvx`, so both versions coexist.
-FAMILY_HARBOR = {
-    "agentic_vbench_pro": "0.28.0",
-}
+# Every family runs on the Harbor pinned in scripts/install-harbor.sh, through `uvx` so the
+# version does not depend on what is on PATH.
+HARBOR_VERSION = re.search(r'^HARBOR_VERSION="([^"]+)"', (REPO / "scripts" / "install-harbor.sh").read_text(),
+                           re.M).group(1)
+HARBOR = ["uvx", "--from", f"harbor[modal]=={HARBOR_VERSION}", "harbor"]
+
+PRO = "agentic_vbench_pro"
 
 # Support code Harbor imports by path for the pro family (custom environments,
 # the grade-only agent). See docs/PRO_RUNTIME.md.
@@ -81,16 +84,7 @@ DOCKER_HF = "avb_pro.envs.docker_hf:DockerHF"
 SUBMISSION_AGENT = "avb_pro.agents.submission:Submission"
 
 
-def _harbor(fam: str) -> list[str]:
-    ver = FAMILY_HARBOR.get(fam)
-    if ver is None:
-        return ["harbor"]
-    return ["uvx", "--from", f"harbor[modal]=={ver}", "harbor"]
-
-
-def _harbor_env(fam: str) -> dict[str, str] | None:
-    if fam not in FAMILY_HARBOR:
-        return None
+def _harbor_env() -> dict[str, str]:
     env = dict(os.environ)
     env["PYTHONPATH"] = os.pathsep.join(
         p for p in (str(PRO_SUPPORT), env.get("PYTHONPATH")) if p)
@@ -124,9 +118,9 @@ def _verifier_env_args(fam: str, cfg: dict, allow_missing: bool = False) -> list
     for key in FAMILY_VERIFIER_ENV.get(fam, []):
         if os.environ.get(key):
             args += ["--ve", f"{key}={os.environ[key]}"]
-        elif fam in FAMILY_HARBOR and judge == "none":
+        elif fam == PRO and judge == "none":
             continue
-        elif fam in FAMILY_HARBOR and not allow_missing:
+        elif fam == PRO and not allow_missing:
             print(f"error: {cfg.get('task', {}).get('name', 'this task')} is graded with the {judge or 'LLM'} judge, "
                   f"which needs {key}; set it, or pass --allow-no-judge-key to grade only what needs no new judge call "
                   f"(anything else then reports gradeable 0)", file=sys.stderr)
@@ -137,23 +131,15 @@ def _verifier_env_args(fam: str, cfg: dict, allow_missing: bool = False) -> list
     return args
 
 
-def _warn_legacy_modal(fam: str | None, env: str) -> None:
-    if env == "modal" and fam not in FAMILY_HARBOR:
-        print("warning: Modal retired the sandbox filesystem API that Harbor 0.6.6 "
-              "uses; this run will fail on Modal. Use -e docker.", file=sys.stderr)
-
-
 def _resolve_env(fam: str, cfg: dict, env: str | None) -> str | None:
     """Map an `-e` value (or the task's default) to what Harbor's -e takes."""
-    default = "modal" if fam in FAMILY_HARBOR else "docker"
-    env = env or cfg.get("metadata", {}).get("default_env") or default
-    _warn_legacy_modal(fam, env)
+    env = env or cfg.get("metadata", {}).get("default_env") or "modal"
     if env in CUSTOM_ENVS:
-        if fam not in FAMILY_HARBOR:
+        if fam != PRO:
             print(f"error: -e {env} is only available for the pro family", file=sys.stderr)
             return None
         return CUSTOM_ENVS[env]
-    if fam in FAMILY_HARBOR and os.environ.get("HF_TOKEN") and env in ("modal", "docker"):
+    if fam == PRO and os.environ.get("HF_TOKEN") and env in ("modal", "docker"):
         return MODAL_HF if env == "modal" else DOCKER_HF   # task images fetch materials from the private dataset
     return env
 
@@ -207,11 +193,9 @@ def cmd_tasks_list(args: argparse.Namespace) -> int:
 # ---- tasks check -----------------------------------------------------------
 def cmd_tasks_check(args: argparse.Namespace) -> int:
     p = task_dir(args.task)
-    fam = p.parent.name
     # On Harbor 0.28 `check` is an LLM rubric review; `lint` is the static
     # check this command is meant to be.
-    sub = "lint" if fam in FAMILY_HARBOR else "check"
-    return subprocess.call([*_harbor(fam), sub, str(p)], env=_harbor_env(fam))
+    return subprocess.call([*HARBOR, "lint", str(p)], env=_harbor_env())
 
 
 # ---- tasks env -------------------------------------------------------------
@@ -225,7 +209,7 @@ def cmd_tasks_env(args: argparse.Namespace) -> int:
     print(f"family:                {fam}")
     print(f"agent --ae (task-declared):   {', '.join(agent_env) if agent_env else '(none)'}")
     print(f"verifier --ve (family-implied): {', '.join(verifier_env) if verifier_env else '(none)'}")
-    print(f"harbor:                {FAMILY_HARBOR.get(fam, 'PATH (scripts/install-harbor.sh)')}")
+    print(f"harbor:                {HARBOR_VERSION} (scripts/install-harbor.sh)")
     meta = cfg.get("metadata", {})
     if meta.get("runtime"):
         print(f"runtime:               {meta['runtime']} (default -e {meta.get('default_env', 'modal')})")
@@ -259,7 +243,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     # known path. Harbor still creates a child trial dir under this name.
     job_name = f"avb-{args.task}-{int(time.time())}"
     cmd = [
-        *_harbor(fam), "run",
+        *HARBOR, "run",
         "-p", str(p),
         "-e", env,
         "-a", args.agent,
@@ -269,7 +253,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         cmd += ["-m", args.model]
     for kv in args.ek or []:
         cmd += ["--ek", kv]
-    if args.agent == "oracle" and fam in FAMILY_HARBOR and _fetch_reference(p) != 0:
+    if args.agent == "oracle" and _fetch_reference(p) != 0:
         return 1
     if args.agent == "oracle" and env in CUSTOM_ENVS.values():
         # the oracle's solve.sh copies the reference into the container; a desktop env otherwise empties it before harvest
@@ -286,8 +270,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         cmd += ["--yes"]
     print("+", _shown(cmd), file=sys.stderr)
     print(f"  tail this trial:  tail -F jobs/{job_name}/*/trial.log", file=sys.stderr)
-    rc = subprocess.call(cmd, env=_harbor_env(fam))
-    return _report(job_name, rc) if fam in FAMILY_HARBOR else rc
+    return _report(job_name, subprocess.call(cmd, env=_harbor_env()))
 
 
 # ---- grade -----------------------------------------------------------------
@@ -316,7 +299,7 @@ def _grade_task(p: Path, cfg: dict, out: Path) -> None:
 def cmd_grade(args: argparse.Namespace) -> int:
     p = task_dir(args.task)
     fam = p.parent.name
-    if fam not in FAMILY_HARBOR:
+    if fam != PRO:
         print("error: grade-only needs a separate-verifier task (pro family)", file=sys.stderr)
         return 2
     deliverable = Path(args.deliverable).resolve()
@@ -339,7 +322,7 @@ def cmd_grade(args: argparse.Namespace) -> int:
     _grade_task(p, cfg, work)
     job_name = f"avb-grade-{args.task}-{stamp}"
     cmd = [
-        *_harbor(fam), "run",
+        *HARBOR, "run",
         "-p", str(work),
         "-e", ({"modal": MODAL_HF, "docker": DOCKER_HF}[args.env] if os.environ.get("HF_TOKEN") else args.env),
         "-a", SUBMISSION_AGENT,
@@ -350,7 +333,7 @@ def cmd_grade(args: argparse.Namespace) -> int:
     ]
     print("+", _shown(cmd), file=sys.stderr)
     print(f"  reward:  jobs/{job_name}/*/steps/solve/verifier/reward.json", file=sys.stderr)
-    return _report(job_name, subprocess.call(cmd, env=_harbor_env(fam)))
+    return _report(job_name, subprocess.call(cmd, env=_harbor_env()))
 
 
 def _report(job_name: str, rc: int) -> int:
@@ -386,10 +369,9 @@ def cmd_rollout(args: argparse.Namespace) -> int:
     if fam and fam not in FAMILIES:
         print(f"unknown family: {args.family}", file=sys.stderr)
         return 2
-    if fam in FAMILY_HARBOR:
-        print(f"error: {fam} runs on its own Harbor; use `avb run` per task", file=sys.stderr)
+    if fam == PRO:
+        print(f"error: {fam} tasks pick their own runtime; use `avb run` per task", file=sys.stderr)
         return 2
-    _warn_legacy_modal(fam, args.env)
     tasks = [p.name for p in all_tasks(family=fam)]
     if not tasks:
         print(f"no tasks found for family {fam}", file=sys.stderr)
@@ -476,7 +458,7 @@ def _build_parser() -> argparse.ArgumentParser:
     s = sub_tasks.add_parser("list", help="List task names (optionally by family).")
     s.add_argument("--family", "-f", help="repair|assembly|sequencing|repurpose|understanding|pro")
     s.set_defaults(func=cmd_tasks_list)
-    s = sub_tasks.add_parser("check", help="Validate a task dir via `harbor check`.")
+    s = sub_tasks.add_parser("check", help="Validate a task dir via `harbor lint`.")
     s.add_argument("task")
     s.set_defaults(func=cmd_tasks_check)
     s = sub_tasks.add_parser("env", help="Show env-var requirements for a task.")
@@ -490,8 +472,7 @@ def _build_parser() -> argparse.ArgumentParser:
                    help=f"one of: {', '.join(AGENT_ENV)}")
     s.add_argument("--model", "-m", help="model id (e.g. anthropic/claude-sonnet-4-6)")
     s.add_argument("--env", "-e", choices=EXECUTORS,
-                   help="default: the task's metadata.default_env, else modal "
-                        "(pro) or docker (Harbor 0.6.6 families)")
+                   help="default: the task's metadata.default_env, else modal")
     s.add_argument("--ek", action="append", metavar="KEY=VALUE",
                    help="environment kwarg passed to harbor (repeatable)")
     s.add_argument("--yes", "-y", action="store_true", default=True,
@@ -513,7 +494,7 @@ def _build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("rollout", help="Run an entire family in parallel.")
     s.add_argument("--family", "-f", required=True)
     s.add_argument("--agent", "-a", default="claude-code")
-    s.add_argument("--env", "-e", default="docker", choices=["docker", "modal"])
+    s.add_argument("--env", "-e", default="modal", choices=["docker", "modal"])
     s.add_argument("--max-parallel", type=int, default=20)
     s.set_defaults(func=cmd_rollout)
 

@@ -2,7 +2,7 @@
 
 Scoped rules; root `AGENTS.md` still applies.
 
-- Harbor 0.28.0 only (`FAMILY_HARBOR` in `scripts/avb.py`). Never run these tasks with the PATH Harbor.
+- Harbor 0.28.0 only (the pin in `scripts/install-harbor.sh`, run by `./avb` via `uvx`). Never run these tasks with an older Harbor.
 - Verifier is always `environment_mode = "separate"`, image from `steps/solve/tests/Dockerfile`. Answer keys, goldens and verifier data live only there.
 - Verifier reads deliverables only from `/workspace/output` (the step's `artifacts`). Nothing else from the agent run; that is what makes `./avb grade` valid.
 - `reward.json`: flat numbers only (`{"reward": x, ...}`). Harbor 0.28 rejects nested or string values. Breakdown goes to `/logs/verifier/details.json`.

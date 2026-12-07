@@ -8,17 +8,10 @@ read_when: Running or building a pro task, implementing the desktop environments
 
 ## Harbor version
 
-The pro family runs on Harbor 0.28.0; the other families stay on the version
-`scripts/install-harbor.sh` pins. `./avb` picks the Harbor per family
-(`FAMILY_HARBOR` in `scripts/avb.py`) and runs 0.28.0 as
-`uvx --from harbor[modal]==0.28.0 harbor`, with `scripts/pro` on `PYTHONPATH`
-so Harbor can import the support code below by path.
-
-Why two versions: Harbor 0.28 reads `reward.json` before `reward.txt` and
-rejects any non-numeric value in it (0.6.6 read `reward.txt` first). The
-repair, assembly and sequencing verifiers, and most understanding verifiers,
-write `{"reward": x, "details": {...}}`, so under 0.28 those trials fail with
-`VerifierOutputParseError` even when the verifier scores 1.0.
+Every family runs on the Harbor version `scripts/install-harbor.sh` pins
+(0.28.0). `./avb` runs it as `uvx --from harbor[modal]==<pin> harbor`
+(`HARBOR` in `scripts/avb.py`), with `scripts/pro` on `PYTHONPATH` so Harbor
+can import the support code below by path.
 
 ## The trial, by task kind
 

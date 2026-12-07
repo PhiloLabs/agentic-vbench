@@ -18,11 +18,11 @@ Telegraph style. Root rules only. Read scoped `AGENTS.md` before subtree work.
   - `tasks/agentic_vbench_assembly/` — 18 video-assembly tasks (`agentic-vbench-assembly-task<N>`).
   - `tasks/agentic_vbench_sequencing/` — 28 video-ordering tasks (`agentic-vbench-sequencing-task<N>`).
   - `tasks/agentic_vbench_repurpose/` — 36 long-form-to-short-vertical repurpose tasks (per-task creative brief + LLM-judged rubric).
-  - `tasks/agentic_vbench_pro/` — 5 real-editing-app tasks (Kdenlive, Premiere, DaVinci Resolve, no-app) on Harbor 0.28; scoped `AGENTS.md` inside.
+  - `tasks/agentic_vbench_pro/` — 5 real-editing-app tasks (Kdenlive, Premiere, DaVinci Resolve, no-app); scoped `AGENTS.md` inside.
   Downstream tools resolve task names to paths via `scripts/_task_paths.py` (`task_dir(name)`, `all_tasks(family=…)`), so adding/renaming families means touching one file.
-- `scripts/` — the Harbor wrapper. `install-harbor.sh` pins the Harbor CLI; `parallel_rollout.py` schedules `harbor run` across many tasks against either local Docker or Modal; `monitor_job.py` tails a running trial; `_task_paths.py` is the name→path resolver. Tasks are evaluated using the verifier code shipped under each task's `steps/solve/tests/`; Harbor produces the per-trial `reward.json`.
+- `scripts/` — the Harbor wrapper. `install-harbor.sh` pins the Harbor CLI (0.28; `./avb` runs that pin via `uvx` for every family); `parallel_rollout.py` schedules `harbor run` across many tasks against either local Docker or Modal; `monitor_job.py` tails a running trial; `_task_paths.py` is the name→path resolver. Tasks are evaluated using the verifier code shipped under each task's `steps/solve/tests/`; verifiers write `reward.json` as `{"reward": x}` only (Harbor rejects non-numeric values and treats every key as a reward) and put breakdowns in `details.json`.
 - `docs/VERIFIER_DESIGN.md` — load-bearing doc for the verifier math (universal normalize-improvement).
-- `docs/PRO_RUNTIME.md` — pro family runtime: Harbor 0.28 via `uvx`, desktop environments, separate verifiers, `./avb grade`. Support code in `scripts/pro/`.
+- `docs/PRO_RUNTIME.md` — pro family runtime: desktop environments, separate verifiers, `./avb grade`. Support code in `scripts/pro/`.
 - `jobs/`, `site/`, `logs/`, `experiments/` — runtime / local-only outputs (gitignored).
 - Scoped `AGENTS.md` files: `tasks/agentic_vbench_pro/`. Add one when a subtree has rules that genuinely differ from root.
 

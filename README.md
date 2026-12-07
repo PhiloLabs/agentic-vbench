@@ -72,9 +72,12 @@ For `agentic_vbench_repurpose` tasks the **verifier** additionally needs `GEMINI
 **Free smoke test (no agent API spend).** Every repair/assembly/sequencing task ships a bundled oracle solver. Use it to confirm the harness is wired up end-to-end:
 
 ```bash
-./avb run exp-codec-restore-task01 -a oracle -e docker
+./avb run exp-codec-restore-task01 -a oracle            # on Modal (the default executor)
+./avb run exp-codec-restore-task01 -a oracle -e docker  # or on local Docker
 # reward.json → ≈ 1.0, ~30 s on a cached image, zero agent cost
 ```
+
+`./avb` runs every family on the Harbor version pinned in `scripts/install-harbor.sh` (0.28.0), via `uvx`, and defaults to `-e modal` (set `MODAL_TOKEN_ID` / `MODAL_TOKEN_SECRET`, or run `modal setup`).
 
 **Time + cost budget.** A real-agent rollout on Modal typically takes ~10 min per task wall clock. Cost depends entirely on agent + model — order-of-magnitude $0.10–$2 per task with mid-tier models, scaling linearly with the agent's token use. Plan accordingly for a 100-task sweep.
 
@@ -91,11 +94,12 @@ For `agentic_vbench_repurpose` tasks the **verifier** additionally needs `GEMINI
 
 Each task ships its own such brief at `tasks/<family>/<task>/steps/solve/instruction.md`.
 
-**Inspect the result.** Each trial drops four artifacts under `jobs/<job-name>/<trial-id>/`:
+**Inspect the result.** Each trial drops these artifacts under `jobs/<job-name>/<trial-id>/`:
 
 | File | What it is |
 |---|---|
-| `steps/solve/verifier/reward.json` | Final score + per-metric breakdown. |
+| `steps/solve/verifier/reward.json` | Final score, `{"reward": x}` (the only file Harbor parses). |
+| `steps/solve/verifier/details.json` | Per-metric breakdown from the verifier. |
 | `agent/trajectory.json` | Full event stream Harbor captured for the agent (tool calls, tool results, model messages, final output). |
 | `result.json` | Per-trial Harbor summary (timings, exit codes, exception info). |
 | `trial.log` | Combined stdout/stderr stream for the whole trial. |
@@ -103,10 +107,9 @@ Each task ships its own such brief at `tasks/<family>/<task>/steps/solve/instruc
 ```bash
 ./avb results show          # rewards from the latest job
 cat jobs/<job-name>/*/steps/solve/verifier/reward.json
-# {
-#   "reward": 0.55,
-#   "details": { "reason": "ok", ... }
-# }
+# {"reward": 0.55}
+cat jobs/<job-name>/*/steps/solve/verifier/details.json
+# {"reward": 0.55, "details": {"reason": "ok", ...}}
 ```
 
 While a trial is running, `./avb run` prints `tail -F jobs/<job>/*/trial.log` — copy that to watch progress in another shell.

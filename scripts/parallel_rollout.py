@@ -29,6 +29,7 @@ LOGS_DIR = EXP / "logs"
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _task_paths import task_dir as _task_path  # noqa: E402
+from avb import HARBOR  # noqa: E402
 
 # Per-task memory (MiB) — tuned to Docker host 7.65 GiB.
 # Sums of any concurrent set must fit under ~7000 MiB.
@@ -91,7 +92,7 @@ class Scheduler:
         start = time.time()
 
         cmd = [
-            "harbor", "run",
+            *HARBOR, "run",
             "-p", str(_task_path(task_id)),
             "-e", self.env,
             "-y",
@@ -205,7 +206,7 @@ def main():
     ap.add_argument("--mode", choices=["oracle", "claude", "both"], required=True)
     ap.add_argument("--tasks", nargs="*", help="Specific task ids; default = all in WEIGHT")
     ap.add_argument("--skip", nargs="*", default=[], help="Tasks to skip")
-    ap.add_argument("--env", default="docker",
+    ap.add_argument("--env", default="modal",
                     choices=["docker", "modal"],
                     help="Harbor environment (docker = local memory-budget; "
                          "modal = remote, count-budget)")

@@ -102,7 +102,7 @@ class DesktopEnvironment(BaseEnvironment):
             inner_cls = DockerHF
         self.inner: BaseEnvironment = inner_cls(*args, **kwargs)
         super().__init__(*args, **kwargs, **own)
-        # Harbor 0.28 names the separate verifier's session "<trial>__verifier" (trial.py); pinned with FAMILY_HARBOR
+        # Harbor 0.28 names the separate verifier's session "<trial>__verifier" (trial.py); pinned in scripts/install-harbor.sh
         self.is_verifier = "__verifier" in self.session_id
         self.desktop: Desktop | None = None if self.is_verifier else self.make_desktop()
         self._harvested = False
@@ -136,7 +136,7 @@ class DesktopEnvironment(BaseEnvironment):
             await self.inner.upload_file(local, BRIEF_PATH)
         env = {"AVB_DESKTOP_URL": handle.url, "AVB_DESKTOP_TOKEN": handle.token}
         await self._preflight(env)
-        # Harbor 0.28 private API (base.py `_persistent_env`, pinned with FAMILY_HARBOR): env for every later exec
+        # Harbor 0.28 private API (base.py `_persistent_env`, pinned in scripts/install-harbor.sh): env for every later exec
         self.inner._persistent_env.update(env)
 
     async def _preflight(self, env: dict[str, str], tries: int = 6) -> None:
