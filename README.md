@@ -100,7 +100,7 @@ Each task ships its own such brief at `tasks/<family>/<task>/steps/solve/instruc
 |---|---|
 | `steps/solve/verifier/reward.json` | Final score, `{"reward": x}` (the only file Harbor parses). |
 | `steps/solve/verifier/details.json` | Per-metric breakdown from the verifier. |
-| `agent/trajectory.json` | Full event stream Harbor captured for the agent (tool calls, tool results, model messages, final output). |
+| `steps/solve/agent/trajectory.json` | Full event stream Harbor captured for the agent (tool calls, tool results, model messages, final output). |
 | `result.json` | Per-trial Harbor summary (timings, exit codes, exception info). |
 | `trial.log` | Combined stdout/stderr stream for the whole trial. |
 
