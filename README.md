@@ -18,7 +18,7 @@ Built on [Harbor](https://www.harborframework.com/) — agent installation, sand
 
 ## 🔥 News
 
-*   **`2026.12.07`** 🚀 **AgenticVBench Pro** is launched: 5 client-style post-production tasks in real editing apps (Kdenlive, Premiere Pro, DaVinci Resolve) or with no app, with hardened verifiers. Start with [`tasks/agentic_vbench_pro/README.md`](tasks/agentic_vbench_pro/README.md); data on [Hugging Face](https://huggingface.co/datasets/philo-labs/agentic-vbench-pro).
+*   **`2026.12.07`** 🚀 **AgenticVBench Pro** is launched: 50 client-style post-production tasks in real editing apps (CapCut, Kdenlive, Premiere Pro, DaVinci Resolve) or with no app. See [`tasks/agentic_vbench_pro/README.md`](tasks/agentic_vbench_pro/README.md).
 *   **`2026.09.25`** 📊 AgenticVBench is cited in the [Qwen3.8-Omni-Flash release](https://qwen.ai/blog?id=qwen3.8-omni-flash) from the Qwen team.
 *   **`2026.09.24`** 🎉 AgenticVBench has been accepted to **NeurIPS 2026**!
 *   **`2026.06.01`** 📖 Our paper is now public on [arXiv](https://arxiv.org/abs/2605.27705) — read the full description of the benchmark, task families, and verifier design.
