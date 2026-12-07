@@ -1,7 +1,10 @@
 # AgenticVBench Pro — real editing apps
 
-Five client-style edits. The agent finishes each one in a professional editing app (Kdenlive, Premiere Pro, DaVinci
-Resolve) or with no app at all, and delivers a project and a render to `/workspace/output`. A separate grader scores
+AgenticVBench Pro has 50 client-style post-production tasks in real editing apps (CapCut, Kdenlive, Premiere Pro,
+DaVinci Resolve) or with no app. This folder open-sources 5 of them, with their data on
+[Hugging Face](https://huggingface.co/datasets/philo-labs/agentic-vbench-pro). The agent finishes each one in a
+professional editing app (Kdenlive, Premiere Pro, DaVinci Resolve) or with no app at all, and delivers a project and a
+render to `/workspace/output`. A separate grader scores
 them (0–1). The grader runs in a Linux container and never needs the app or a GPU.
 
 | task | app | agent works in | judge | agent budget |
