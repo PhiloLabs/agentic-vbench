@@ -1,0 +1,15 @@
+{
+ "dataset": "philo-labs/agentic-vbench-pro",
+ "files": {
+  "edl.json": {
+   "bytes": 233077,
+   "sha256": "da82905959380fdad46660f1ad2831f6997a880397221f8bea90eb80ce7be1a6"
+  },
+  "final.mp4": {
+   "bytes": 42511079,
+   "sha256": "9668784187796b252695491e51eeb00c5f0015e02af6737b6481c984ed5842a6"
+  }
+ },
+ "prefix": "tasks/noapp-studio-story-reel/reference/",
+ "revision": "fd3e188dc95a54857af8423135b8ae33f911320d"
+}

@@ -1,8 +1,8 @@
 """Lookup helper for task dirs under `tasks/<family>/<task>`.
 
-Tasks live under one of five family subdirectories — `agentic_vbench_repair`,
+Tasks live under one of six family subdirectories — `agentic_vbench_repair`,
 `agentic_vbench_assembly`, `agentic_vbench_sequencing`, `agentic_vbench_repurpose`,
-`agentic_vbench_understanding` — but downstream tooling generally only knows the
+`agentic_vbench_understanding`, `agentic_vbench_pro` — but downstream tooling generally only knows the
 task name, not the family. This module resolves names → paths and lists tasks by
 family.
 """
@@ -18,6 +18,7 @@ FAMILIES = (
     "agentic_vbench_sequencing",
     "agentic_vbench_repurpose",
     "agentic_vbench_understanding",
+    "agentic_vbench_pro",
 )
 
 
@@ -51,7 +52,7 @@ def family_dir(name: str) -> Path:
 
 def all_tasks(family: str | None = None) -> list[Path]:
     """Return sorted task dirs. With `family`, restrict to that subdir.
-    Without, walk all four families."""
+    Without, walk all families."""
     if family is not None:
         sub = TASKS_ROOT / family
         if not sub.is_dir():

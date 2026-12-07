@@ -1,0 +1,29 @@
+{
+ "_doc": "Desktop runtime spec (scripts/pro/avb_pro/apphost/runtime.py): staged with environment/data/task/ as agent/; docs/PRO_WINDOWS.md",
+ "slug": "resolve-dinner-scene-cut",
+ "app": "resolve",
+ "app_version": "21.0.3",
+ "timeline": "1280x720@24",
+ "deadline_min": 130,
+ "brief": "agent/brief.md",
+ "agent_dir": "agent",
+ "starter": {
+  "kind": "import_drp",
+  "drp": "tasks/dinner_task/init_baked/dinner_task_start_baked.drp"
+ },
+ "setup": [
+  [
+   "{PY}",
+   "{TASK_DIR}/setup_media.py"
+  ]
+ ],
+ "note": "resolve_import",
+ "note_vars": {
+  "TASK_SUBDIR": "tasks/dinner_task"
+ },
+ "deliverables": [
+  "{TASK_DIR}/tasks/dinner_task/output/dinner_cut.drt",
+  "{TASK_DIR}/tasks/dinner_task/output/dinner_cut.mp4"
+ ],
+ "hidden": []
+}

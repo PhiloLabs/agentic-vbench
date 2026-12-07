@@ -1,0 +1,115 @@
+{
+ "dataset": "philo-labs/agentic-vbench-pro",
+ "files": {
+  "assets/fonts/Montserrat-Black.ttf": {
+   "bytes": 462844,
+   "sha256": "ea67b37f8776eebea135cd1fe9adeaf6f9427683e8dc11ab8398b6be5f102c60"
+  },
+  "assets/fonts/OFL.txt": {
+   "bytes": 4400,
+   "sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e"
+  },
+  "assets/img_blackboard.png": {
+   "bytes": 623972,
+   "sha256": "44b2532feddfebf0e049f9fba4a4d02882ef684f404891be5b1b270bed875782"
+  },
+  "assets/img_caesar_cartoon.png": {
+   "bytes": 620436,
+   "sha256": "aadd5b6cb0b482d1af8696a68221c0db4ffb264a165a3289da882a5e18a1cb27"
+  },
+  "assets/img_caesar_cartoon_stabbed.png": {
+   "bytes": 1025227,
+   "sha256": "94e5b141e489f5385aec12736956820cc9a9347b161572c3dbd7916cc89f8f34"
+  },
+  "assets/img_caesar_portrait.png": {
+   "bytes": 1184285,
+   "sha256": "b1188d6929e5811722372e8b13aebee88a5006744e96ff69b8dbf010bc90a42e"
+  },
+  "assets/img_emperors.png": {
+   "bytes": 1016199,
+   "sha256": "8338240d658a0fc80b65c0907f2acf04e27e0780ca8387b1d2b8b6a50653eb31"
+  },
+  "assets/img_falling_character.png": {
+   "bytes": 182238,
+   "sha256": "77beee8226646ad56ee3a811e272bf93a3f71e0e3398993ef321d5b98feb78b7"
+  },
+  "assets/img_rome.png": {
+   "bytes": 2058610,
+   "sha256": "25257406e999c6ec1435be05e634c0f66db786736401c08450e267d78e1ca258"
+  },
+  "assets/img_senate.png": {
+   "bytes": 3155701,
+   "sha256": "586b03ebbb01ec5286d4e10beaaa040004020c594c1321addc6656a12879b974"
+  },
+  "assets/img_senator_angry.png": {
+   "bytes": 218393,
+   "sha256": "f74cf1cc34a73e2a00e13497052cb046d4f770508574f035d90a04ae74985368"
+  },
+  "assets/img_speech_bubble.png": {
+   "bytes": 127688,
+   "sha256": "cf5ac01f6721cee5ef6d116ab61f45ffce7a2216a1d761c30d8a14678d0c130d"
+  },
+  "assets/img_stickman_01.png": {
+   "bytes": 1149021,
+   "sha256": "67ead3ae670eaf170b2cb3a98d347471d1ba97005b39ab142c7d60e984ad73e9"
+  },
+  "assets/img_stickman_02.png": {
+   "bytes": 1151500,
+   "sha256": "b3d3c5e7f7f5c19b0d9c5ef39b4da35846bd8cc8cc5920f96bc4ac7030c80d4f"
+  },
+  "assets/img_stickman_03.png": {
+   "bytes": 1155990,
+   "sha256": "c037f8a21aaede1757bd646d3aba986838a94f05277155cc81893cb8953251fa"
+  },
+  "assets/music.wav": {
+   "bytes": 9600044,
+   "sha256": "f5c71f02819c917f186af552d5ce1b4fcf3e2af60b927d17f8bc659a4f84bd7c"
+  },
+  "assets/narration.wav": {
+   "bytes": 9075610,
+   "sha256": "0c85395f28500cb894bba871a23eb01992d1153b4f5607cbee0f2e09170885ae"
+  },
+  "assets/sfx_cartoon_pops.wav": {
+   "bytes": 7445292,
+   "sha256": "5693d0b8ee03252bf9b346539bebef7e5745f5f6abe1694ae567bda93b943d87"
+  },
+  "assets/sfx_knife_stab.wav": {
+   "bytes": 182832,
+   "sha256": "a3e6568271c32673fa4a5fc87d9e814cde2d3a418ee89121ee296fad0a52fe84"
+  },
+  "assets/sfx_scream.wav": {
+   "bytes": 2768608,
+   "sha256": "3e3c1df3af60d87d364996a6abe757bc23c4c85e9890c110e2fa3a68a2a4331a"
+  },
+  "assets/sfx_swoosh_01.wav": {
+   "bytes": 207404,
+   "sha256": "a471350555a815c4e95750f22ff3109cc567a21e1f82f803d8dd1c4b983d22ac"
+  },
+  "assets/sfx_swoosh_02.wav": {
+   "bytes": 202796,
+   "sha256": "8ebb93fe795c12c48ec1f17ea6e5b9d22692229349a5aaad49edb8c6c9135582"
+  },
+  "assets/sfx_whooshes.wav": {
+   "bytes": 14676544,
+   "sha256": "0ef6794d29620fd47887e49ca29a3afd5345549349439d91586619c6fccfa03f"
+  },
+  "assets/space_tunnel.mp4": {
+   "bytes": 32696270,
+   "sha256": "e79ef6ce4b51454f656fc8916b5ebb86852c90c4355cf0d7493b330b18282fe3"
+  },
+  "brief.md": {
+   "bytes": 2566,
+   "sha256": "d8813e4b6b850cb2b8b4cef9d6bb333866d7bbcd3daa32dc8be4a6ef595cd409"
+  },
+  "knowledge.md": {
+   "bytes": 2427,
+   "sha256": "ef0afde870580f3fe992810e8f0beee43a7096bd5fef611ea993de0ff39fa58d"
+  },
+  "starter.kdenlive": {
+   "bytes": 86648,
+   "sha256": "6c4b3cbb6ecf40e37fbdc29dec9f45a8f6ae81694ed4cef9cbf111cc55ad37c8"
+  }
+ },
+ "prefix": "tasks/kdenlive-history-cold-open/agent/task/",
+ "revision": "fd3e188dc95a54857af8423135b8ae33f911320d"
+}

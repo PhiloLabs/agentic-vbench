@@ -1,0 +1,15 @@
+{
+ "dataset": "philo-labs/agentic-vbench-pro",
+ "files": {
+  "padel_club_day_recap.mp4": {
+   "bytes": 42024983,
+   "sha256": "51797f2174627c9d41cc2ef1af2b754ea6565265e9746f68494ab98836f0a88b"
+  },
+  "padel_club_day_recap.prproj": {
+   "bytes": 325007,
+   "sha256": "6be22ef18b4b64ac097e0395cb5f16a8bdd80122a39332fa8f8bfb3e5da5b4a9"
+  }
+ },
+ "prefix": "tasks/premiere-padel-club-recap/reference/",
+ "revision": "fd3e188dc95a54857af8423135b8ae33f911320d"
+}

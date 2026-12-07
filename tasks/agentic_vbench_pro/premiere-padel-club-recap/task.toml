@@ -1,0 +1,48 @@
+schema_version = "1.4"
+
+[task]
+name = "agentic-vbench/premiere-padel-club-recap"
+
+[metadata]
+difficulty = "hard"
+category = "video-editing"
+tags = ["agentic-vbench-pro", "premiere"]
+app = "Adobe Premiere Pro 26.x"
+runtime = "local-desktop (Premiere installed and signed in)"
+default_env = "local-desktop"
+judge = "none"
+source = "philo-labs/agentic-vbench-pro (task=premiere-padel-club-recap)"
+status = "verifier and oracle proven (Harbor local-desktop 1.0); first agent run 0.0434 (claude-opus-5-5, Harbor, 47 min of actions)"
+
+[environment]
+os = "linux"
+build_timeout_sec = 3600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+
+# The agent reaches the desktop only through these servers (stdio shims in the operator image -> the desktop's
+# agent gate): `computer` = screenshots, mouse, keyboard; `shell` = an inspection shell on the desktop as a
+# restricted user (sandboxed Windows VM only; empty elsewhere). docs/PRO_WINDOWS.md.
+[[environment.mcp_servers]]
+name = "desktop"
+transport = "stdio"
+command = "avb-desktop-mcp"
+args = ["computer"]
+
+[[steps]]
+name = "solve"
+artifacts = ["/workspace/output"]
+
+[steps.agent]
+timeout_sec = 7200.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[steps.verifier.environment]
+build_timeout_sec = 3600.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480

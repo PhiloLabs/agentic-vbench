@@ -1,0 +1,48 @@
+schema_version = "1.4"
+
+[task]
+name = "agentic-vbench/kdenlive-history-cold-open"
+
+[metadata]
+difficulty = "hard"
+category = "video-editing"
+tags = ["agentic-vbench-pro", "kdenlive"]
+app = "Kdenlive 26.08.1 (AppImage)"
+runtime = "linux-container"
+default_env = "modal"
+judge = "none"
+source = "philo-labs/agentic-vbench-pro (task=kdenlive-history-cold-open)"
+status = "verifier and oracle proven; materials pinned to dataset revision fd3e188d"
+
+[environment]
+os = "linux"
+build_timeout_sec = 3600.0
+cpus = 8
+memory_mb = 16384
+storage_mb = 20480
+
+# The agent drives Kdenlive through this computer-use server and also has the
+# container shell (melt, ffmpeg), as in the record runs. Shim: docs/PRO_RUNTIME.md.
+[[environment.mcp_servers]]
+name = "desktop"
+transport = "stdio"
+command = "avb-desktop-mcp"
+
+[[steps]]
+name = "solve"
+artifacts = ["/workspace/output"]
+
+[steps.agent]
+# The brief says about 60 min; 65 min is the record harness's hard deadline
+# (60 + 5 min grace).
+timeout_sec = 3900.0
+
+[steps.verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[steps.verifier.environment]
+build_timeout_sec = 3600.0
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480

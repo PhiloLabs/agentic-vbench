@@ -106,3 +106,9 @@ tasks/agentic_vbench_understanding/*/calibration/ablations/superseded/
 # they carry host absolute paths.
 !tasks/agentic_vbench_understanding/*/calibration/rollouts/*.netguard.log
 !tasks/agentic_vbench_understanding/*/calibration/ablations/*.netguard.log
+
+# Pro family: grader packages and baked materials come from the dataset
+# (philo-labs/agentic-vbench-pro); local copies for building never go in git.
+tasks/agentic_vbench_pro/*/steps/solve/tests/data/
+tasks/agentic_vbench_pro/*/environment/data/
+tasks/agentic_vbench_pro/*/steps/solve/solution/data/

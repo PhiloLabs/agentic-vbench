@@ -1,0 +1,119 @@
+{
+ "dataset": "philo-labs/agentic-vbench-pro",
+ "revision": "fd3e188dc95a54857af8423135b8ae33f911320d",
+ "prefix": "tasks/resolve-kitchen-scene-fine-cut/agent/task/",
+ "deliverables": [
+  "kitchen_comes_home.drt",
+  "kitchen_comes_home.mp4"
+ ],
+ "files": {
+  "brief.md": {
+   "bytes": 4726,
+   "sha256": "c9e661a68fe7a6c7c1c62398b96db48c583c960bed3eb6847f93f70de92ecb9f"
+  },
+  "media/sound/A009_A009_0423OW_boom.wav": {
+   "bytes": 13483538,
+   "sha256": "d04b50e8a7efd89457bdfc1071f2df0be29e5515f26d6e304051aff5866c61d1"
+  },
+  "media/sound/A009_A009_0423OW_lav1.wav": {
+   "bytes": 13483538,
+   "sha256": "0450657b3269f4b7056c7668202765c73e5b7bebcf831eaa5f85cad9978c3e4c"
+  },
+  "media/sound/A009_A009_0423OW_lav2.wav": {
+   "bytes": 13483538,
+   "sha256": "419975088970f2245ca3ecffdadebf7bb54234883bb57f2e557074a0aba0bc65"
+  },
+  "media/sound/A009_A009_0423OW_mix.wav": {
+   "bytes": 13483538,
+   "sha256": "6382fa0da8c00c3de0df7cb7fd189fe9bf723f25ee6e533b3a2fe5064f11c4a8"
+  },
+  "media/sound/A009_A010_04235J_boom.wav": {
+   "bytes": 15375428,
+   "sha256": "7ff91c946074ee56a502ce73728ed60c7963e4fddf4560daff078459a1f55e1e"
+  },
+  "media/sound/A009_A010_04235J_lav1.wav": {
+   "bytes": 15375428,
+   "sha256": "7651cda6d0b0bfba596172c81cf46904862e43ed2fedef2df3bdbc4d7d977b34"
+  },
+  "media/sound/A009_A010_04235J_lav2.wav": {
+   "bytes": 15375428,
+   "sha256": "975f64e7c80e0b1cfb3b117e323b0060c9818db756e30cdb9865f724f3b670c2"
+  },
+  "media/sound/A009_A010_04235J_mix.wav": {
+   "bytes": 15375428,
+   "sha256": "d9387b3f0496999dfbde7a0935743962fa83b2c79dc84d4a199fd8f30634a941"
+  },
+  "media/sound/A009_A012_0423MR_boom.wav": {
+   "bytes": 14426480,
+   "sha256": "ae4d407f00f01bcc21de8a13301c4e92e6dc70966856707fc5d5e2e4c481cd00"
+  },
+  "media/sound/A009_A012_0423MR_lav1.wav": {
+   "bytes": 14426480,
+   "sha256": "f541472e6c9fdd3b0576e8466ad6bf685a2c6b79567d026a773ddbfb5ebcef07"
+  },
+  "media/sound/A009_A012_0423MR_lav2.wav": {
+   "bytes": 14426480,
+   "sha256": "6206d0d017a2f25f436e9c61fc66a52b8f81303fb5b95d9d00e79a1fb7dbac61"
+  },
+  "media/sound/A009_A012_0423MR_mix.wav": {
+   "bytes": 14426480,
+   "sha256": "055ced1d3aa6d93bb17fab84a50d69d354ca062a3a3d97fc3952ae26849c98d4"
+  },
+  "media/sound/A009_A015_0423B7_boom.wav": {
+   "bytes": 10096154,
+   "sha256": "d85d5201c314b6de1fa073788b19f493176488abf2b8db245e85abf0d2af5a18"
+  },
+  "media/sound/A009_A015_0423B7_lav1.wav": {
+   "bytes": 10096154,
+   "sha256": "9d033698022bc7ba59c68f4c85966e89403be7967fa152f7c09a633a8259ae54"
+  },
+  "media/sound/A009_A015_0423B7_lav2.wav": {
+   "bytes": 10096154,
+   "sha256": "b2619a0968b43d0d9f74da518e1a8dad565045363cc558189a3fd299066e5201"
+  },
+  "media/sound/A009_A015_0423B7_mix.wav": {
+   "bytes": 10096154,
+   "sha256": "34e336a8296e366258051041adec6ad590b5a7199cf846d3b71885653b1ca46f"
+  },
+  "media/sound/A009_A017_0423E6_boom.wav": {
+   "bytes": 7615676,
+   "sha256": "f6c22fc577cb15b12ac99550199977832d081986d1b98f48f6f635289e29c79f"
+  },
+  "media/sound/A009_A017_0423E6_lav1.wav": {
+   "bytes": 7615676,
+   "sha256": "af3c41ce89d3dfecb78ae97efbb7c541a18ecedf26e38d9d2d73cd93865249f9"
+  },
+  "media/sound/A009_A017_0423E6_lav2.wav": {
+   "bytes": 7615676,
+   "sha256": "ee91d2d1e287a72f19ca21fff564f11dce7a3d55017f68d41c1c17361854078d"
+  },
+  "media/sound/A009_A017_0423E6_mix.wav": {
+   "bytes": 7615676,
+   "sha256": "6d37462bd25aff1611ce6cc185551e07297935d51282af6b70b2f9032fb432c7"
+  },
+  "media/takes/A009_A009_0423OW.mp4": {
+   "bytes": 30875297,
+   "sha256": "6939cc58b63b496e1a89367a8df1c97945a391b742cbf2a7f6b228523e1a5ec8"
+  },
+  "media/takes/A009_A010_04235J.mp4": {
+   "bytes": 35343587,
+   "sha256": "92c2a9e759e700ab34ea7cb10d2c5cb8c78a20b12a7fb7e77ccbf970f43b71ac"
+  },
+  "media/takes/A009_A012_0423MR.mp4": {
+   "bytes": 35172279,
+   "sha256": "b51cefe6930b761174580a92a44636a037e49e2207dd63825b28c208052dd52f"
+  },
+  "media/takes/A009_A015_0423B7.mp4": {
+   "bytes": 23935944,
+   "sha256": "ca79b47211177e226ce2ac678c7df68c451776397204ee66ed4f40087306c932"
+  },
+  "media/takes/A009_A017_0423E6.mp4": {
+   "bytes": 15801322,
+   "sha256": "92dc08e501a38eab1f72a9bb21e41589694a7200214c15287fca07a2d848bc4e"
+  },
+  "starter/project.zip": {
+   "bytes": 189142,
+   "sha256": "cb0ba0c03d0399dbb322dfdeba8f165c52988e8b80c1dfc9d7f18648783bcf00"
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "dataset": "philo-labs/agentic-vbench-pro",
+ "files": {
+  "emperors_cold_open_cut.kdenlive": {
+   "bytes": 237494,
+   "sha256": "d4cc48e1c7fb55423e7361a4c8947c15cc671d661ff40e98e1dd17be8bd3c9c4"
+  },
+  "emperors_cold_open_cut.mp4": {
+   "bytes": 18542842,
+   "sha256": "e4cabcdbd560c42cc8bd3672dc539737537ad3445efb51f9d5883105c72b0a80"
+  }
+ },
+ "prefix": "tasks/kdenlive-history-cold-open/reference/",
+ "revision": "fd3e188dc95a54857af8423135b8ae33f911320d"
+}

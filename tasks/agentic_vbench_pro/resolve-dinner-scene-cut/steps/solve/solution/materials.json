@@ -1,0 +1,15 @@
+{
+ "dataset": "philo-labs/agentic-vbench-pro",
+ "files": {
+  "dinner_cut.drt": {
+   "bytes": 47551,
+   "sha256": "e99d8027df9a4723cc34b06a92e962ddb295978819afbec923a7820292b835ba"
+  },
+  "dinner_cut.mp4": {
+   "bytes": 35724335,
+   "sha256": "de2419efc108d871015bad126e3c67350c2de64d77e69e7cfbf7cc628a4166f1"
+  }
+ },
+ "prefix": "tasks/resolve-dinner-scene-cut/reference/",
+ "revision": "fd3e188dc95a54857af8423135b8ae33f911320d"
+}
