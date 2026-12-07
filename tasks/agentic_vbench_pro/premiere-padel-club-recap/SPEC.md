@@ -4,7 +4,7 @@ Fill every TODO from measurements before review (template: `../TASK_SPEC.md`).
 
 ```yaml
 task: agentic_vbench_pro/premiere-padel-club-recap
-status: verifier and oracle proven (Harbor local-desktop 1.0); first agent run 0.0434 (claude-opus-5-5, Harbor, 47 min of actions)
+status: verifier and oracle proven (Harbor local-desktop 1.0)
 
 app: Adobe Premiere Pro 26.x
 runtime: local-desktop  # your Windows/macOS machine with Premiere installed and signed in (Harbor on the same machine, or the PC over ssh); proven on Windows 10 + Premiere Pro 26.0.2
@@ -34,5 +34,4 @@ calibration:
   starter_reward: 0.0         # nothing delivered (local runner noop)
   controls_in_band: TODO     # every control lands in its band
   judge_spread: TODO         # std of reward over 3 grades of one render
-  first_agent_run: 0.0434 claude-opus-5-5 via Harbor (claude-code), 795 computer actions, audit clean
 ```

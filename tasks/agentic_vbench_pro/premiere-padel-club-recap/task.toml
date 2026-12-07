@@ -12,7 +12,7 @@ runtime = "local-desktop (Premiere installed and signed in)"
 default_env = "local-desktop"
 judge = "none"
 source = "philo-labs/agentic-vbench-pro (task=premiere-padel-club-recap)"
-status = "verifier and oracle proven (Harbor local-desktop 1.0); first agent run 0.0434 (claude-opus-5-5, Harbor, 47 min of actions)"
+status = "verifier and oracle proven (Harbor local-desktop 1.0)"
 
 [environment]
 os = "linux"

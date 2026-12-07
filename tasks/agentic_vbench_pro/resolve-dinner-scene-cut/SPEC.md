@@ -4,7 +4,7 @@ Fill every TODO from measurements before review (template: `../TASK_SPEC.md`).
 
 ```yaml
 task: agentic_vbench_pro/resolve-dinner-scene-cut
-status: verifier and oracle proven (Harbor windows-vm 1.0); first agent run 0.3064 (claude-opus-5-5, Harbor, 30 min of actions)
+status: verifier and oracle proven (Harbor windows-vm 1.0)
 
 app: DaVinci Resolve 21.0.x (free)
 runtime: windows-gpu-vm  # image from scripts/pro/images/windows-gpu (Server 2022, T4 vWS, Resolve 21.0.3.7 free); Resolve opened at the empty Project Manager
@@ -34,5 +34,4 @@ calibration:
   starter_reward: 0.0         # nothing delivered (graders' named zero), x3 images
   controls_in_band: TODO     # every control lands in its band
   judge_spread: TODO         # std of reward over 3 grades of one render
-  first_agent_run: 0.3064 claude-opus-5-5 via Harbor (claude-code), 211 computer actions, audit assisted (ASR); an earlier run 0.1634 was hampered by a guard bug (paths with 'resolve' refused), fixed
 ```

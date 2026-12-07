@@ -4,7 +4,7 @@ Fill every TODO from measurements before review (template: `../TASK_SPEC.md`).
 
 ```yaml
 task: agentic_vbench_pro/kdenlive-history-cold-open
-status: verifier and oracle proven; first agent run 0.2421 (claude-opus-5-5, 20 min)
+status: verifier and oracle proven
 
 app: Kdenlive 26.08.1 (AppImage)
 supported_kdenlive:  # the grader re-renders the delivered project and compares; calibrated on these builds
