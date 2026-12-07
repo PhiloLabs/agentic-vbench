@@ -30,7 +30,7 @@ verifier:
   reward: TODO  # how checks and judge combine into reward.json "reward"
 
 calibration:
-  oracle_reward: 1.0          # ./avb run -a oracle -e windows-vm (attach and vm=create); reference copied through the VM path 1.0 x3 from-scratch images
+  oracle_reward: 1.0          # ./avb run -a oracle -e windows-vm (an existing VM, and a fresh cloud VM per trial); reference copied through the VM path 1.0 x3 from-scratch images
   starter_reward: 0.0         # nothing delivered (graders' named zero), x3 images
   controls_in_band: TODO     # every control lands in its band
   judge_spread: TODO         # std of reward over 3 grades of one render

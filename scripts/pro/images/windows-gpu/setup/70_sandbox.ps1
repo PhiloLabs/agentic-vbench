@@ -10,17 +10,18 @@ if (-not (Test-Path "$ak\accesschk64.exe")) {
 $sig = Get-AuthenticodeSignature "$ak\accesschk64.exe"
 if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') { throw "accesschk64.exe signature: $($sig.Status) $($sig.SignerCertificate.Subject)" }
 $sbx = "$AV\runtime\apphost\sandbox\sandbox.ps1"
-function Invoke-Sandbox([string]$sw, [int]$timeoutSec) {
+function Invoke-Sandbox([string]$sw, [int]$timeoutSec, [switch]$AllowFails) {
   # every pass answers with its own nonce: an answer left by an earlier pass (or a pass that timed out) never counts
   $n = [guid]::NewGuid().ToString('N')
   Remove-Item C:\ProgramData\avbp\sbx_resp.json -Force -ea 0
   Invoke-AsSystem "powershell -NoProfile -ExecutionPolicy Bypass -File `"$sbx`" -Mode setup $sw -Nonce $n" $timeoutSec | Select-Object -Last 3 | Out-Host
   $r = Get-Content C:\ProgramData\avbp\sbx_resp.json -Raw -ea 0 | ConvertFrom-Json
   if (-not $r -or $r.nonce -ne $n) { throw "sandbox setup $sw gave no answer of its own (timed out or crashed)" }
-  if (-not $r.ok) { throw "sandbox setup $sw failed: $($r.fails -join ' | ')" }
+  if (-not $r.ok -and -not $AllowFails) { throw "sandbox setup $sw failed: $($r.fails -join ' | ')" }
   $r
 }
-Invoke-Sandbox '-NoScan' 1800 | Out-Null
+# first pass: creates the agent user only. Its write checks fail on a fresh disk until the -Scan pass below closes the holes.
+Invoke-Sandbox '-NoScan' 1800 -AllowFails | Out-Null
 # first batch logon of the agent creates its profile (setup then hides it from the desktop user)
 Add-Type -AssemblyName System.Web
 $pw = [System.Web.Security.Membership]::GeneratePassword(40, 8)

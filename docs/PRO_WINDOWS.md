@@ -1,6 +1,6 @@
 ---
 title: Pro desktop tasks on Windows (and macOS)
-summary: Build the Windows GPU image for the DaVinci Resolve tasks, run a task on a cloud VM or on your own machine, grade it; licences you need.
+summary: Set up a Windows GPU machine for the DaVinci Resolve tasks (any cloud VM or PC), run a task on it or on your own machine, grade it; licences you need.
 read_when: Building the Windows image, running a Resolve or Premiere task, running any desktop task on a machine where the app is installed, or checking what the sandbox enforces.
 ---
 
@@ -13,59 +13,61 @@ Tasks: `resolve-dinner-scene-cut` and `resolve-kitchen-scene-fine-cut` (DaVinci 
 
 | path | runs on | what |
 |---|---|---|
-| `scripts/pro/images/windows-gpu/` | your machine + a GCE builder | image build: `build_gce.sh`, `bootstrap.ps1`, `setup.ps1`, `setup/NN_*.ps1` |
+| `scripts/pro/images/windows-gpu/` | the Windows GPU machine | machine setup: `bootstrap.ps1`, `setup.ps1`, `setup/NN_*.ps1` (any cloud VM or PC) |
 | `scripts/pro/avb_pro/apphost/` | the app machine (VM or your PC/Mac) | runtime: stage, app reset, guarded screen server, computer MCP, agent launch, sandbox, harvest |
-| `scripts/pro/avb_pro/standalone/` | your machine | `gce_run.py` (fresh VM per run), `local_run.py` (this machine), `grade.py` |
+| `scripts/pro/avb_pro/standalone/` | your machine | `local_run.py` (this machine), `grade.py` |
 | `scripts/pro/avb_pro/envs/{windows_vm,local_desktop,ssh_desktop}.py` | Harbor host | Harbor's desktop environments (`-e windows-vm`, `-e local-desktop`) on the same runtime |
+| `scripts/pro/providers/` | your machine | optional cloud providers that create the Windows VM for you (`gce/`: Google Compute Engine) |
 | `scripts/pro/avb_pro/apphost/gate.py`, `scripts/pro/avb_pro/desktop_mcp.py` | app machine / operator container | the agent gate and its MCP shims (`avb-desktop-mcp computer|shell`) |
 | `scripts/pro/avb_pro/audit.py` | anywhere | post-run audit of the agent's trajectory (clean / assisted / VOID) |
 | `scripts/pro/images/grader-gui/Dockerfile` | Linux / Docker | grader for the three tasks (no app, no GPU) |
 
 ## Licences you need
 
-- **Windows.** The default, `build_gce.sh --base server2022`, starts from Google's licence-included Windows Server 2022 image;
-  GCE bills the licence (proven from scratch twice). A Windows 10/11 client image is the bring-your-own-licence option: import your own licensed image
-  (`gcloud compute images import ... --byol`) and pass `--base image:PROJECT/IMAGE`. On GCE, Microsoft's terms for client
-  Windows on cloud hosts require sole-tenant nodes; that is your responsibility. Our own calibration runs used a Windows 10
-  image (T4 virtual-workstation GPU) with no GCE licence attached.
+- **Windows.** Windows 10/11 or Windows Server 2022 with a licence that covers how you run it. On a cloud VM, a
+  licence-included Windows Server image is the simplest; client Windows on cloud hosts usually needs your own licence and the
+  provider's terms for it (e.g. dedicated hosts). That is your responsibility.
 - **DaVinci Resolve (free).** Blackmagic Design's installer is never bundled or redistributed. Download it yourself
   (website, or `setup/get_resolve.py` with your own registration details) and pass it to the build. The build checks it
-  against the pinned SHA256 of 21.0.3 build 7; another build needs `RESOLVE_SHA256=` and a re-check of the tasks
+  against the pinned SHA256 of 21.0.3 build 7; another build needs `-Sha256` and a re-check of the tasks
   (golden >= 0.95, starter ~ 0).
 - **Adobe Premiere Pro.** Install and sign in yourself; your Adobe plan must allow the machine you run on. Never baked into
   an image (the sign-in cannot be).
-- **NVIDIA GRID driver.** Google's public copy for its vWS GPU types; the vWS licence comes with the GPU type
-  (`nvidia-tesla-t4-vws`, `nvidia-l4-vws`).
+- **NVIDIA driver.** Your GPU's own driver. Cloud virtual-workstation GPUs (e.g. T4/L4 vWS) need the provider's GRID driver,
+  whose licence comes with the GPU type.
 
-## Build the image (GCE)
+## Set up a Windows GPU machine
+
+Any Windows machine with an NVIDIA GPU works: a VM from any cloud, or a dedicated PC. On that machine, elevated
+(client Windows blocks scripts by default, hence `-ExecutionPolicy Bypass`), with this repo's `scripts/pro` copied to
+`C:\avbp\src` and your installer next to it:
 
 ```
-RESOLVE_INSTALLER=./DaVinci_Resolve_21.0.3_Windows.exe \
-  scripts/pro/images/windows-gpu/build_gce.sh --base server2022 --labels team=me
+powershell -ExecutionPolicy Bypass -File C:\avbp\src\images\windows-gpu\bootstrap.ps1 C:\path\to\your_key.pub
+powershell -ExecutionPolicy Bypass -File C:\avbp\src\images\windows-gpu\setup.ps1 -Installer C:\path\to\DaVinci_Resolve_21.0.3_Windows.exe
 ```
 
-- Needs `gcloud` with a project set, GPU quota for `nvidia-tesla-t4-vws` in the zone, and an inbound `tcp:22` firewall rule
-  for your IP (not created by the script). Your ssh key: `~/.ssh/avbp_win` (made if missing), handed to the VM through
-  instance metadata.
-- The installer can also be an `https://` URL or `gs://` object; the builder then downloads it itself.
-- After the payload is copied, everything runs ON the builder (`setup.ps1 -Chain` as a SYSTEM task across its own reboots);
-  the builder powers itself off when done and the script turns its disk into an image in family `avb-pro-windows-gpu`. If
-  your machine goes offline, rerun with `--resume-from image --name <builder>`; a failed step:
-  `--resume-from <step> --name <builder>` (the builder is kept; read `C:\avbp\runs\build.log` over ssh).
-- A base image that ships other software: `--pre-setup your.ps1` runs first (e.g. disable its own screen server on :5000,
-  or move `C:\avbp` to a data partition when C: cannot grow: the build needs ~25 GB). The steps then replace an older
-  Resolve and reinstall the GRID driver cleanly.
-- Running the steps by hand on a machine you prepared (`setup.ps1`): elevated, `powershell -ExecutionPolicy Bypass -File
-  setup.ps1 -Installer ...` (client Windows blocks scripts by default).
+- `bootstrap.ps1` turns on OpenSSH (key only) for a new local admin account `avbp` with your public key. Use a dedicated
+  machine: `avbp` becomes the autologon desktop user.
+- `setup.ps1` stops at each reboot and prints the `-From <step>` to rerun with. `-Chain` instead runs unattended as SYSTEM
+  across its own reboots, logs to `C:\avbp\runs\build.log`, writes progress to COM1 (a cloud VM's serial console) and powers
+  the machine off when done, which is what a cloud image builder wants.
+- GPU: an installed NVIDIA driver is kept. `-GpuDriver <path or https URL> -GpuDriverSha256 <hex>` installs that driver
+  cleanly instead (e.g. your cloud's GRID driver for a virtual-workstation GPU).
+- A base image that ships other software: disable its own screen server on :5000 first, or move `C:\avbp` to a data partition
+  when C: cannot grow (the setup needs ~25 GB). The steps replace an older Resolve.
 - Steps: `10_base` (desktop user `avbp` with autologon, password only in the LSA secret; UAC on; no lock screen),
-  `20_gpu` (GRID 582.16), `30_tools` (Python 3.12.10, Node 24 + Claude Code 2.1.325, Git, ffmpeg 9.1; all SHA256-pinned),
-  `40_resolve`, `50_runtime` (runtime + token-guarded screen server at logon, 1920x1200, RDP disconnect returns to the
-  console), `60_firstrun` (walks Resolve's first-start screens once), `70_sandbox`, `90_verify`.
-- About an hour; most of it is the driver, Resolve and the sandbox scan.
+  `20_gpu` (the NVIDIA driver, above), `30_tools` (Python 3.12.10, Node 24 + Claude Code 2.1.325, Git, ffmpeg 9.1; all
+  SHA256-pinned), `40_resolve`, `50_runtime` (runtime + token-guarded screen server at logon, 1920x1200, RDP disconnect
+  returns to the console), `60_firstrun` (walks Resolve's first-start screens once), `70_sandbox`, `90_verify`.
+- About an hour; most of it is the driver, Resolve and the sandbox scan. Then snapshot it as an image with your cloud's
+  tools if you want fresh machines per run.
+- Optional: `scripts/pro/providers/gce/` does all of this on Google Compute Engine (builder VM, image, a fresh VM per trial).
+  See its README.
 
 ## Materials layout
 
-One folder per task (a dataset revision, a `gs://` prefix, or a local folder):
+One folder per task (a dataset revision over https, or a local folder):
 
 ```
 task.json        app, deadline, starter, setup steps, deliverables (with {TASK_DIR} {MEDIA_DIR} {OUT_DIR}), grader command
@@ -77,23 +79,6 @@ manifest.json    for https sources: every file with bytes + sha256
 
 Media paths inside starter projects are rewritten to the staged media at stage time (Resolve disk-database projects:
 `apphost/dbreloc.py`; `.drp` packages: the task's own `setup_media.py`; `.prproj`: `apps.Premiere.relocate`).
-
-## Run on a cloud VM
-
-```
-python scripts/pro/avb_pro/standalone/gce_run.py --task resolve-kitchen-scene-fine-cut \
-  --materials gs://YOUR_BUCKET/materials/resolve-kitchen-scene-fine-cut --mode reference --out runs/
-ANTHROPIC_API_KEY=... python .../gce_run.py ... --mode agent --sandbox --model claude-opus-5-5
-python scripts/pro/avb_pro/standalone/grade.py --materials <local copy> --run runs/<jid>
-```
-
-- One fresh VM per run, labelled as you ask, stopped (never deleted) at the end; the VM powers itself off 15 minutes after the
-  run unless the host pulled it (pick it up later with `--collect JID --reuse-vm NAME`).
-- `--mode reference` copies the golden deliverables into place (the oracle, must grade >= 0.95); `--mode noop` delivers
-  nothing (must grade ~ 0); `--mode agent` runs the agent until the task's deadline (130 min for Resolve).
-- The runtime runs in the desktop session; the app is started non-elevated; the agent's prompt is the brief plus a harness note
-  (`apphost/notes/`). Each tool result carries the minutes left; up to 3 one-line nudges when a turn ends with time left and
-  nothing delivered; hard kill at deadline + 2 min; files written after the deadline count only as they were at the deadline.
 
 ## Run on your own machine
 
@@ -113,8 +98,8 @@ python scripts/pro/avb_pro/standalone/local_run.py --task premiere-padel-club-re
 ## Run under Harbor
 
 ```
-./avb run resolve-kitchen-scene-fine-cut -a oracle -e windows-vm --ek vm=attach --ek vm_host=<VM address> --ek ssh_key=~/.ssh/k
-./avb run resolve-kitchen-scene-fine-cut -a claude-code -m anthropic/claude-opus-5-5 -e windows-vm --ek vm=create --ek gce_zone=<z>
+./avb run resolve-kitchen-scene-fine-cut -a oracle -e windows-vm --ek vm_host=<machine address> --ek ssh_key=~/.ssh/k
+./avb run resolve-kitchen-scene-fine-cut -a claude-code -m anthropic/<model> -e windows-vm --ek vm_host=<machine address>
 ./avb run premiere-padel-club-recap -a claude-code -e local-desktop [--ek python=<py>] [--ek wipe_app_state=true] \
     [--ek ssh=user@pc --ek remote_python=... --ek remote_root=...]
 ```
@@ -140,8 +125,9 @@ python scripts/pro/avb_pro/standalone/local_run.py --task premiere-padel-club-re
   (dataset revision `fd3e188d`, SHA256 per file) and, on a fresh clone, downloaded from that revision with `HF_TOKEN`. The
   operator and grader images fetch theirs at build time; with `HF_TOKEN` set in the launching shell, Modal builds
   (`--ek container=modal`) get it as an ephemeral build secret (`envs/modal_hf.py`), never written into a layer.
-- `vm=attach --ek vm_host=ADDR` needs only ssh to a VM made from the image (no gcloud rights on the Harbor host); `vm=create`
-  makes and deletes one per trial. Linux Docker hosts: the tunnel binds the docker0 address (the container's route to the host).
+- `windows-vm` needs only ssh to a machine set up as above, and leaves it running. A provider environment can create and
+  delete a VM per trial instead (`-e gce-windows-vm`, `scripts/pro/providers/gce/`). Linux Docker hosts: the tunnel binds the docker0
+  address (the container's route to the host).
 - `local-desktop`: Harbor and the app on this machine, or `--ek ssh=user@pc` for a Windows PC you reach over ssh (Python 3.12 with
   `requirements-win.txt` there). No sandbox: the agent gets the computer tool only.
 
@@ -161,7 +147,7 @@ scripts/pro/images/grader-gui`), or with `--local` on a Linux machine with pytho
 The Resolve tasks' judge needs `GEMINI_API_KEY`. Output: `RUN/reward.json` = `{"reward": x, "details": {...}}`; a grader
 error gives `reward: null`.
 
-## Sandbox (cloud VM, `--sandbox`)
+## Sandbox (`windows-vm`, on by default)
 
 The agent CLI runs as `avbpagent`, a standard user with batch logon only (session 0: no desktop, no clipboard), and gets an
 inspection shell plus the `computer` tool. Every edit, save, export and render must happen in the app through that tool.
@@ -186,7 +172,7 @@ inspection shell plus the `computer` tool. Every edit, save, export and render m
 ## Known limits
 
 - Resolve's first-start walk-through clicks fixed positions (21.0.3 at 1920x1200); another build needs `60_firstrun` checked.
-- A vWS GPU offers 1920x1200 only after its licence is checked out, which can be a minute after logon; the runtime retries
+- A cloud virtual-workstation GPU offers 1920x1200 only after its licence is checked out, which can be a minute after logon; the runtime retries
   the display mode before every reset.
 - Under Harbor, deliverables are harvested when the agent's turn ends (Harbor's timeout), not from a deadline snapshot.
 - The desktop user stays a local administrator (the runtime and the image steps run as it); the lockdown above closes the

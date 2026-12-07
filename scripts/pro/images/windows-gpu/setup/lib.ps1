@@ -5,10 +5,6 @@ $ProgressPreference = 'SilentlyContinue'
 $AV = 'C:\avbp'
 $DL = "$AV\dl"
 $PINS = @{
-  # NVIDIA GRID (vWS) driver for T4/L4 virtual workstations, served by Google from a public bucket. 582.16 = vGPU 19.4,
-  # the build the calibration runs used.
-  grid      = @{ url = 'https://storage.googleapis.com/nvidia-drivers-us-public/GRID/vGPU19.4/582.16_grid_win10_win11_server2022_server2025_dch_64bit_international.exe'
-                 sha = '23758d7365f3e421d481b5c40290f0cc6a1ff44dcf0f50add1d06761cf2a7ae8' }
   # python.org's NuGet build of 3.12.10: a self-contained folder (no installer, no registry), so it never collides with a
   # Python a base image already has
   python    = @{ url = 'https://www.nuget.org/api/v2/package/python/3.12.10'
@@ -45,14 +41,7 @@ function Get-Pinned([string]$url, [string]$sha, [string]$name = '') {
 function Desktop-User { 'avbp' }
 function Sid-Of([string]$u) { (New-Object Security.Principal.NTAccount($u)).Translate([Security.Principal.SecurityIdentifier]).Value }
 
-function Get-Url([string]$src, [string]$dst) {
-  # http(s)://... or gs://bucket/object (gs uses the VM's service-account token from the metadata server)
-  if ($src -match '^gs://([^/]+)/(.+)$') {
-    $tok = (Invoke-RestMethod -Headers @{ 'Metadata-Flavor' = 'Google' } -Uri 'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token').access_token
-    $u = "https://storage.googleapis.com/download/storage/v1/b/$($Matches[1])/o/$([uri]::EscapeDataString($Matches[2]))?alt=media"
-    $wc = New-Object Net.WebClient; $wc.Headers.Add('Authorization', "Bearer $tok"); $wc.DownloadFile($u, $dst); $tok = $null
-  } else { (New-Object Net.WebClient).DownloadFile($src, $dst) }
-}
+function Get-Url([string]$src, [string]$dst) { (New-Object Net.WebClient).DownloadFile($src, $dst) }   # http(s)://...
 
 function Invoke-AsSystem([string]$cmdline, [int]$timeoutSec = 7200) {
   # run a command line as SYSTEM (one-shot scheduled task) and wait for it; output goes to C:\ProgramData\avbp\last_system.txt

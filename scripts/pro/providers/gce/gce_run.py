@@ -1,34 +1,36 @@
-"""gce_run.py -- run one Windows app task on a fresh GCE VM from the image built by scripts/pro/images/windows-gpu/build_gce.sh.
+"""gce_run.py -- run one Windows app task on a fresh GCE VM from the image built by build_image.sh (optional GCE provider).
 
   python gce_run.py --task resolve-dinner-scene-cut --materials SRC --mode reference|noop|agent --out LOCAL_DIR
                     [--image-family avb-pro-windows-gpu | --image NAME] [--zone Z] [--name VM] [--labels k=v,...]
                     [--sandbox] [--agent claude-code --model ID] [--keep-running] [--reuse-vm NAME]
 
-SRC (the task's materials, docs/PRO_WINDOWS.md) is fetched ON the VM: gs://... (the VM gets a read-only storage scope) or
-https://... (manifest.json). Agent mode reads the API key from $ANTHROPIC_API_KEY here and hands it to the VM over ssh stdin
+SRC (the task's materials, docs/PRO_WINDOWS.md) is fetched ON the VM: https://... with a manifest.json (e.g. the Hugging
+Face dataset) or a folder already on the VM. The VM gets no service account. Agent mode reads the API key from $ANTHROPIC_API_KEY here and hands it to the VM over ssh stdin
 (admin-only file, deleted by the runtime once read). The run folder comes back to LOCAL_DIR/<jid>/; grade it with grade.py.
 The VM is STOPPED at the end (never deleted) unless --keep-running. Stdlib + gcloud + ssh/scp."""
-import argparse, json, os, shlex, subprocess, sys, tarfile, tempfile, time, uuid
+import argparse, json, os, subprocess, sys, tempfile, time, uuid
 
-PRO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # scripts/pro
-PY = r"C:\avbp\venv\Scripts\python.exe"
-RT = r"C:\avbp\runtime\apphost\runtime.py"
-
-
-def sh(cmd, **kw):
-    return subprocess.run(cmd, capture_output=True, text=True, **kw)
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(os.path.dirname(HERE)))   # scripts/pro
+from avb_pro.sshhost import PRO, PY, RT, SshHost, push_runtime, sh  # noqa: E402
 
 
-class VM:
-    def __init__(self, name, zone, key, user="avbp", port=22, known_hosts=False):
-        self.name, self.zone, self.key, self.user, self.port = name, zone, key, user, port
-        self.ip = None
-        self.known_hosts = known_hosts   # True: a machine you own (ssh= desktops): its host key is checked against ~/.ssh/known_hosts
+def startup_script():
+    """GCE startup script: the ssh key from the instance metadata, then the generic bootstrap"""
+    d = tempfile.mkdtemp(prefix="avbp-gce-")
+    p = os.path.join(d, "startup.ps1")
+    with open(p, "w") as f:
+        f.write(open(os.path.join(HERE, "metadata_key.ps1")).read() + "\n"
+                + open(os.path.join(PRO, "images", "windows-gpu", "bootstrap.ps1")).read())
+    return p
 
-    def opts(self):
-        hk = (["-o", "StrictHostKeyChecking=accept-new"] if self.known_hosts
-              else ["-o", "StrictHostKeyChecking=no", "-o", "UserKnownHostsFile=/dev/null"])   # a throwaway VM made by this run
-        return ["-i", self.key, *hk, "-o", "LogLevel=ERROR"]
+
+class VM(SshHost):
+    """a GCE VM (gcloud) that is then reached over ssh"""
+
+    def __init__(self, name, zone, key):
+        super().__init__(None, key, name=name)
+        self.zone = zone
 
     def gc(self, *a, check=True):
         r = sh(["gcloud", "compute", "instances", *a, "--zone", self.zone])
@@ -36,11 +38,12 @@ class VM:
             raise RuntimeError(f"gcloud {' '.join(a[:2])}: {r.stderr.strip()[-400:]}")
         return r.stdout
 
-    def create(self, image_args, labels, scopes, mt, gpu, disk_gb=None):
+    def create(self, image_args, labels, mt, gpu, disk_gb=None):
         self.gc("create", self.name, "--machine-type", mt, "--accelerator", f"type={gpu},count=1", "--maintenance-policy", "TERMINATE",
-                *image_args, *(["--boot-disk-size", f"{disk_gb}GB"] if disk_gb else []), "--boot-disk-type", "pd-balanced", *scopes,
+                *image_args, *(["--boot-disk-size", f"{disk_gb}GB"] if disk_gb else []), "--boot-disk-type", "pd-balanced",
+                "--no-scopes", "--no-service-account",
                 "--metadata", f"avbp-ssh-pubkey={open(self.key + '.pub').read().strip()}",
-                "--metadata-from-file", f"windows-startup-script-ps1={os.path.join(PRO, 'images', 'windows-gpu', 'bootstrap.ps1')}",
+                "--metadata-from-file", f"windows-startup-script-ps1={startup_script()}",
                 *(["--labels", labels] if labels else []))
 
     def start(self):
@@ -50,62 +53,6 @@ class VM:
     def addr(self):
         self.ip = self.gc("describe", self.name, "--format=value(networkInterfaces[0].accessConfigs[0].natIP)").strip()
         return self.ip
-
-    def ssh_base(self):
-        return ["ssh", *self.opts(),
-                "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=30", "-p", str(self.port), f"{self.user}@{self.ip}"]
-
-    def ps(self, script, stdin=None, timeout=900, check=True):
-        r = subprocess.run(self.ssh_base() + [script], input=stdin, capture_output=True, text=True, timeout=timeout)
-        if check and r.returncode:
-            raise RuntimeError(f"remote failed ({r.returncode}): {script[:120]} :: {(r.stdout + r.stderr).strip()[-600:]}")
-        return r.stdout
-
-    def wait_ssh(self, mins=25):
-        t0 = time.time()
-        while time.time() - t0 < mins * 60:
-            try:
-                if "ready" in self.ps("'ready'", timeout=40, check=False):
-                    return
-            except subprocess.TimeoutExpired:
-                pass
-            time.sleep(15)
-        raise RuntimeError("ssh did not come up")
-
-    def wait_desktop(self, mins=10):
-        """the autologon session and its screen server are up"""
-        t0 = time.time()
-        while time.time() - t0 < mins * 60:
-            o = self.ps("try { Invoke-WebRequest -UseBasicParsing -TimeoutSec 5 http://127.0.0.1:5000/status | Out-Null; 'cu-up' } catch { 'cu-down' }", check=False)
-            if "cu-up" in o:
-                return
-            time.sleep(10)
-        raise RuntimeError("desktop session / screen server not up")
-
-    def put(self, local, remote):
-        r = subprocess.run(["scp", "-P", str(self.port), *self.opts(),
-                            local, f"{self.user}@{self.ip}:{remote}"], capture_output=True, text=True)
-        if r.returncode:
-            raise RuntimeError(f"scp put: {r.stderr[-300:]}")
-
-    def get_dir(self, remote, local):
-        os.makedirs(local, exist_ok=True)
-        r = subprocess.run(["scp", "-r", "-P", str(self.port), *self.opts(),
-                            f"{self.user}@{self.ip}:{remote}/*", local], capture_output=True, text=True)
-        if r.returncode:
-            raise RuntimeError(f"scp get: {r.stderr[-300:]}")
-
-
-def push_runtime(vm, log):
-    """the runtime from this checkout replaces the image's copy (so a fix needs no image rebuild)"""
-    with tempfile.TemporaryDirectory() as d:
-        t = os.path.join(d, "rt.tgz")
-        with tarfile.open(t, "w:gz") as z:
-            z.add(os.path.join(PRO, "avb_pro", "apphost"), arcname="apphost", filter=lambda i: None if "__pycache__" in i.name else i)
-        vm.put(t, "C:/avbp/runs/rt.tgz")
-    vm.ps(r"cd C:\avbp\runs; tar -xzf rt.tgz; robocopy apphost C:\avbp\runtime\apphost /MIR /NFL /NDL /NJH /NJS /NP | Out-Null; "
-          r"Remove-Item -Recurse -Force apphost, rt.tgz; 'ok'")
-    log("runtime pushed")
 
 
 def main():
@@ -120,7 +67,6 @@ def main():
     ap.add_argument("--no-push-runtime", action="store_true")
     ap.add_argument("--disk-gb", type=int, help="boot disk size (default: the image's size)")
     ap.add_argument("--collect", metavar="JID", help="only pull an earlier run JID from --reuse-vm (after this host was offline)")
-    ap.add_argument("--service-account", help="for gs:// materials: a service account that can read them (default: the project's compute default)")
     ap.add_argument("--ssh-key", default=os.environ.get("AVBP_SSH_KEY", os.path.expanduser("~/.ssh/avbp_win")))
     a = ap.parse_args()
     jid = a.collect or (time.strftime("%m%d-%H%M%S-") + a.mode + "-" + uuid.uuid4().hex[:4])
@@ -139,10 +85,8 @@ def main():
         img = ["--image", a.image] if a.image else ["--image-family", a.image_family]
         if a.image_project:
             img += ["--image-project", a.image_project]
-        scopes = ((["--service-account", a.service_account] if a.service_account else []) + ["--scopes", "storage-ro"]
-                  if a.materials.startswith("gs://") else ["--no-scopes", "--no-service-account"])
         log(f"creating {vm.name} ({a.machine_type} + {a.gpu}) from {img[1]}")
-        vm.create(img, a.labels, scopes, a.machine_type, a.gpu, a.disk_gb)
+        vm.create(img, a.labels, a.machine_type, a.gpu, a.disk_gb)
     vm.addr(); log(f"vm {vm.name} {vm.ip}")
     st = {"ok": False}
     try:

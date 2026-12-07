@@ -1,25 +1,31 @@
-# setup.ps1 [-Installer <DaVinci Resolve installer: path|https URL|gs://>] [-Sha256 <hex>] [-From <step>] [-Chain]
-# Runs the image setup steps (setup\*.ps1) on this Windows machine, elevated.
-#  -Chain (what build_gce.sh uses): runs unattended as SYSTEM, reboots where a step needs it and continues by itself after the
+# setup.ps1 [-Installer <DaVinci Resolve installer: path|https URL>] [-Sha256 <hex>]
+#           [-GpuDriver <NVIDIA driver installer: path|https URL> [-GpuDriverSha256 <hex>]] [-From <step>] [-Chain]
+# Runs the image setup steps (setup\*.ps1) on this Windows machine (any Windows 10/11 or Server 2022 with an NVIDIA GPU),
+# elevated, after bootstrap.ps1. 20_gpu.ps1 keeps an NVIDIA driver that is already installed; -GpuDriver installs that one
+# instead (e.g. your cloud's driver for its virtual-workstation GPUs).
+#  -Chain (what the cloud image builders use): runs unattended as SYSTEM, reboots where a step needs it and continues by itself after the
 #         reboot (startup task avbp-build-chain), logs to C:\avbp\runs\build.log, ends with C:\avbp\runs\BUILD-OK (or BUILD-FAIL)
 #         and powers the machine off, so nothing depends on the machine that started it.
 #  without -Chain: for a machine you prepared yourself; at a REBOOT it stops and tells you the -From to rerun with.
-param([string]$Installer = '', [string]$Sha256 = '', [string]$From = '10_base.ps1', [switch]$Chain)
+param([string]$Installer = '', [string]$Sha256 = '', [string]$GpuDriver = '', [string]$GpuDriverSha256 = '',
+      [string]$From = '10_base.ps1', [switch]$Chain)
 $ErrorActionPreference = 'Stop'
 $steps = '10_base.ps1', '20_gpu.ps1', 'REBOOT', '30_tools.ps1', '40_resolve.ps1', '50_runtime.ps1', 'REBOOT', '60_firstrun.ps1', '70_sandbox.ps1', '90_verify.ps1'
 $st = 'C:\avbp\build_state.json'; $log = 'C:\avbp\runs\build.log'
 New-Item -ItemType Directory -Force C:\avbp\runs | Out-Null
 if ($Chain) {
-  if (Test-Path $st) { $s = Get-Content $st -Raw | ConvertFrom-Json; $From = $s.next; $Installer = $s.installer; $Sha256 = $s.sha256 }
+  if (Test-Path $st) { $s = Get-Content $st -Raw | ConvertFrom-Json; $From = $s.next; $Installer = $s.installer; $Sha256 = $s.sha256
+                        $GpuDriver = "$($s.gpu_driver)"; $GpuDriverSha256 = "$($s.gpu_driver_sha256)" }
   Remove-Item C:\avbp\runs\BUILD-OK, C:\avbp\runs\BUILD-FAIL -ea 0
   Start-Transcript -Append -Path $log | Out-Null
 }
-function Serial($m) {   # GCE shows COM1 as serial port 1: the build host reads the result there even after the VM powered off
+function Serial($m) {   # progress on COM1: a cloud VM's serial console shows it, even after the VM powered off (no-op without COM1)
   for ($i = 0; $i -lt 5; $i++) { try { $p = New-Object System.IO.Ports.SerialPort COM1, 115200; $p.Open(); $p.WriteLine($m); $p.Close(); break } catch { Start-Sleep 2 } }
-  try { Invoke-RestMethod -Method Put -Headers @{ 'Metadata-Flavor' = 'Google' } -Body $m -TimeoutSec 5 `
-          -Uri 'http://metadata.google.internal/computeMetadata/v1/instance/guest-attributes/avbp/build' | Out-Null } catch {}
 }
-function Save-Next($next) { @{ next = $next; installer = $Installer; sha256 = $Sha256 } | ConvertTo-Json | Set-Content $st -Encoding ascii }
+function Save-Next($next) {
+  @{ next = $next; installer = $Installer; sha256 = $Sha256; gpu_driver = $GpuDriver; gpu_driver_sha256 = $GpuDriverSha256 } |
+    ConvertTo-Json | Set-Content $st -Encoding ascii
+}
 $go = $false
 try {
   for ($i = 0; $i -lt $steps.Count; $i++) {
@@ -41,6 +47,7 @@ try {
     if ($s -eq '40_resolve.ps1') {
       if (-not $Installer) { throw '-Installer is required for 40_resolve.ps1' }
       if ($Sha256) { & "$PSScriptRoot\setup\$s" -Installer $Installer -Sha256 $Sha256 } else { & "$PSScriptRoot\setup\$s" -Installer $Installer }
+    } elseif ($s -eq '20_gpu.ps1') { & "$PSScriptRoot\setup\$s" -Driver $GpuDriver -Sha256 $GpuDriverSha256
     } else { & "$PSScriptRoot\setup\$s" }
   }
   "$(Get-Date -f s) SETUP-DONE"

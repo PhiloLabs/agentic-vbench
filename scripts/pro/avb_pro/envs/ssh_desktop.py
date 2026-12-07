@@ -1,4 +1,5 @@
-"""A Windows desktop reached over ssh: the image's cloud VM (windows_vm.py) or your own Windows PC (local_desktop.py, ssh=...).
+"""A Windows desktop reached over ssh: a machine set up from the image scripts (windows_vm.py) or your own Windows PC
+(local_desktop.py, ssh=...).
 
 On the desktop, in its logged-on session (one-shot interactive scheduled tasks), this runs avb_pro/apphost:
   stage    materials -> runtime.py prepare (task folder, app reset with the starter, the brief with this machine's paths)
@@ -23,7 +24,7 @@ from pathlib import Path
 
 from avb_pro.envs.desktop import Desktop, DesktopHandle
 from avb_pro.envs.package import package_dir
-from avb_pro.standalone.gce_run import VM
+from avb_pro.sshhost import SshHost
 
 PRO = Path(__file__).resolve().parents[2]            # scripts/pro
 LOGS = ["prompt.md", "prepare.json", "meta.json", "gate.log", "cu_mcp.log", "cu_guard.log", "proc_watch.log", "shell_calls.jsonl", "sandbox_helper.log",
@@ -42,7 +43,7 @@ def docker_host_addr() -> str:
 
 
 class SshDesktop(Desktop):
-    def __init__(self, vm: VM, *, py: str, apphost: str, root: str, desktop_user: str, sandbox: bool, local_port: int,
+    def __init__(self, vm: SshHost, *, py: str, apphost: str, root: str, desktop_user: str, sandbox: bool, local_port: int,
                  gate_port: int = 5100, start_cu: int | None = None, env: dict | None = None, materials: str | None = None,
                  desktop_url: str | None = None, push_runtime: bool = True):
         self.vm, self.py, self.apphost, self.root = vm, py, apphost.rstrip("\\"), root.rstrip("\\")

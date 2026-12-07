@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# build_gce.sh -- build the Windows GPU image for the app tasks on Google Compute Engine (gcloud + PowerShell over ssh).
+# build_image.sh -- optional GCE provider: build the Windows GPU image for the app tasks on Google Compute Engine
+# (gcloud + PowerShell over ssh). The setup itself is the cloud-neutral scripts/pro/images/windows-gpu/ (docs/PRO_WINDOWS.md).
 #
-#   RESOLVE_INSTALLER=<path|https URL|gs://...> ./build_gce.sh [--base server2022|image:PROJECT/IMAGE] [--zone Z] [--name N]
+#   RESOLVE_INSTALLER=<path|https URL> ./build_image.sh [--base server2022|image:PROJECT/IMAGE] [--zone Z] [--name N]
 #        [--image-name I] [--labels k=v,...] [--delete-builder] [--resume-from STEP|image --name EXISTING_BUILDER]
 #        [--pre-setup FILE.ps1]   (your own first step for a base image that needs cleaning, e.g. a pre-loaded Windows 10 image)
 #
 # Steps: builder VM (n1-standard-8 + 1x T4 virtual-workstation GPU, 200 GB) from the base image -> bootstrap.ps1 (sshd, desktop
 # user) -> payload over ssh -> setup.ps1 -Chain runs the rest ON the builder (SYSTEM task, survives its own reboots and this
-# machine going offline; progress on serial port 1): setup\10_base (autologon, UAC on, no lock screen) -> 20_gpu (NVIDIA GRID driver) -> reboot -> 30_tools (Python,
+# machine going offline; progress on serial port 1): setup\10_base (autologon, UAC on, no lock screen) -> 20_gpu (NVIDIA GRID driver for the T4 vWS GPU, below) -> reboot -> 30_tools (Python,
 # Node + Claude Code, Git, ffmpeg) -> 40_resolve (YOUR installer, sha256-pinned) -> 50_runtime (task runtime, token-guarded screen
 # server) -> reboot -> 60_firstrun (Resolve's first-start dialogs) -> 70_sandbox (agent sandbox, writable-path scan) ->
 # 90_verify -> the builder powers itself off -> image (family avb-pro-windows-gpu).
@@ -15,14 +16,18 @@
 # Windows licence: --base server2022 uses Google's licence-included Windows Server 2022 image (licence billed by GCE).
 # --base image:... is your own image (e.g. an imported Windows 10/11): you must hold the licence for it (docs/PRO_WINDOWS.md).
 set -euo pipefail
-HERE=$(cd "$(dirname "$0")" && pwd); PRO=$(cd "$HERE/../.." && pwd)
+HERE=$(cd "$(dirname "$0")" && pwd); PRO=$(cd "$HERE/../.." && pwd); WIN="$PRO/images/windows-gpu"
 BASE=server2022; ZONE=${ZONE:-us-central1-a}; NAME=avbp-win-build-$(date +%m%d%H%M); IMAGE=""; LABELS=""; DELETE=0; RESUME=""
 MT=${MT:-n1-standard-8}; GPU=${GPU:-nvidia-tesla-t4-vws}; DISK=${DISK:-200}
 while [ $# -gt 0 ]; do case "$1" in
   --base) BASE=$2; shift 2;; --zone) ZONE=$2; shift 2;; --name) NAME=$2; shift 2;; --image-name) IMAGE=$2; shift 2;;
   --labels) LABELS=$2; shift 2;; --delete-builder) DELETE=1; shift;; --resume-from) RESUME=$2; shift 2;; --pre-setup) PRE=$2; shift 2;;
   *) echo "unknown arg $1"; exit 2;; esac; done
-: "${RESOLVE_INSTALLER:?set RESOLVE_INSTALLER to your DaVinci Resolve 21.0.3 Windows installer (path, https URL or gs://)}"
+: "${RESOLVE_INSTALLER:?set RESOLVE_INSTALLER to your DaVinci Resolve 21.0.3 Windows installer (path or https URL)}"
+# NVIDIA GRID (vWS) driver for GCE's T4/L4 virtual-workstation GPUs, from Google's public driver bucket. 582.16 = vGPU 19.4,
+# the build the calibration runs used.
+GPU_DRIVER=${GPU_DRIVER:-https://storage.googleapis.com/nvidia-drivers-us-public/GRID/vGPU19.4/582.16_grid_win10_win11_server2022_server2025_dch_64bit_international.exe}
+GPU_DRIVER_SHA256=${GPU_DRIVER_SHA256:-23758d7365f3e421d481b5c40290f0cc6a1ff44dcf0f50add1d06761cf2a7ae8}
 IMAGE=${IMAGE:-avbp-win-resolve-$(date +%Y%m%d-%H%M)}
 KEY=${AVBP_SSH_KEY:-$HOME/.ssh/avbp_win}
 [ -f "$KEY" ] || ssh-keygen -q -t ed25519 -N '' -C avbp-win -f "$KEY"
@@ -33,13 +38,12 @@ case "$BASE" in
   image:*) P=${BASE#image:}; if [[ $P == */* ]]; then SRC=(--image "${P#*/}" --image-project "${P%%/*}"); else SRC=(--image "$P"); fi;;
   *) echo "--base server2022|image:[PROJECT/]IMAGE"; exit 2;;
 esac
-SCOPES=(--no-scopes --no-service-account)
-[[ "$RESOLVE_INSTALLER" == gs://* ]] && SCOPES=(--scopes storage-ro)
+STARTUP=$(mktemp -t avbp_startup.XXXXXX); cat "$HERE/metadata_key.ps1" "$WIN/bootstrap.ps1" > "$STARTUP"
 if [ -z "$RESUME" ]; then
 say "builder $NAME in $ZONE from $BASE ($MT + $GPU)"
 gcloud compute instances create "$NAME" --zone "$ZONE" --machine-type "$MT" --accelerator "type=$GPU,count=1" \
-  --maintenance-policy TERMINATE "${SRC[@]}" --boot-disk-size "${DISK}GB" --boot-disk-type pd-balanced "${SCOPES[@]}" \
-  --metadata-from-file windows-startup-script-ps1="$HERE/bootstrap.ps1" --metadata avbp-ssh-pubkey="$(cat "$KEY.pub")",enable-guest-attributes=TRUE \
+  --maintenance-policy TERMINATE "${SRC[@]}" --boot-disk-size "${DISK}GB" --boot-disk-type pd-balanced --no-scopes --no-service-account \
+  --metadata-from-file windows-startup-script-ps1="$STARTUP" --metadata avbp-ssh-pubkey="$(cat "$KEY.pub")" \
   ${LABELS:+--labels "$LABELS"} >>"$LOG" 2>&1
 elif [ "$RESUME" = image ]; then say "waiting for builder $NAME (setup chain already started)"
 else say "resuming builder $NAME from $RESUME"; gcloud compute instances start "$NAME" --zone "$ZONE" >>"$LOG" 2>&1 || true; fi
@@ -74,8 +78,8 @@ fi
   # lines already on the serial port (an earlier chain on this builder) are not this chain's result
   BASE_LINES=$(gcloud compute instances get-serial-port-output "$NAME" --zone "$ZONE" --port 1 2>/dev/null | grep -a -c 'AVBP-BUILD-' || true)
   say "starting the setup chain on the builder from $FROM"
-  printf '%s\n%s\n%s\n' "$FROM" "$INST" "${RESOLVE_SHA256:-}" | rps 'shutdown /a 2>$null; $l = @([Console]::In.ReadToEnd() -split "`n" | % { $_.Trim() });
-    @{ next = $l[0]; installer = $l[1]; sha256 = $l[2] } | ConvertTo-Json | Set-Content C:\avbp\build_state.json -Encoding ascii
+  printf '%s\n%s\n%s\n%s\n%s\n' "$FROM" "$INST" "${RESOLVE_SHA256:-}" "$GPU_DRIVER" "$GPU_DRIVER_SHA256" | rps 'shutdown /a 2>$null; $l = @([Console]::In.ReadToEnd() -split "`n" | % { $_.Trim() });
+    @{ next = $l[0]; installer = $l[1]; sha256 = $l[2]; gpu_driver = $l[3]; gpu_driver_sha256 = $l[4] } | ConvertTo-Json | Set-Content C:\avbp\build_state.json -Encoding ascii
     $a = New-ScheduledTaskAction -Execute powershell.exe -Argument "-NoProfile -ExecutionPolicy Bypass -File C:\avbp\src\images\windows-gpu\setup.ps1 -Chain"
     $t = New-ScheduledTaskTrigger -AtStartup; $t.Delay = "PT90S"
     Register-ScheduledTask -TaskName avbp-build-chain -Action $a -Trigger $t -User SYSTEM -RunLevel Highest -Force | Out-Null
