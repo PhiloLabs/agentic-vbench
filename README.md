@@ -18,6 +18,8 @@ Built on [Harbor](https://www.harborframework.com/) — agent installation, sand
 
 ## 🔥 News
 
+*   **`2026.09.25`** 📊 AgenticVBench is cited in the [Qwen3.8-Omni-Flash release](https://qwen.ai/blog?id=qwen3.8-omni-flash) from the Qwen team.
+*   **`2026.09.24`** 🎉 AgenticVBench has been accepted to **NeurIPS 2026**!
 *   **`2026.06.01`** 📖 Our paper is now public on [arXiv](https://arxiv.org/abs/2605.27705) — read the full description of the benchmark, task families, and verifier design.
 
 ---
