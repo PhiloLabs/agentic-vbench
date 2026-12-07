@@ -18,7 +18,7 @@ their calibrated limits zeroes the reward rather than merely discounting it.
                              and outcome_l1 <= OUTCOME_L1_MAX and founder_l1 <= FOUNDER_L1_MAX
              0.0           otherwise
 
-All five raw values are still reported in reward.json regardless of outcome,
+All five raw values are still reported in details.json regardless of outcome,
 so a reviewer auditing a 0.0 can see exactly which gate failed and by how
 much -- this is a scoring-mechanics detail, not something the agent prompt
 should reveal (see instruction.md).
@@ -290,8 +290,10 @@ def main():
 
 def _write(a, result):
     os.makedirs(os.path.dirname(a.reward_json), exist_ok=True)
-    with open(a.reward_json, 'w') as fh:
+    with open(os.path.join(os.path.dirname(a.reward_json), 'details.json'), 'w') as fh:
         json.dump(result, fh, indent=1, sort_keys=True)
+    with open(a.reward_json, 'w') as fh:
+        json.dump({'reward': round(result.get('reward', 0.0), 4)}, fh, indent=1)
     with open(a.reward_txt, 'w') as fh:
         fh.write('%.4f\n' % result.get('reward', 0.0))
     print(json.dumps(result, indent=1, sort_keys=True))

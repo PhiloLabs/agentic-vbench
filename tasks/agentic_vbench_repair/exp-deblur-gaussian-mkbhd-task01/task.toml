@@ -33,3 +33,6 @@ MATERIALS_URL = "https://huggingface.co/datasets/ameddserM/agentic_vbench_video_
 
 [solution.env]
 MATERIALS_URL = "https://huggingface.co/datasets/ameddserM/agentic_vbench_video_repair/resolve/main/materials/exp-deblur-gaussian-mkbhd-task01.zip"
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier", "unpinned-python-dependency"]

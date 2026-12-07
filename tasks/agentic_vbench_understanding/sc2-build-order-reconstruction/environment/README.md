@@ -42,7 +42,7 @@ python steps/solve/tests/judge.py \
   --gt steps/solve/tests/gt.json \
   --reward-json "$(pwd)/out/reward.json" \
   --reward-txt "$(pwd)/out/reward.txt"
-# -> out/reward.json: {"reward": ..., "details": {...}}
+# -> out/reward.json: {"reward": ...}; out/details.json: {"reward": ..., "details": {...}}
 ```
 
 ## Hosting

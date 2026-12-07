@@ -178,7 +178,7 @@ class JudgeTest(unittest.TestCase):
                 ],
                 check=True,
             )
-            result = json.loads(reward_json.read_text(encoding="utf-8"))
+            result = json.loads(reward_json.with_name("details.json").read_text(encoding="utf-8"))
             self.assertEqual(result["reward"], 0.0)
             self.assertIn("invalid solution", result["details"]["reason"])
             self.assertFalse(artifact.exists())
@@ -222,7 +222,7 @@ class JudgeTest(unittest.TestCase):
                 ],
                 check=True,
             )
-            result = json.loads(reward_json.read_text(encoding="utf-8"))
+            result = json.loads(reward_json.with_name("details.json").read_text(encoding="utf-8"))
             self.assertEqual(result["reward"], 0.0)
             self.assertIn("aliases ground truth", result["details"]["reason"])
             self.assertFalse(artifact.exists())

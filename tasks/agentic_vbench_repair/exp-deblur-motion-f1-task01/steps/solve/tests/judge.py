@@ -343,7 +343,9 @@ def main():
             else:
                 result = score_deblur(out_frames, clean_frames, corr_frames, mask, window)
 
-    args.reward_json.write_text(json.dumps(result, indent=2))
+    args.reward_json.with_name("details.json").write_text(json.dumps(result, indent=2))
+
+    args.reward_json.write_text(json.dumps({"reward": round(result["reward"], 6)}))
     args.reward_txt.write_text(f"{result['reward']:.6f}\n")
     print(json.dumps(result, indent=2))
     return 0

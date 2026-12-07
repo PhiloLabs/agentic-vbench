@@ -6,12 +6,12 @@
 # from the post-game timeline + a second annotator; economy fields from the
 # client's per-minute gold-lead series). The agent never sees this file.
 #
-# gt.json lives verifier-side next to judge.py; the oracle runs with the task source
-# tree available, so it reads it from there and echoes it to the agent-output path.
+# The solve step cannot see /tests, so the oracle ships its own copy of gt.json
+# (identical to tests/gt.json) and echoes it to the agent-output path.
 set -euo pipefail
 
 mkdir -p /workspace/output
-GT="$(dirname "$0")/../tests/gt.json"
+GT="$(dirname "$0")/gt.json"
 
 python3 - "$GT" <<'PY'
 import json, sys

@@ -190,7 +190,8 @@ def main() -> None:
         except Exception:
             pass
     try:
-        Path(args.reward_json).write_text(json.dumps(result, indent=2))
+        Path(args.reward_json).with_name("details.json").write_text(json.dumps(result, indent=2))
+        Path(args.reward_json).write_text(json.dumps({"reward": round(result["reward"], 4)}))
         Path(args.reward_txt).write_text(f"{result['reward']:.4f}\n")
     except Exception:
         pass

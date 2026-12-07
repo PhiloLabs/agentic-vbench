@@ -89,7 +89,10 @@ broken passthrough lands at 0 directly.
 
 ## Reward output
 
-Each judge writes `/logs/verifier/reward.json`:
+Each judge writes `/logs/verifier/reward.json` with the score alone,
+`{"reward": 0.412}`. Harbor (0.28) reads `reward.json` before `reward.txt`,
+treats every key in it as a reward and rejects non-numeric values, so the
+breakdown goes to `/logs/verifier/details.json`:
 
 ```json
 {

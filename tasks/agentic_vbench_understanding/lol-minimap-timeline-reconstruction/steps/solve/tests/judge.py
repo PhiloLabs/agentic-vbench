@@ -115,7 +115,8 @@ def main():
     detail["tolerance_s"] = TOL
     out = {"reward": round(reward, 4), "details": detail}
     args.reward_json.parent.mkdir(parents=True, exist_ok=True)
-    args.reward_json.write_text(json.dumps(out, indent=2))
+    args.reward_json.with_name("details.json").write_text(json.dumps(out, indent=2))
+    args.reward_json.write_text(json.dumps({"reward": out["reward"]}, indent=2))
     args.reward_txt.write_text(f"{round(reward, 4)}\n")
     print(json.dumps(out))
 
