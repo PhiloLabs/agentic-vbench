@@ -1,0 +1,15 @@
+{
+ "dataset": "philo-labs/agentic-vbench-pro",
+ "files": {
+  "kitchen_comes_home.drt": {
+   "bytes": 24996,
+   "sha256": "6f52fba1680e7f2d2aaa11bf7f5ad3ed635a841de623d02bf1486fd7f83fe73b"
+  },
+  "kitchen_comes_home.mp4": {
+   "bytes": 51927662,
+   "sha256": "4c5b23a0f83fac39613d0061f829f77a56f8c20288b8406d41ad3cee871c4a14"
+  }
+ },
+ "prefix": "tasks/resolve-kitchen-scene-fine-cut/reference/",
+ "revision": "fd3e188dc95a54857af8423135b8ae33f911320d"
+}

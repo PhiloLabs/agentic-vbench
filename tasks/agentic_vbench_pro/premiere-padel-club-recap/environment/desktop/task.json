@@ -1,0 +1,27 @@
+{
+ "_doc": "Desktop runtime spec (scripts/pro/avb_pro/apphost/runtime.py): staged with environment/data/task/ as agent/; docs/PRO_WINDOWS.md",
+ "slug": "premiere-padel-club-recap",
+ "app": "premiere",
+ "app_version": "26",
+ "timeline": "1080x1920@23.976",
+ "deadline_min": 120,
+ "brief": [
+  "agent/brief.md",
+  "agent/knowledge.md"
+ ],
+ "agent_dir": "agent",
+ "media_dir": "assets",
+ "starter": {
+  "kind": "prproj",
+  "prproj": "starter/starter.prproj",
+  "strip": "padel"
+ },
+ "setup": [],
+ "note": "premiere",
+ "note_vars": {},
+ "deliverables": [
+  "{OUT_DIR}/padel_club_day_recap.prproj",
+  "{OUT_DIR}/padel_club_day_recap.mp4"
+ ],
+ "hidden": []
+}

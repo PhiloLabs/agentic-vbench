@@ -1,0 +1,25 @@
+{
+ "_doc": "Desktop runtime spec (scripts/pro/avb_pro/apphost/runtime.py): staged with environment/data/task/ as agent/; docs/PRO_WINDOWS.md",
+ "slug": "resolve-kitchen-scene-fine-cut",
+ "app": "resolve",
+ "app_version": "21.0.3",
+ "timeline": "1280x720@23.976",
+ "deadline_min": 130,
+ "brief": "agent/brief.md",
+ "agent_dir": "agent",
+ "starter": {
+  "kind": "resolve_db_zip",
+  "zip": "starter/project.zip",
+  "project": "kitchen_comehome"
+ },
+ "setup": [],
+ "note": "resolve_open",
+ "note_vars": {},
+ "deliverables": [
+  "{OUT_DIR}/kitchen_comes_home.drt",
+  "{OUT_DIR}/kitchen_comes_home.mp4"
+ ],
+ "hidden": [
+  "starter"
+ ]
+}

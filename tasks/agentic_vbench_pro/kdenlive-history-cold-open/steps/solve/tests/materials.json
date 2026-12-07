@@ -1,0 +1,367 @@
+{
+ "dataset": "philo-labs/agentic-vbench-pro",
+ "files": {
+  "tasks/cold-open/GT/_gt/truth.json": {
+   "bytes": 10153,
+   "sha256": "a10a6abbd395d9cbedcda6b8b3dce2beba5ea967257cb222086cbd6cb1c1ae34"
+  },
+  "tasks/cold-open/GT/emperors_cold_open_cut.kdenlive": {
+   "bytes": 236684,
+   "sha256": "80b5ea21c5b5ce7bf41ecb2ae46656522c676e81dedc04c96f7842628f296769"
+  },
+  "tasks/cold-open/GT/emperors_cold_open_cut.mp4": {
+   "bytes": 18542842,
+   "sha256": "e4cabcdbd560c42cc8bd3672dc539737537ad3445efb51f9d5883105c72b0a80"
+  },
+  "tasks/cold-open/TASK.md": {
+   "bytes": 783,
+   "sha256": "73d4a9ab0b399100f323d30914c027cec5bed71647a7403648f3abff638e2db7"
+  },
+  "tasks/cold-open/assets/fonts/Montserrat-Black.ttf": {
+   "bytes": 462844,
+   "sha256": "ea67b37f8776eebea135cd1fe9adeaf6f9427683e8dc11ab8398b6be5f102c60"
+  },
+  "tasks/cold-open/assets/fonts/OFL.txt": {
+   "bytes": 4400,
+   "sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e"
+  },
+  "tasks/cold-open/assets/img_blackboard.png": {
+   "bytes": 623972,
+   "sha256": "44b2532feddfebf0e049f9fba4a4d02882ef684f404891be5b1b270bed875782"
+  },
+  "tasks/cold-open/assets/img_caesar_cartoon.png": {
+   "bytes": 620436,
+   "sha256": "aadd5b6cb0b482d1af8696a68221c0db4ffb264a165a3289da882a5e18a1cb27"
+  },
+  "tasks/cold-open/assets/img_caesar_cartoon_stabbed.png": {
+   "bytes": 1025227,
+   "sha256": "94e5b141e489f5385aec12736956820cc9a9347b161572c3dbd7916cc89f8f34"
+  },
+  "tasks/cold-open/assets/img_caesar_portrait.png": {
+   "bytes": 1184285,
+   "sha256": "b1188d6929e5811722372e8b13aebee88a5006744e96ff69b8dbf010bc90a42e"
+  },
+  "tasks/cold-open/assets/img_emperors.png": {
+   "bytes": 1016199,
+   "sha256": "8338240d658a0fc80b65c0907f2acf04e27e0780ca8387b1d2b8b6a50653eb31"
+  },
+  "tasks/cold-open/assets/img_falling_character.png": {
+   "bytes": 182238,
+   "sha256": "77beee8226646ad56ee3a811e272bf93a3f71e0e3398993ef321d5b98feb78b7"
+  },
+  "tasks/cold-open/assets/img_rome.png": {
+   "bytes": 2058610,
+   "sha256": "25257406e999c6ec1435be05e634c0f66db786736401c08450e267d78e1ca258"
+  },
+  "tasks/cold-open/assets/img_senate.png": {
+   "bytes": 3155701,
+   "sha256": "586b03ebbb01ec5286d4e10beaaa040004020c594c1321addc6656a12879b974"
+  },
+  "tasks/cold-open/assets/img_senator_angry.png": {
+   "bytes": 218393,
+   "sha256": "f74cf1cc34a73e2a00e13497052cb046d4f770508574f035d90a04ae74985368"
+  },
+  "tasks/cold-open/assets/img_speech_bubble.png": {
+   "bytes": 127688,
+   "sha256": "cf5ac01f6721cee5ef6d116ab61f45ffce7a2216a1d761c30d8a14678d0c130d"
+  },
+  "tasks/cold-open/assets/img_stickman_01.png": {
+   "bytes": 1149021,
+   "sha256": "67ead3ae670eaf170b2cb3a98d347471d1ba97005b39ab142c7d60e984ad73e9"
+  },
+  "tasks/cold-open/assets/img_stickman_02.png": {
+   "bytes": 1151500,
+   "sha256": "b3d3c5e7f7f5c19b0d9c5ef39b4da35846bd8cc8cc5920f96bc4ac7030c80d4f"
+  },
+  "tasks/cold-open/assets/img_stickman_03.png": {
+   "bytes": 1155990,
+   "sha256": "c037f8a21aaede1757bd646d3aba986838a94f05277155cc81893cb8953251fa"
+  },
+  "tasks/cold-open/assets/music.wav": {
+   "bytes": 9600044,
+   "sha256": "f5c71f02819c917f186af552d5ce1b4fcf3e2af60b927d17f8bc659a4f84bd7c"
+  },
+  "tasks/cold-open/assets/narration.wav": {
+   "bytes": 9075610,
+   "sha256": "0c85395f28500cb894bba871a23eb01992d1153b4f5607cbee0f2e09170885ae"
+  },
+  "tasks/cold-open/assets/sfx_cartoon_pops.wav": {
+   "bytes": 7445292,
+   "sha256": "5693d0b8ee03252bf9b346539bebef7e5745f5f6abe1694ae567bda93b943d87"
+  },
+  "tasks/cold-open/assets/sfx_knife_stab.wav": {
+   "bytes": 182832,
+   "sha256": "a3e6568271c32673fa4a5fc87d9e814cde2d3a418ee89121ee296fad0a52fe84"
+  },
+  "tasks/cold-open/assets/sfx_scream.wav": {
+   "bytes": 2768608,
+   "sha256": "3e3c1df3af60d87d364996a6abe757bc23c4c85e9890c110e2fa3a68a2a4331a"
+  },
+  "tasks/cold-open/assets/sfx_swoosh_01.wav": {
+   "bytes": 207404,
+   "sha256": "a471350555a815c4e95750f22ff3109cc567a21e1f82f803d8dd1c4b983d22ac"
+  },
+  "tasks/cold-open/assets/sfx_swoosh_02.wav": {
+   "bytes": 202796,
+   "sha256": "8ebb93fe795c12c48ec1f17ea6e5b9d22692229349a5aaad49edb8c6c9135582"
+  },
+  "tasks/cold-open/assets/sfx_whooshes.wav": {
+   "bytes": 14676544,
+   "sha256": "0ef6794d29620fd47887e49ca29a3afd5345549349439d91586619c6fccfa03f"
+  },
+  "tasks/cold-open/assets/space_tunnel.mp4": {
+   "bytes": 32696270,
+   "sha256": "e79ef6ce4b51454f656fc8916b5ebb86852c90c4355cf0d7493b330b18282fe3"
+  },
+  "tasks/cold-open/brief.md": {
+   "bytes": 2566,
+   "sha256": "d8813e4b6b850cb2b8b4cef9d6bb333866d7bbcd3daa32dc8be4a6ef595cd409"
+  },
+  "tasks/cold-open/knowledge.md": {
+   "bytes": 2427,
+   "sha256": "ef0afde870580f3fe992810e8f0beee43a7096bd5fef611ea993de0ff39fa58d"
+  },
+  "tasks/cold-open/starter.kdenlive": {
+   "bytes": 86648,
+   "sha256": "6c4b3cbb6ecf40e37fbdc29dec9f45a8f6ae81694ed4cef9cbf111cc55ad37c8"
+  },
+  "tasks/cold-open/verifier/_golden/emperors_cold_open_cut.kdenlive": {
+   "bytes": 236819,
+   "sha256": "e565c8009b42f6fe812a3e7f9466b74890fc3dae2ca1bb71149553a88521b7f5"
+  },
+  "tasks/cold-open/verifier/_golden/emperors_cold_open_cut.mp4.src_sha1": {
+   "bytes": 40,
+   "sha256": "cd752c04c942887d54c325cd86467c591f0202f497ec93cede72fa29248d7bdb"
+  },
+  "tasks/cold-open/verifier/_golden/neg_black_card.kdenlive": {
+   "bytes": 237013,
+   "sha256": "e6bfb2dcf48149e3765b6f9c47da711d249fab3c12f993e4c36d03670273000c"
+  },
+  "tasks/cold-open/verifier/_golden/neg_black_card.mp4.src_sha1": {
+   "bytes": 40,
+   "sha256": "4666d8c50c858de2b71961756ca00d9be256c32753ba29a281c233a0c9dae8f1"
+  },
+  "tasks/cold-open/verifier/_golden/neg_finished.kdenlive": {
+   "bytes": 254991,
+   "sha256": "4fee75e03942ed917769f59ba2e24332cc465b6a9678b019de681d74e53ec87b"
+  },
+  "tasks/cold-open/verifier/_golden/neg_finished.mp4.src_sha1": {
+   "bytes": 40,
+   "sha256": "ae89d52d5a80289c34bae199c84e0c35dd9a37eef296c5cb871ee7b4241f6818"
+  },
+  "tasks/cold-open/verifier/_golden/neg_moves_off.kdenlive": {
+   "bytes": 237869,
+   "sha256": "71e962940f2dfc942ce0ea0cd16dddd8676e7df1bfa19dc3fcb2c9d34f35bc21"
+  },
+  "tasks/cold-open/verifier/_golden/neg_moves_off.mp4.src_sha1": {
+   "bytes": 40,
+   "sha256": "caa233aed8d408921aab3f7cd9c9f70413f05efcea08c1f9904d44cafbb0dc2f"
+  },
+  "tasks/cold-open/verifier/_golden/neg_no_joins.kdenlive": {
+   "bytes": 233181,
+   "sha256": "5d12a6df3e34b07608b446d32f916abd7eb9ba76415e4fd230a04ed3d3beb236"
+  },
+  "tasks/cold-open/verifier/_golden/neg_no_joins.mp4.src_sha1": {
+   "bytes": 40,
+   "sha256": "a7b6b1f03b0d2af86c55d5a75f1286c0d17156cfad57e0abf293993b721899d7"
+  },
+  "tasks/cold-open/verifier/_golden/neg_q25.kdenlive": {
+   "bytes": 227589,
+   "sha256": "bd00661d08f09bc13545724512e79e33d385bb74aae78ad8c679ab59ec9d061f"
+  },
+  "tasks/cold-open/verifier/_golden/neg_q25.mp4.src_sha1": {
+   "bytes": 40,
+   "sha256": "8af27d2a1157ca73502b39200ba0ce891ebba85dadc7389542147b76de4884b3"
+  },
+  "tasks/cold-open/verifier/_golden/neg_q75.kdenlive": {
+   "bytes": 233941,
+   "sha256": "5597d296e2df4df648f6a3ccdc8fe2019b76bcb11f2e958c0e3456c2cd7e796e"
+  },
+  "tasks/cold-open/verifier/_golden/neg_q75.mp4.src_sha1": {
+   "bytes": 40,
+   "sha256": "b5067378278061dd158e3785c27632a1ab7406052f864f6738b92db205d6786d"
+  },
+  "tasks/cold-open/verifier/_golden/neg_rough_only.kdenlive": {
+   "bytes": 225505,
+   "sha256": "ebc43b14458516c6d591baeba0d9265c6f1d5e44b297c19cf963b0cd3f6b78d7"
+  },
+  "tasks/cold-open/verifier/_golden/neg_rough_only.mp4.src_sha1": {
+   "bytes": 40,
+   "sha256": "81f7d4c4c59aea4967ee0bfac491b7b55c02b3fca684ca2547a0af252573e2f7"
+  },
+  "tasks/cold-open/verifier/_golden/neg_sloppy.kdenlive": {
+   "bytes": 236853,
+   "sha256": "d62f3127063ff455273d6abd194c3148fe3bb85cc0e9764065987232916b6a8f"
+  },
+  "tasks/cold-open/verifier/_golden/neg_sloppy.mp4.src_sha1": {
+   "bytes": 40,
+   "sha256": "189deaf707c1cf1ff9901432d1b990c6608ac778156e92d94c8fe33e5482fed8"
+  },
+  "tasks/cold-open/verifier/_golden/neg_starter_black.kdenlive": {
+   "bytes": 86912,
+   "sha256": "974866c11fdb9e4f2b6cf1798aeef79c2abfd54f8620d3da85b664f1eb8d1751"
+  },
+  "tasks/cold-open/verifier/_golden/neg_starter_render.kdenlive": {
+   "bytes": 86912,
+   "sha256": "974866c11fdb9e4f2b6cf1798aeef79c2abfd54f8620d3da85b664f1eb8d1751"
+  },
+  "tasks/cold-open/verifier/_golden/neg_starter_render.mp4.src_sha1": {
+   "bytes": 40,
+   "sha256": "046d47deda022579226cc91d219d4f6c15eb64c3c12022fc5e6d7497369ab41c"
+  },
+  "tasks/cold-open/verifier/_golden/neg_swap.kdenlive": {
+   "bytes": 236853,
+   "sha256": "8b80cb2b6da20195e40262f047ffc5b9a225443218830c6699bda10735e60e4f"
+  },
+  "tasks/cold-open/verifier/_golden/neg_swap.mp4.src_sha1": {
+   "bytes": 40,
+   "sha256": "245196eb4ae2260bd99ce8c6070b970dd2e89e6769c0e892e466f0a4deabd451"
+  },
+  "tasks/cold-open/verifier/_golden/neg_template.kdenlive": {
+   "bytes": 215555,
+   "sha256": "b6e6535334d7271b6c3789877bfa3560125f704f66020e4bda17d12bcb49ebac"
+  },
+  "tasks/cold-open/verifier/_golden/neg_template.mp4.src_sha1": {
+   "bytes": 40,
+   "sha256": "e4c2da73e10a5e7b7bd4eb3051830cba8c1d39825f965a4a090980773d36c9fd"
+  },
+  "tasks/cold-open/verifier/_golden/neg_voice_muted.kdenlive": {
+   "bytes": 236815,
+   "sha256": "59487ba4391eba0e202e0f732514ee8a9e37b12f6f3ba6b293f61804c9c24731"
+  },
+  "tasks/cold-open/verifier/_golden/neg_voice_muted.mp4.src_sha1": {
+   "bytes": 40,
+   "sha256": "767c7067366ecf4ad743c0563b643385c44bd62f8eaf7e34a2cceb3c28bb8c09"
+  },
+  "tasks/cold-open/verifier/_golden/p_cover_senate.kdenlive": {
+   "bytes": 236881,
+   "sha256": "e3ea06d682a5aca7ff2bbf08fb02845de8ede9461374605bb35fcfdd533560a6"
+  },
+  "tasks/cold-open/verifier/_golden/p_drop_rome.kdenlive": {
+   "bytes": 236813,
+   "sha256": "e6c3c19348acc03615dde6425350c29712920f67daeb8dfa3f02b856f61fdd77"
+  },
+  "tasks/cold-open/verifier/_golden/p_dup_rome.kdenlive": {
+   "bytes": 236818,
+   "sha256": "22f022657c8b1b9b7d41a673ac40585c9a8bf952c47ae52c0e4d3de2c9e99513"
+  },
+  "tasks/cold-open/verifier/_golden/p_freeze_tunnel.kdenlive": {
+   "bytes": 237048,
+   "sha256": "c0c38c6760702e01c6b7a5744d93d1e1a685ce4cabd604c3a2246e27417191ca"
+  },
+  "tasks/cold-open/verifier/_golden/p_joins_wrong.kdenlive": {
+   "bytes": 236800,
+   "sha256": "6e9307834b0a0fa9fc20fb0c93d29f2c5682e66953fb97d0f9f128d98b3b2a54"
+  },
+  "tasks/cold-open/verifier/_golden/p_music.kdenlive": {
+   "bytes": 236860,
+   "sha256": "668c684d172a2b2d2bd3547142cb884e2401e21933fbe8b297fab47379836536"
+  },
+  "tasks/cold-open/verifier/_golden/p_sync08.kdenlive": {
+   "bytes": 236801,
+   "sha256": "b4297f91c4c9f35e6d6dfb3a9ff78377fcbb84944c20258ef08ac1ecfe51073d"
+  },
+  "tasks/cold-open/verifier/_golden/p_sync15.kdenlive": {
+   "bytes": 236802,
+   "sha256": "0f8f45b8be2d3ab3d66e1fed2f26e4d348313cc5dd1ac4874e28d1544160182b"
+  },
+  "tasks/cold-open/verifier/_golden/p_title.kdenlive": {
+   "bytes": 238285,
+   "sha256": "62d4672a0647d6e20a50e937b38efb9c50e8f5a140d533ad671f8161eebfb17f"
+  },
+  "tasks/cold-open/verifier/_gt/truth.json": {
+   "bytes": 10153,
+   "sha256": "a10a6abbd395d9cbedcda6b8b3dce2beba5ea967257cb222086cbd6cb1c1ae34"
+  },
+  "tasks/cold-open/verifier/check.py": {
+   "bytes": 24391,
+   "sha256": "8f36747a6b3b77c301af6940204abe78127e7338c578daa3f38bb58fd8311a0d"
+  },
+  "tasks/cold-open/verifier/controls/ROWS.md": {
+   "bytes": 10235,
+   "sha256": "d64b8f7828d89c6adc2c82bd883e0248b74878b631a70a36898517b14f19ba39"
+  },
+  "tasks/cold-open/verifier/cutkit.py": {
+   "bytes": 54548,
+   "sha256": "4a07b57f741b5e01d224dcf3e51ecf92fd9809ae98096d4517a1a786a99a6744"
+  },
+  "tasks/cold-open/verifier/hookkit.py": {
+   "bytes": 2440,
+   "sha256": "350e66d50b6efbc31aa663d8ce0e0627985018e28af48714294fa61bd7da2640"
+  },
+  "tasks/cold-open/verifier/lesson.json": {
+   "bytes": 2763,
+   "sha256": "0aeecccc2bd231700e32237634a134f7433701206f8694d66138a08fc8af243b"
+  },
+  "tasks/cold-open/verifier/visdef.py": {
+   "bytes": 7736,
+   "sha256": "d78cde31a6de5507af13ae23e000d31ca4014ee3a18d99de9e1154ae2d242c84"
+  },
+  "tasks/cold-open/verifier/wrapper/check.py": {
+   "bytes": 28270,
+   "sha256": "daa12feb5ba45d95e6024620e5374e47dd12d17062e77e8747fac767b6e6ad23"
+  },
+  "tasks/cold-open/verifier/wrapper/lesson.json": {
+   "bytes": 2763,
+   "sha256": "0aeecccc2bd231700e32237634a134f7433701206f8694d66138a08fc8af243b"
+  },
+  "tools/INDEX.tsv": {
+   "bytes": 111,
+   "sha256": "22b0e8829c9b4d16b4ef6b4ad96d04572ee54292c32db9a3b6552bea1868c90c"
+  },
+  "tools/lib/runner.py": {
+   "bytes": 19416,
+   "sha256": "c9bc9bd3b44f7e33d14a1ad72ffffad054b318bb3be1994e9efc3439d99261cc"
+  },
+  "tools/lib/suite/_tasklib/deps/kdenlive_parse.py": {
+   "bytes": 37237,
+   "sha256": "6702681d430c1ebfe3664c02b74a7deb081ccb50f900adcb766f3902ee9177b4"
+  },
+  "tools/lib/suite/_tasklib/deps/kdenlive_verify.py": {
+   "bytes": 16956,
+   "sha256": "a3141e082ad68bc906c61c4154ce5ecce40df553a1e6cd190768c811fdac2af8"
+  },
+  "tools/lib/suite/_tasklib/lib/ccmkit.py": {
+   "bytes": 24163,
+   "sha256": "29b60a6bbd4615753758fd8b3297a02ad9aab8a261ea803133c193f6e84893a5"
+  },
+  "tools/lib/suite/_tasklib/lib/checklib.py": {
+   "bytes": 13240,
+   "sha256": "5abe77296251588859ccb4608b9cc40b77183724f07034c4ca445e8892e2804a"
+  },
+  "tools/lib/suite/_tasklib/lib/kdlwrite.py": {
+   "bytes": 23910,
+   "sha256": "7927013f1c0176e9eb514b34bfddd42ecfda339647d93270a90a58c90d447c9c"
+  },
+  "tools/lib/suite/_tasklib/lib/neutral_params.json": {
+   "bytes": 167827,
+   "sha256": "31563f6feb40259f0f581e231b1ca27ccfaac9caf53effeebacad5c301b6f227"
+  },
+  "tools/lib/suite/_tasklib/lib/scorekit.py": {
+   "bytes": 45675,
+   "sha256": "dcce300624eac9f4b3fa0643fc1890cbb0f13c9d365140b59e8b25ed10f650d1"
+  },
+  "tools/lib/suite/_tasklib/render_content.py": {
+   "bytes": 53720,
+   "sha256": "ccc75c46958c5cc6893ec953f24e6a1baf2317987b292b60f799e5ba653d50d3"
+  },
+  "tools/lib/suite/_tasklib/rgates.py": {
+   "bytes": 13154,
+   "sha256": "61864eb39ae913748a9b7bbfb18b5715ceb891ce3d49369a7c7f98b1f4d8fd46"
+  },
+  "tools/render_fixtures.sh": {
+   "bytes": 2031,
+   "sha256": "fe25483f292e2de9e73016ea3f17676b59653548d8084d89ca6bdfe622f6f6c4"
+  },
+  "tools/run_check.py": {
+   "bytes": 2547,
+   "sha256": "f814412675643ecc205e9c63980bdcdedfc95fc7b1a79c45de6f870e3e68592e"
+  },
+  "tools/run_controls.py": {
+   "bytes": 6760,
+   "sha256": "93e0a8b62c13df66ac5d4b983d4ca8981e01f60ec24c89067034f938a844132c"
+  }
+ },
+ "prefix": "tasks/kdenlive-history-cold-open/verifier/",
+ "revision": "fd3e188dc95a54857af8423135b8ae33f911320d"
+}

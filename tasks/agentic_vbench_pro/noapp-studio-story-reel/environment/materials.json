@@ -1,0 +1,203 @@
+{
+ "dataset": "philo-labs/agentic-vbench-pro",
+ "files": {
+  "BRIEF.md": {
+   "bytes": 6258,
+   "sha256": "e91ac7b3151c7e5000c33fb2f9107adf3862583e5a515abb8ab7297ba3e426f3"
+  },
+  "edl/EDL_GUIDE.md": {
+   "bytes": 4828,
+   "sha256": "17a574f19af4bc55502490a9847261ac49a4ec79d4564b4b20f284313aca4eeb"
+  },
+  "edl/edl_schema.json": {
+   "bytes": 12575,
+   "sha256": "dd1fd42ad9899be21c5c374b9103eb8290c5a40abd3cd11cf52280b37a04af52"
+  },
+  "edl/validate_edl.py": {
+   "bytes": 8359,
+   "sha256": "ccea0e64d4b9c5f15d0cced63cb061fb880dedb76857fb35fabb7bbaa4817f35"
+  },
+  "media/README.md": {
+   "bytes": 3120,
+   "sha256": "7eb8f702c0fc512c6cd69d1a71cd0ada4a1ad8d7c87a366c59e074476bde7e16"
+  },
+  "media/audio/music/music.wav": {
+   "bytes": 35946764,
+   "sha256": "63150b2685df50247b2bede9166a125b9a8c34576f5f7ca55a05d9f3368cc1fc"
+  },
+  "media/audio/sfx/beep_chime.wav": {
+   "bytes": 41516,
+   "sha256": "cac4a01d0949b52d12ceda7edbb2f15037c1db368f8f948c295a23c4e8bf1baa"
+  },
+  "media/audio/sfx/button.wav": {
+   "bytes": 281644,
+   "sha256": "61b8ffbbc9f53beadcd32315ec7c386e7a9e1ae317b7e8310cd2415382366bf8"
+  },
+  "media/audio/sfx/cash_register.wav": {
+   "bytes": 488492,
+   "sha256": "78d61a77fc7c981e90eff91d5b23d242cf09472b638b6288a4d3e22f3711a3fc"
+  },
+  "media/audio/sfx/chain_retract.wav": {
+   "bytes": 244268,
+   "sha256": "071f5889b52bbd6f86b179599fad04593ad074d63a14bbb07df3299daea6586a"
+  },
+  "media/audio/sfx/click.wav": {
+   "bytes": 968040,
+   "sha256": "16bbe1865c957c4621a3fb5741c2da8150641e649b7a3fbb48946ba8291433ec"
+  },
+  "media/audio/sfx/glitch_transition.wav": {
+   "bytes": 2055212,
+   "sha256": "ac14e9c57f157f45c20c06ba8d0574539c3841ea3f5b254e2fecfde94d1b5118"
+  },
+  "media/audio/sfx/interface_tone.wav": {
+   "bytes": 329520,
+   "sha256": "0741bbe66739c47c75fb4bfc3d02af4dd0a284c3386ba4989369bdfac417d425"
+  },
+  "media/audio/sfx/select.wav": {
+   "bytes": 160204,
+   "sha256": "dcdf9f1437fbf9e0da0b1cb671da02dfb616fe13ea6a4f3378767e1d9eea086a"
+  },
+  "media/audio/sfx/swoosh.wav": {
+   "bytes": 256304,
+   "sha256": "2205aeeb36b013f67b41131c8785809a19d0ae1b34e8b9ff25c7eb9f7b093b62"
+  },
+  "media/audio/sfx/ui_disappear.wav": {
+   "bytes": 79192,
+   "sha256": "7bab491289e40f8edff957214a5a13a7222d01388a49bb2f761e608fac3a9efc"
+  },
+  "media/audio/sfx/warp_slide.wav": {
+   "bytes": 384044,
+   "sha256": "f8140e04873a7015e5965f0a712ed99556205f68cddc6e685f520847e52da7fc"
+  },
+  "media/audio/sfx/whoosh.wav": {
+   "bytes": 254164,
+   "sha256": "05c1bf66bead801f34835beb5f1570f130e040c156284d72dd71107317c13554"
+  },
+  "media/audio/voice/narration.wav": {
+   "bytes": 5541164,
+   "sha256": "b821e3b7382bde59f58036023e5c7d60c88f4cfa0f9978e0690c8ca41f806bcd"
+  },
+  "media/fonts/Anton-Regular.ttf": {
+   "bytes": 170812,
+   "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab"
+  },
+  "media/fonts/BodoniModa-Variable.ttf": {
+   "bytes": 162104,
+   "sha256": "550f5e34ee0a828d7941b1fe9bc58b34e5260d3f33a61532e6d0a0114e79a5cf"
+  },
+  "media/fonts/Inter-Bold.ttf": {
+   "bytes": 420428,
+   "sha256": "288316099b1e0a47a4716d159098005eef7c0066921f34e3200393dbdb01947f"
+  },
+  "media/fonts/Inter-Italic.ttf": {
+   "bytes": 417388,
+   "sha256": "bbc051dd204b5019a1aa0bc0ae2aa8a05ab13e7a3f979fa357631dc7feb6833a"
+  },
+  "media/fonts/Inter-Medium.ttf": {
+   "bytes": 417300,
+   "sha256": "97ad806f526e41546d46365bb3a393145f75b7b1568913db74549ad8b8dba872"
+  },
+  "media/fonts/Inter-Regular.ttf": {
+   "bytes": 411640,
+   "sha256": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82"
+  },
+  "media/fonts/Inter-SemiBold.ttf": {
+   "bytes": 342544,
+   "sha256": "b831e462e9e33cdb6b4368fadf1e51f728c86ab551cb859894baa2ba1f24dcd4"
+  },
+  "media/fonts/LICENSES.txt": {
+   "bytes": 300,
+   "sha256": "1a02b6f1f4cb6b00c3dba3509856c220477ca7eecaaec17a2e83f7075021775c"
+  },
+  "media/fonts/OFL.txt": {
+   "bytes": 4497,
+   "sha256": "7e946cf1171784d1015279e7dc35f827957a6b5d1f1f659ae0c98e5f5e37ed9b"
+  },
+  "media/images/graphics/calendar_2026.jpg": {
+   "bytes": 77481,
+   "sha256": "1ae34d581261d5e8b594e5a1ba8dfb42ce0f1ffbef8398910c5b1f79a5718381"
+  },
+  "media/images/people/man_black_coat.png": {
+   "bytes": 339102,
+   "sha256": "e21f1fd25ad092f987b03494124779d8249db7cec49a4fec79753664574c99bf"
+  },
+  "media/images/people/woman_in_blue_cgi.png": {
+   "bytes": 578833,
+   "sha256": "065cddfdfcd062844cb840d289ca88a5b0228e089571e9a21d406ee36959909f"
+  },
+  "media/images/products/black_tube_water_splash.jpg": {
+   "bytes": 48428,
+   "sha256": "d35fe81295af56f1c96da24027976545aed1d210442ca61120d9beb99a8f67be"
+  },
+  "media/images/products/cleansing_gel_tube.jpg": {
+   "bytes": 22869,
+   "sha256": "17dc0ceb4502831abd6bd219ce13d20d105e4a0507e8d2d86112be7ed725d689"
+  },
+  "media/images/products/face_wash_on_black.jpg": {
+   "bytes": 30482,
+   "sha256": "64603762d69a99765233a3329d07dd84abadbab4a59b5994391b2afcb8865fe6"
+  },
+  "media/images/products/ring_on_white.jpg": {
+   "bytes": 38611,
+   "sha256": "4670c791da7dca7441e0344e4e663d50eb109991d46d00cf82b105ae55caf4d3"
+  },
+  "media/images/products/serum_bottles.jpg": {
+   "bytes": 47098,
+   "sha256": "cf50349ae88f0455a750b4fd142c8c34ab90b50092a11fac6aaaf9d0f0cc9cb5"
+  },
+  "media/images/products/white_bottle_on_plinth.jpg": {
+   "bytes": 20031,
+   "sha256": "0b1570484133d9b323a5c6573aa3aca9de69532ab99d5af2698ddf84c93f5a1d"
+  },
+  "media/images/products/white_bottles_row.jpg": {
+   "bytes": 34291,
+   "sha256": "27bb8687118484fc736b2f52a29303b06de73c8e8d0c9bb4253fc34e35461fc6"
+  },
+  "media/images/web/photo_wall_scroll.jpg": {
+   "bytes": 941748,
+   "sha256": "f246f317a33c632bd681d37157296b3363e847419903f820003a0a2af43b02e0"
+  },
+  "media/images/web/studio_website.jpg": {
+   "bytes": 254718,
+   "sha256": "e638b8f20df49360e893e47139e9ff44cc6e6a0a38291910e681efd55f1ee6b5"
+  },
+  "media/models/dollar_stacks.glb": {
+   "bytes": 7172508,
+   "sha256": "d916e2c98abc1ec5ef06ce2309fa5857ace887d05b393b89cf2f5740ba787002"
+  },
+  "media/models/phone.glb": {
+   "bytes": 2546880,
+   "sha256": "c1eccfdfbd968600d72014312258ad63481914f828b2810609949d35ce3652e2"
+  },
+  "media/models/table.glb": {
+   "bytes": 209564,
+   "sha256": "a01502301b348e753e585effda0f1ae30d1c0d73c286ab036600157bb28c4595"
+  },
+  "media/video/clock.mp4": {
+   "bytes": 210040,
+   "sha256": "ab381c2b1ce5d01ad14da7614ad65e3903c2d018adb30edade31b0ef488240dc"
+  },
+  "media/video/dot_matrix_face.mp4": {
+   "bytes": 5850117,
+   "sha256": "cdbdd18ee4d18039047bbfbc3ec663fb82d9cc870d1c26111d8f4b40a8064fa8"
+  },
+  "media/video/jewellery_hand_ring.mp4": {
+   "bytes": 2079777,
+   "sha256": "35e560fce6b2359b85c8b19aa2265db2f6ab78903b76444df53679e7fd98dfea"
+  },
+  "media/video/jewellery_woman_portrait.mp4": {
+   "bytes": 2445147,
+   "sha256": "8bdb7ab15c8dc080957132fd8198a3fae11fa3526ab8e3e257a3fa87deb582af"
+  },
+  "media/video/ring_sky_clip.mp4": {
+   "bytes": 14077664,
+   "sha256": "d7605479f449f3112f8e5794846a599df7a0c36c0ee2912d8ab288cfd26c7ed9"
+  },
+  "out/project/.keep": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+ },
+ "prefix": "tasks/noapp-studio-story-reel/agent/task/",
+ "revision": "fd3e188dc95a54857af8423135b8ae33f911320d"
+}

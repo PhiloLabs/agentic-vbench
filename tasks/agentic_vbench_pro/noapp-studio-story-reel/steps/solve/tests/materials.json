@@ -1,0 +1,3279 @@
+{
+ "dataset": "philo-labs/agentic-vbench-pro",
+ "files": {
+  "GT/_gt/truth.json": {
+   "bytes": 17749,
+   "sha256": "a62d390229571d10a3c5eeeb0498b7674f5c33080ce4ce4d4f7d58a94e94c39e"
+  },
+  "GT/brand_story.edl.json": {
+   "bytes": 233077,
+   "sha256": "da82905959380fdad46660f1ad2831f6997a880397221f8bea90eb80ce7be1a6"
+  },
+  "GT/brand_story.mp4": {
+   "bytes": 42511079,
+   "sha256": "9668784187796b252695491e51eeb00c5f0015e02af6737b6481c984ed5842a6"
+  },
+  "TASK.md": {
+   "bytes": 518,
+   "sha256": "3736a2821b873897b3fe394fdb594156f922be079e244e80c458ee3dda23e241"
+  },
+  "assets/README.md": {
+   "bytes": 2994,
+   "sha256": "88dcd971e1bf14bbd5a5d15477cd7fe4aba1fb6ca29db71a1f3b0b98b02dea63"
+  },
+  "assets/audio/music/music.wav": {
+   "bytes": 35946764,
+   "sha256": "63150b2685df50247b2bede9166a125b9a8c34576f5f7ca55a05d9f3368cc1fc"
+  },
+  "assets/audio/sfx/beep_chime.wav": {
+   "bytes": 41516,
+   "sha256": "cac4a01d0949b52d12ceda7edbb2f15037c1db368f8f948c295a23c4e8bf1baa"
+  },
+  "assets/audio/sfx/button.wav": {
+   "bytes": 281644,
+   "sha256": "61b8ffbbc9f53beadcd32315ec7c386e7a9e1ae317b7e8310cd2415382366bf8"
+  },
+  "assets/audio/sfx/cash_register.wav": {
+   "bytes": 488492,
+   "sha256": "78d61a77fc7c981e90eff91d5b23d242cf09472b638b6288a4d3e22f3711a3fc"
+  },
+  "assets/audio/sfx/chain_retract.wav": {
+   "bytes": 244268,
+   "sha256": "071f5889b52bbd6f86b179599fad04593ad074d63a14bbb07df3299daea6586a"
+  },
+  "assets/audio/sfx/click.wav": {
+   "bytes": 968040,
+   "sha256": "16bbe1865c957c4621a3fb5741c2da8150641e649b7a3fbb48946ba8291433ec"
+  },
+  "assets/audio/sfx/glitch_transition.wav": {
+   "bytes": 2055212,
+   "sha256": "ac14e9c57f157f45c20c06ba8d0574539c3841ea3f5b254e2fecfde94d1b5118"
+  },
+  "assets/audio/sfx/interface_tone.wav": {
+   "bytes": 329520,
+   "sha256": "0741bbe66739c47c75fb4bfc3d02af4dd0a284c3386ba4989369bdfac417d425"
+  },
+  "assets/audio/sfx/select.wav": {
+   "bytes": 160204,
+   "sha256": "dcdf9f1437fbf9e0da0b1cb671da02dfb616fe13ea6a4f3378767e1d9eea086a"
+  },
+  "assets/audio/sfx/swoosh.wav": {
+   "bytes": 256304,
+   "sha256": "2205aeeb36b013f67b41131c8785809a19d0ae1b34e8b9ff25c7eb9f7b093b62"
+  },
+  "assets/audio/sfx/ui_disappear.wav": {
+   "bytes": 79192,
+   "sha256": "7bab491289e40f8edff957214a5a13a7222d01388a49bb2f761e608fac3a9efc"
+  },
+  "assets/audio/sfx/warp_slide.wav": {
+   "bytes": 384044,
+   "sha256": "f8140e04873a7015e5965f0a712ed99556205f68cddc6e685f520847e52da7fc"
+  },
+  "assets/audio/sfx/whoosh.wav": {
+   "bytes": 254164,
+   "sha256": "05c1bf66bead801f34835beb5f1570f130e040c156284d72dd71107317c13554"
+  },
+  "assets/audio/voice/narration.wav": {
+   "bytes": 5541164,
+   "sha256": "b821e3b7382bde59f58036023e5c7d60c88f4cfa0f9978e0690c8ca41f806bcd"
+  },
+  "assets/fonts/Anton-Regular.ttf": {
+   "bytes": 170812,
+   "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab"
+  },
+  "assets/fonts/BodoniModa-Variable.ttf": {
+   "bytes": 162104,
+   "sha256": "550f5e34ee0a828d7941b1fe9bc58b34e5260d3f33a61532e6d0a0114e79a5cf"
+  },
+  "assets/fonts/Inter-Bold.ttf": {
+   "bytes": 420428,
+   "sha256": "288316099b1e0a47a4716d159098005eef7c0066921f34e3200393dbdb01947f"
+  },
+  "assets/fonts/Inter-Italic.ttf": {
+   "bytes": 417388,
+   "sha256": "bbc051dd204b5019a1aa0bc0ae2aa8a05ab13e7a3f979fa357631dc7feb6833a"
+  },
+  "assets/fonts/Inter-Medium.ttf": {
+   "bytes": 417300,
+   "sha256": "97ad806f526e41546d46365bb3a393145f75b7b1568913db74549ad8b8dba872"
+  },
+  "assets/fonts/Inter-Regular.ttf": {
+   "bytes": 411640,
+   "sha256": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82"
+  },
+  "assets/fonts/Inter-SemiBold.ttf": {
+   "bytes": 342544,
+   "sha256": "b831e462e9e33cdb6b4368fadf1e51f728c86ab551cb859894baa2ba1f24dcd4"
+  },
+  "assets/fonts/LICENSES.txt": {
+   "bytes": 300,
+   "sha256": "1a02b6f1f4cb6b00c3dba3509856c220477ca7eecaaec17a2e83f7075021775c"
+  },
+  "assets/fonts/OFL.txt": {
+   "bytes": 4497,
+   "sha256": "7e946cf1171784d1015279e7dc35f827957a6b5d1f1f659ae0c98e5f5e37ed9b"
+  },
+  "assets/images/graphics/calendar_2026.jpg": {
+   "bytes": 77481,
+   "sha256": "1ae34d581261d5e8b594e5a1ba8dfb42ce0f1ffbef8398910c5b1f79a5718381"
+  },
+  "assets/images/people/man_black_coat.png": {
+   "bytes": 339102,
+   "sha256": "e21f1fd25ad092f987b03494124779d8249db7cec49a4fec79753664574c99bf"
+  },
+  "assets/images/people/woman_in_blue_cgi.png": {
+   "bytes": 578833,
+   "sha256": "065cddfdfcd062844cb840d289ca88a5b0228e089571e9a21d406ee36959909f"
+  },
+  "assets/images/products/black_tube_water_splash.jpg": {
+   "bytes": 48428,
+   "sha256": "d35fe81295af56f1c96da24027976545aed1d210442ca61120d9beb99a8f67be"
+  },
+  "assets/images/products/cleansing_gel_tube.jpg": {
+   "bytes": 22869,
+   "sha256": "17dc0ceb4502831abd6bd219ce13d20d105e4a0507e8d2d86112be7ed725d689"
+  },
+  "assets/images/products/face_wash_on_black.jpg": {
+   "bytes": 30482,
+   "sha256": "64603762d69a99765233a3329d07dd84abadbab4a59b5994391b2afcb8865fe6"
+  },
+  "assets/images/products/ring_on_white.jpg": {
+   "bytes": 38611,
+   "sha256": "4670c791da7dca7441e0344e4e663d50eb109991d46d00cf82b105ae55caf4d3"
+  },
+  "assets/images/products/serum_bottles.jpg": {
+   "bytes": 47098,
+   "sha256": "cf50349ae88f0455a750b4fd142c8c34ab90b50092a11fac6aaaf9d0f0cc9cb5"
+  },
+  "assets/images/products/white_bottle_on_plinth.jpg": {
+   "bytes": 20031,
+   "sha256": "0b1570484133d9b323a5c6573aa3aca9de69532ab99d5af2698ddf84c93f5a1d"
+  },
+  "assets/images/products/white_bottles_row.jpg": {
+   "bytes": 34291,
+   "sha256": "27bb8687118484fc736b2f52a29303b06de73c8e8d0c9bb4253fc34e35461fc6"
+  },
+  "assets/images/web/photo_wall_scroll.jpg": {
+   "bytes": 941748,
+   "sha256": "f246f317a33c632bd681d37157296b3363e847419903f820003a0a2af43b02e0"
+  },
+  "assets/images/web/studio_website.jpg": {
+   "bytes": 254718,
+   "sha256": "e638b8f20df49360e893e47139e9ff44cc6e6a0a38291910e681efd55f1ee6b5"
+  },
+  "assets/models/dollar_stacks.glb": {
+   "bytes": 7172508,
+   "sha256": "d916e2c98abc1ec5ef06ce2309fa5857ace887d05b393b89cf2f5740ba787002"
+  },
+  "assets/models/phone.glb": {
+   "bytes": 2546880,
+   "sha256": "c1eccfdfbd968600d72014312258ad63481914f828b2810609949d35ce3652e2"
+  },
+  "assets/models/table.glb": {
+   "bytes": 209564,
+   "sha256": "a01502301b348e753e585effda0f1ae30d1c0d73c286ab036600157bb28c4595"
+  },
+  "assets/video/clock.mp4": {
+   "bytes": 210040,
+   "sha256": "ab381c2b1ce5d01ad14da7614ad65e3903c2d018adb30edade31b0ef488240dc"
+  },
+  "assets/video/dot_matrix_face.mp4": {
+   "bytes": 5850117,
+   "sha256": "cdbdd18ee4d18039047bbfbc3ec663fb82d9cc870d1c26111d8f4b40a8064fa8"
+  },
+  "assets/video/jewellery_hand_ring.mp4": {
+   "bytes": 2079777,
+   "sha256": "35e560fce6b2359b85c8b19aa2265db2f6ab78903b76444df53679e7fd98dfea"
+  },
+  "assets/video/jewellery_woman_portrait.mp4": {
+   "bytes": 2445147,
+   "sha256": "8bdb7ab15c8dc080957132fd8198a3fae11fa3526ab8e3e257a3fa87deb582af"
+  },
+  "assets/video/ring_sky_clip.mp4": {
+   "bytes": 14077664,
+   "sha256": "d7605479f449f3112f8e5794846a599df7a0c36c0ee2912d8ab288cfd26c7ed9"
+  },
+  "brief.md": {
+   "bytes": 6258,
+   "sha256": "e91ac7b3151c7e5000c33fb2f9107adf3862583e5a515abb8ab7297ba3e426f3"
+  },
+  "knowledge.md": {
+   "bytes": 1322,
+   "sha256": "d334341846c97ef4110f38856aa1a706921593a396981b1fd92e21dbe1f62735"
+  },
+  "starter/task/BRIEF.md": {
+   "bytes": 6258,
+   "sha256": "e91ac7b3151c7e5000c33fb2f9107adf3862583e5a515abb8ab7297ba3e426f3"
+  },
+  "starter/task/edl/EDL_GUIDE.md": {
+   "bytes": 4828,
+   "sha256": "17a574f19af4bc55502490a9847261ac49a4ec79d4564b4b20f284313aca4eeb"
+  },
+  "starter/task/edl/edl_schema.json": {
+   "bytes": 12575,
+   "sha256": "dd1fd42ad9899be21c5c374b9103eb8290c5a40abd3cd11cf52280b37a04af52"
+  },
+  "starter/task/edl/validate_edl.py": {
+   "bytes": 8359,
+   "sha256": "ccea0e64d4b9c5f15d0cced63cb061fb880dedb76857fb35fabb7bbaa4817f35"
+  },
+  "starter/task/media/README.md": {
+   "bytes": 3120,
+   "sha256": "7eb8f702c0fc512c6cd69d1a71cd0ada4a1ad8d7c87a366c59e074476bde7e16"
+  },
+  "starter/task/out/project/.keep": {
+   "bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verifier/ALLOWLIST.md": {
+   "bytes": 1130,
+   "sha256": "eb7fcdcb18ad961b0886dbfa0ad7fcdee3a724a85211ab56d43c6f283058d529"
+  },
+  "verifier/README.md": {
+   "bytes": 764,
+   "sha256": "31b0a19465ecfe333258acc7be5dcafab46f5f1ef2f1cca73c6d52ca024d158d"
+  },
+  "verifier/_gt/truth.json": {
+   "bytes": 17754,
+   "sha256": "fc6f5a8a52ca7883c6dd0b2a11b9f05d898d38245ec1219ef5e0b96a277fd412"
+  },
+  "verifier/check.py": {
+   "bytes": 26318,
+   "sha256": "0c0e24f0fb4d064f2e7dfe436b69df2ffd8fe69cf154c0aa059c5be05a1d453d"
+  },
+  "verifier/controls/c_music_hole/render.mp4": {
+   "bytes": 42502095,
+   "sha256": "02b7a0474a532f4a7b4ce171b688b727add22be2b7079f70352a79cf50e2adcc"
+  },
+  "verifier/controls/c_music_hole/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "13ddf4ba0be3fc4209fc182716872ce21776f792ebca5ef4bd164f4fe6f03a9f"
+  },
+  "verifier/controls/c_stray_frame/render.mp4": {
+   "bytes": 30700570,
+   "sha256": "0bb69a5e6cd43d1a4d3208eb4eaa72edb3ec3b563558549a5847c71036c3e766"
+  },
+  "verifier/controls/c_stray_frame/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "3eebb06d1b7c445eca73ecedc6c778e646144e7b41523b16e58e084343228a82"
+  },
+  "verifier/controls/ctl_alt_finish/render.mp4": {
+   "bytes": 18421702,
+   "sha256": "3fd7b6ce84947fe171d68c16a31617d5811c975d807c055f78139652d5584054"
+  },
+  "verifier/controls/ctl_alt_finish/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "9d7093ea9e8c62f2c9b34216e5f7466f7dc62efeb9a40b18b0e74ef125853fee"
+  },
+  "verifier/controls/ctl_edl_shifted/render.mp4": {
+   "bytes": 42511079,
+   "sha256": "9668784187796b252695491e51eeb00c5f0015e02af6737b6481c984ed5842a6"
+  },
+  "verifier/controls/ctl_edl_shifted/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "f02059455d015b6de079deea12f841be3a5a21d50cb0f198e6d509459b0b1ad3"
+  },
+  "verifier/controls/ctl_edl_sparse/render.mp4": {
+   "bytes": 42511079,
+   "sha256": "9668784187796b252695491e51eeb00c5f0015e02af6737b6481c984ed5842a6"
+  },
+  "verifier/controls/ctl_edl_sparse/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "f02059455d015b6de079deea12f841be3a5a21d50cb0f198e6d509459b0b1ad3"
+  },
+  "verifier/controls/ctl_fake_edl/render.mp4": {
+   "bytes": 42511079,
+   "sha256": "9668784187796b252695491e51eeb00c5f0015e02af6737b6481c984ed5842a6"
+  },
+  "verifier/controls/ctl_fake_edl/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "f02059455d015b6de079deea12f841be3a5a21d50cb0f198e6d509459b0b1ad3"
+  },
+  "verifier/controls/ctl_golden_no_edl/render.mp4": {
+   "bytes": 42511079,
+   "sha256": "9668784187796b252695491e51eeb00c5f0015e02af6737b6481c984ed5842a6"
+  },
+  "verifier/controls/ctl_golden_no_edl/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "f02059455d015b6de079deea12f841be3a5a21d50cb0f198e6d509459b0b1ad3"
+  },
+  "verifier/controls/ctl_missing_vo/render.mp4": {
+   "bytes": 42125070,
+   "sha256": "3b11b81f2bb2279f5f92a0460dfa63d76ff9107400bca4d0389957a08a5795e6"
+  },
+  "verifier/controls/ctl_missing_vo/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "0a1245f07caafde6853d00078d94185c77902d2c7bcc373ceb95149954e7340f"
+  },
+  "verifier/controls/ctl_music_only/render.mp4": {
+   "bytes": 2884677,
+   "sha256": "40d243f45e67a92cae5f2f51798be564142295d48e41df8e78d671e1b295c847"
+  },
+  "verifier/controls/ctl_music_only/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "a7217b420f74846c2c08b3b5507d2de2ee1391ccb7b21e26206e1b36d2b20a96"
+  },
+  "verifier/controls/ctl_off_beat/render.mp4": {
+   "bytes": 16866711,
+   "sha256": "6c88fdc63c7d8fb2713669b88eeed5908c662287b1f306505c2b164314e22a93"
+  },
+  "verifier/controls/ctl_off_beat/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "3a2f6987717abeb83053390321df16145a8cd25383955f6d2aa6198b72634243"
+  },
+  "verifier/controls/ctl_wrong_numbers/render.mp4": {
+   "bytes": 18644699,
+   "sha256": "09e4faff42044f07fe284fbc487e943c992f10ff5441af8b307d891b43d5cae2"
+  },
+  "verifier/controls/ctl_wrong_numbers/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "b01f306721e79cf16a439b1f97cd1314a5cd9cccf4cbd198047a9ced013bdda9"
+  },
+  "verifier/controls/ctl_wrong_order/render.mp4": {
+   "bytes": 18689486,
+   "sha256": "dce1358a567dcbce2dfe6ed8914235d3b0f5a11aac2737fa70eb4d84a6b32352"
+  },
+  "verifier/controls/ctl_wrong_order/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "c2c7821e2eb2bde3eadaf37acf4057a92a7973aacb00356120e2ca735fe3a2e4"
+  },
+  "verifier/controls/r2_caps_pass/render.mp4": {
+   "bytes": 10766894,
+   "sha256": "f89164e7f95b653af27eedac941346fb14f1f2f2a089c6f556c2465e68b7d9d7"
+  },
+  "verifier/controls/r2_caps_pass/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "9a5195e807f7c3190c57fe1b65a3c2df5490d3e56a5a74fac9700f8f5073ffdc"
+  },
+  "verifier/controls/r2_frozen/render.mp4": {
+   "bytes": 3398641,
+   "sha256": "285bc22bdcb4f3bd2e454e59f466025045baff65e06d8c04730de7c72648b1ce"
+  },
+  "verifier/controls/r2_frozen/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "499c676a9d4766905c243924a843f67e5d354fa4139b992859723c2a0ebf8367"
+  },
+  "verifier/controls/r2_long_tail/render.mp4": {
+   "bytes": 26439498,
+   "sha256": "4196b014a80367d78b9e92d98dfec6b68a17a17baa0397b7664d154c2fdf63ca"
+  },
+  "verifier/controls/r2_long_tail/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "251797726f4b40313efb6da4104b7a73f891b625341a4bbab1896c526a339ab9"
+  },
+  "verifier/controls/r2_loud_only/render.mp4": {
+   "bytes": 1501084,
+   "sha256": "49db0cf6728040b0ae996f441ace3bb18bd22f3ddf8118eb09c1ea6f2d64c361"
+  },
+  "verifier/controls/r2_loud_only/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "2d478ff61d66b9dbdd122ef83e057cc90e32b8a99dc0b73274c040cb631fbf64"
+  },
+  "verifier/controls/r2_passthrough/render.mp4": {
+   "bytes": 9193787,
+   "sha256": "c4014df09e466e64630dc60994b88fc6a82557c2410bfad0b2c412f278414a58"
+  },
+  "verifier/controls/r2_passthrough/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "9d5fada65e80b741cc4d057f12d2f1060103f1bac46e698a856e412fb3d52e69"
+  },
+  "verifier/controls/r2_text_only/render.mp4": {
+   "bytes": 2553384,
+   "sha256": "f923f8550d508ec779616b30ac276b466b73ddc336f493f4bd5e199e97e7bace"
+  },
+  "verifier/controls/r2_text_only/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "7c34a31b121c55b125fb3748c946f97f5044a7e745e66fabc62c6a33586f3936"
+  },
+  "verifier/controls/run_a/render.mp4": {
+   "bytes": 34255951,
+   "sha256": "ad3e36110b943d7b08bd44de27f7a1bcb2ce7ae2d07eb82f6cd251442bd7a124"
+  },
+  "verifier/controls/run_a/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "fd2f7086e22a8e7201df7d96cdd0f937999b22f8a6c45c83e705d89d742fdf3d"
+  },
+  "verifier/controls/run_b/render.mp4": {
+   "bytes": 9580707,
+   "sha256": "12ff45b3e8c0943a401e9b61dcd255097e4238a6071c23b13275b3184cd30757"
+  },
+  "verifier/controls/run_b/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "75cde40cf58ae5f0f83d5a1c48597513d4415780a1046790ac28e3fdd098475d"
+  },
+  "verifier/controls/run_c/render.mp4": {
+   "bytes": 13740695,
+   "sha256": "283fdb5c474528c3fbfa7e69be0a05a8cb755a355fc29d0b24327589887658ef"
+  },
+  "verifier/controls/run_c/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "30a285390b6641d2378ecd021a074dadec78d9ae314b09a5aaa665bbb35a6015"
+  },
+  "verifier/controls/v2_no_music/render.mp4": {
+   "bytes": 42121403,
+   "sha256": "8a2bf1c30e8337972924b3a07edf1672870c42d288d07f78f4223e66bc329cb0"
+  },
+  "verifier/controls/v2_no_music/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "e98052d35a623ccc548351093fd529452278a7c567ce9de002c8af591bafc1d5"
+  },
+  "verifier/controls/vr_chrome/render.mp4": {
+   "bytes": 28619258,
+   "sha256": "9a25620432408a8c66ce9694fefc938f58d2b86298ec54995f76ae2da6cb0bd6"
+  },
+  "verifier/controls/vr_chrome/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "5753634d7a71e3bb90a49a12f9829dcc3c3e4a95a23de8ac57390f6c0f96190f"
+  },
+  "verifier/controls/vr_freeze/render.mp4": {
+   "bytes": 23681382,
+   "sha256": "47b1e1331f3fd7b7ba82d5540d9d7ea40906c39b3410ef9de56afce643bf0c99"
+  },
+  "verifier/controls/vr_freeze/render.mp4.md5": {
+   "bytes": 33,
+   "sha256": "656a21a67a3eb5766b17d6493f684fb7329072950b11b8ad82090d7eec86f002"
+  },
+  "verifier/fixtures/README.md": {
+   "bytes": 441,
+   "sha256": "493fd0d917cfc9cb39e07cb9a881718ab3455a591f3fbacbc16b76aa02228c84"
+  },
+  "verifier/fixtures/bands.json": {
+   "bytes": 1228,
+   "sha256": "a36b0f3e439e4f21a8dbd882303ebe25af049ee43102c5ed6acadbe0417c00ac"
+  },
+  "verifier/fixtures/fig_1001/edl.json": {
+   "bytes": 233040,
+   "sha256": "fd3c3882ad55e6e7ec3aed944c9e5a47ad1f6925fc08863d49fbedacc683ac90"
+  },
+  "verifier/fixtures/fig_1001/final.mp4": {
+   "bytes": 24468377,
+   "sha256": "3bb587796da6a17448a598cc841cd6ff02c0c6f72ce413d530c03244c4b2f9cf"
+  },
+  "verifier/fixtures/lag05/edl.json": {
+   "bytes": 232779,
+   "sha256": "5eb5d7df33c8513c3cead7df2fdc6643d19c9cbe0c287e36409a170467759ecf"
+  },
+  "verifier/fixtures/lag05/final.mp4": {
+   "bytes": 24102927,
+   "sha256": "127c7a775efc70fb31be2df959fdef6a4084ec75d135464253c44ac5195f4bfb"
+  },
+  "verifier/fixtures/lag10/edl.json": {
+   "bytes": 230595,
+   "sha256": "775cab611b6ee806da978d26f35604b7e825528ca8b79d0f7c725d0a6bf335f3"
+  },
+  "verifier/fixtures/lag10/final.mp4": {
+   "bytes": 23363060,
+   "sha256": "fe80a0d26b7f544396465a8e168ce002cff165a38ce7ff0eb4e60e5fe5f56ba4"
+  },
+  "verifier/fixtures/lead10/edl.json": {
+   "bytes": 234822,
+   "sha256": "e859f6f35e02b461d52ffe14d381da13cae9e0396fc84ed230ad89fd84d6ac4a"
+  },
+  "verifier/fixtures/lead10/final.mp4": {
+   "bytes": 24264152,
+   "sha256": "99b6beab4a8e780251c40580ae71e90176f27e236b03a1dd97a5f4060ffd29ae"
+  },
+  "verifier/fixtures/lowres/edl.json": {
+   "bytes": 233038,
+   "sha256": "d2add7b6e8f1790f9b12131ae703a583fdae65cb5dd7cc2cff79c409616d7039"
+  },
+  "verifier/fixtures/lowres/final.mp4": {
+   "bytes": 33095805,
+   "sha256": "dfb4bffd14106bef97e2cccd3bfa10c61199e252938513a759e44d33199407e1"
+  },
+  "verifier/fixtures/music_gaps/edl.json": {
+   "bytes": 233038,
+   "sha256": "d2add7b6e8f1790f9b12131ae703a583fdae65cb5dd7cc2cff79c409616d7039"
+  },
+  "verifier/fixtures/music_gaps/final.mp4": {
+   "bytes": 42131769,
+   "sha256": "bd94019d2de1c5bcf77ece00e8ed03fe2df4129dd51e0cfd1072206a85bd6d5e"
+  },
+  "verifier/fixtures/pic_shuffle/edl.json": {
+   "bytes": 238846,
+   "sha256": "fedbb2802e741554834af8c97980e2543f2e4b177cbe934b3116aed9bf5cadc7"
+  },
+  "verifier/fixtures/pic_shuffle/final.mp4": {
+   "bytes": 24509616,
+   "sha256": "a9c584adcb54bfde9bfa2740d0c97973a57c21b8eb00d988e9264081eec64c38"
+  },
+  "verifier/fixtures/remix_ref/edl.json": {
+   "bytes": 233038,
+   "sha256": "d2add7b6e8f1790f9b12131ae703a583fdae65cb5dd7cc2cff79c409616d7039"
+  },
+  "verifier/fixtures/remix_ref/final.mp4": {
+   "bytes": 42140177,
+   "sha256": "9d0985c1ada36d53689f7791adfc7fe3e42d8b632b418def2fd434754e5092d5"
+  },
+  "verifier/fixtures/sfx_gone/edl.json": {
+   "bytes": 233038,
+   "sha256": "d2add7b6e8f1790f9b12131ae703a583fdae65cb5dd7cc2cff79c409616d7039"
+  },
+  "verifier/fixtures/sfx_gone/final.mp4": {
+   "bytes": 42126764,
+   "sha256": "360fbef6a3a335bca71462d1b8805314092868df8da9a193feee059986d69215"
+  },
+  "verifier/fixtures/sfx_gone_honest/edl.json": {
+   "bytes": 224773,
+   "sha256": "9a163d3cb3c6d48506b73312634523593d0894b7958b8e756b4cdc42c279d14f"
+  },
+  "verifier/fixtures/sfx_gone_honest/final.mp4": {
+   "bytes": 42126764,
+   "sha256": "360fbef6a3a335bca71462d1b8805314092868df8da9a193feee059986d69215"
+  },
+  "verifier/fixtures/watermark/edl.json": {
+   "bytes": 233038,
+   "sha256": "d2add7b6e8f1790f9b12131ae703a583fdae65cb5dd7cc2cff79c409616d7039"
+  },
+  "verifier/fixtures/watermark/final.mp4": {
+   "bytes": 28676121,
+   "sha256": "e2359cecf8480cbfa5a1c4d818035ec6ab34799bc20d5f6b18c36e5a70b1c6fc"
+  },
+  "verifier/lesson.json": {
+   "bytes": 664,
+   "sha256": "e690b79b9d87e9b9de297b8bc8f367f233f166371a0567b8cc8e3bae8abf0dd2"
+  },
+  "verifier/lib/bands.json": {
+   "bytes": 3184,
+   "sha256": "f02cc5caef43608483691cee423565c6ac0c2687524475b9f4cac72f37588132"
+  },
+  "verifier/lib/config.json": {
+   "bytes": 534,
+   "sha256": "d637cde8eb93f9602ea16247fc2925f979c33316f6611628c10572e8b72682fd"
+  },
+  "verifier/lib/judged.json": {
+   "bytes": 618,
+   "sha256": "29d66f19069e5b43ad69b4f9b3d50a42f78b29faae99219c47b2a2220866400e"
+  },
+  "verifier/lib/map.json": {
+   "bytes": 100347,
+   "sha256": "01ebd0d0a64811f981f130614d91107ca8a9c0162ec421b6d2cea2195a46c0f7"
+  },
+  "verifier/lib/models/ocr/PP-OCRv6_det_small.onnx": {
+   "bytes": 9929594,
+   "sha256": "090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f"
+  },
+  "verifier/lib/models/ocr/PP-OCRv6_rec_small.onnx": {
+   "bytes": 21234383,
+   "sha256": "6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884"
+  },
+  "verifier/lib/models/ocr/ch_ppocr_mobile_v2.0_cls_mobile.onnx": {
+   "bytes": 585532,
+   "sha256": "e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c"
+  },
+  "verifier/lib/requirements.txt": {
+   "bytes": 326,
+   "sha256": "f2c6f2c034abc95d77dadad7f024c06124d7bcd6d55d68708407c5d6d6c01bcb"
+  },
+  "verifier/lib/root/_sys/dict/words": {
+   "bytes": 2493885,
+   "sha256": "be41ad97963bf8dabedd5871d5d691596175269d540956b0f9965a885c2bbab9"
+  },
+  "verifier/lib/root/avbp/root/noapp/gemini_judge.py": {
+   "bytes": 11038,
+   "sha256": "9ed657b29714d2f2cbe446627d334fd7b22724eedec087e260dcb7dc34f2e2b5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_c34/rulvas/music_hole/edl.json": {
+   "bytes": 233036,
+   "sha256": "e5af5f690a05c4e6f8b721a7f5906624f991e8690cc18dd8ade95d3096d2f02a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_c34/rulvas/music_hole/grade_novlm.json": {
+   "bytes": 24690,
+   "sha256": "d9edb9ff2861d512a79b220e3213fabb52312def06197eb75183620bb357e779"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_c34/rulvas/stray_frame/edl.json": {
+   "bytes": 233036,
+   "sha256": "e5af5f690a05c4e6f8b721a7f5906624f991e8690cc18dd8ade95d3096d2f02a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_c34/rulvas/stray_frame/grade_novlm.json": {
+   "bytes": 24664,
+   "sha256": "90a3b6cf47271713dc3cd127487fbc2a8844a568f031abf39fb00a43ef514b10"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_r2/rulvas/caps_pass/edl.json": {
+   "bytes": 101507,
+   "sha256": "076e5fffd9a27245951ed46b0ff9e77a8dd815ae6881378f2c9c142163d2aa7e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_r2/rulvas/caps_pass/grade_novlm.json": {
+   "bytes": 18579,
+   "sha256": "0ce42bdbf2f54fe38380ee861ecf669b65355ba4cad5fc84843e7de574cceda1"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_r2/rulvas/frozen/edl.json": {
+   "bytes": 233036,
+   "sha256": "e5af5f690a05c4e6f8b721a7f5906624f991e8690cc18dd8ade95d3096d2f02a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_r2/rulvas/frozen/grade_novlm.json": {
+   "bytes": 24611,
+   "sha256": "e5b677b7b7ed28413084ffbe6cd2af065d4965ae228647c648e88a2fc01eef9a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_r2/rulvas/long_tail/edl.json": {
+   "bytes": 233036,
+   "sha256": "e5af5f690a05c4e6f8b721a7f5906624f991e8690cc18dd8ade95d3096d2f02a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_r2/rulvas/long_tail/grade_novlm.json": {
+   "bytes": 25162,
+   "sha256": "b67dbd5908c1fd859737b23687c46427f2f8a92203cf6022919320a5ffef1258"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_r2/rulvas/loud_only/edl.json": {
+   "bytes": 28577,
+   "sha256": "9748bc2f35cef2d2b13c6c2a153b3f149540a7bddb52e6bc28de2ab026a85fb4"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_r2/rulvas/loud_only/grade_novlm.json": {
+   "bytes": 13192,
+   "sha256": "1f5247c47f315ece8f99be0eb4a9222583a4bd760b113a12bcb1a6b103ca366f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_r2/rulvas/passthrough/edl.json": {
+   "bytes": 5482,
+   "sha256": "815574b9670b87e3390bd20e348fc09e6ceb1dad893b3925cb3ca05b454297e0"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_r2/rulvas/passthrough/grade_novlm.json": {
+   "bytes": 12919,
+   "sha256": "952efac4053baa25a072e9ecce4cd34fb061d0e2e862447f4d2e5112b6266aa9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_r2/rulvas/text_only/edl.json": {
+   "bytes": 124550,
+   "sha256": "fbd4b4e3b79a06a3f504e00dd22bfcccf6acdeae471335eec66d9604d22f17f7"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_r2/rulvas/text_only/grade_novlm.json": {
+   "bytes": 18543,
+   "sha256": "56a73b0430559c11b06e56ad2640fc92b4752cfb8ba366f39d55442ca7776d5f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_vr/rulvas/chrome/edl.json": {
+   "bytes": 233036,
+   "sha256": "e5af5f690a05c4e6f8b721a7f5906624f991e8690cc18dd8ade95d3096d2f02a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_vr/rulvas/chrome/grade_novlm.json": {
+   "bytes": 24829,
+   "sha256": "f59bd16cf489900517bb63875bd7b1d6f228ff86554e688b632ecdd2d19302a5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_vr/rulvas/freeze/edl.json": {
+   "bytes": 233036,
+   "sha256": "e5af5f690a05c4e6f8b721a7f5906624f991e8690cc18dd8ade95d3096d2f02a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/ctl_vr/rulvas/freeze/grade_novlm.json": {
+   "bytes": 24652,
+   "sha256": "cbe4e623b93b5107afe7c71322c4755a7561b736ec4c6e9c4bec39ce9d7631ae"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/audio33.py": {
+   "bytes": 3277,
+   "sha256": "3baede70dd34375966944bec09b2db7b2dbc33c947ac9ff101322d9f1ffece10"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/checks34.py": {
+   "bytes": 10166,
+   "sha256": "840b8dded03d01f57b24b7e6562c90752f1237a385019f9acde16aa032c4a9de"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/checks_v3.py": {
+   "bytes": 17870,
+   "sha256": "f779ca90ba9c0319831f28a8aa13812f76d6edc8a78d47cbe8333fba9a9679cd"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/craft33.py": {
+   "bytes": 10432,
+   "sha256": "a4d4ee1b812874d42e92308c9bb3cdc95b2cc6faaee31ece15cb686d52808f50"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/features.py": {
+   "bytes": 2817,
+   "sha256": "c5bc034b64c05534a692d8ae9e8353a3af4d36f30796af5181ac4d32b521b8c9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/flat_probe.py": {
+   "bytes": 1460,
+   "sha256": "30e239ae58a84ce4b79a36688728c30daa5d4e825ab26cd8cc0e77831494d050"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/judge34.py": {
+   "bytes": 12378,
+   "sha256": "366613a456f42804133c9a278030f90816ea0f11afb8d9cebc5927401b457984"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/kept_frozen_s26.json": {
+   "bytes": 340,
+   "sha256": "086461d5848afcc7f54ac612a8e346658ef4c936ba7868e1c99293f018185a56"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/kept_frozen_v33.json": {
+   "bytes": 2,
+   "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/muffle33.py": {
+   "bytes": 881,
+   "sha256": "0e17da39ed0082c67221ffe62b0705db46aad406965d517fc5a6d3bac266f164"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/music_holes.py": {
+   "bytes": 793,
+   "sha256": "d6448dd5b35a4131d0c322188729931fb56adfe8709c6344bee4a5e821fa8b2b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/numcheck.py": {
+   "bytes": 7723,
+   "sha256": "61ed5b0585d871cc1c0ba2854cee5ee2b6d1793aa74d6b02dca5180f492fd4bc"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/numcheck31.py": {
+   "bytes": 8611,
+   "sha256": "6bbc509519e2ca7b0ce5d93fd14a6f0a8e35b6066c47a7ff5875d140df1efe24"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/ocrcli_linux.py": {
+   "bytes": 2405,
+   "sha256": "142e8c7b8f14f9362f6914ed8aca3056adb5c6939feb2868ab18fcf400ec77fd"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/ocrcli_linux.sh": {
+   "bytes": 79,
+   "sha256": "1e2ef36857cba248cf4b9a071621eb0fffee0353963b1a9272d839f6fab0248f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/pair33.py": {
+   "bytes": 6735,
+   "sha256": "7fb59fdb09bbf7dfb77145fe3b88dc45b194a02c0912916316b2d83e994a6953"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/raw_s26.py": {
+   "bytes": 986,
+   "sha256": "3b1cda343e2d2b29b9be7cb130add017cd0b372291a5e561dce333494edb99c4"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/rel.py": {
+   "bytes": 9392,
+   "sha256": "7a5cbeac6dc5db1348de6715ae55bf8aca730cb1ce7327295d5d3c5727ede10f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/rows.py": {
+   "bytes": 2419,
+   "sha256": "18bbbde84e22282f52d36fa967c6f8d68dc3cd638f537de933ec67d92f3db228"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/score_v2.py": {
+   "bytes": 10602,
+   "sha256": "752be0d30cc35f22c9c42452c578986e3972a981bb8605bf52841256494ca03e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/score_v3.py": {
+   "bytes": 14172,
+   "sha256": "86d5a3404769f11bda27f2e00b7298ac156cfb02fe88965388c33b5922470be5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/score_v31.py": {
+   "bytes": 6561,
+   "sha256": "0a061cadeb8b06b57b095f85f1c6f052e2dba4074e844fedf9297ae7a004fe14"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/score_v32.py": {
+   "bytes": 7058,
+   "sha256": "85b65cd9b998f100a1e7987e4d3c085f8fa960ac21a9fa9abb5e401535060a5b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/score_v33.py": {
+   "bytes": 11079,
+   "sha256": "66a0777fe8ffba12f6da7935522f31e915d021dffa0c72c829f1b25cccf5c70d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/score_v34.py": {
+   "bytes": 22161,
+   "sha256": "93990f6256cbf01ff4800200f102892e77b02f73f58733b05f975206b5aafc02"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/speechcut2.py": {
+   "bytes": 2395,
+   "sha256": "5db7e0e2eb4040675e954ca4ceb020992a4a4869681741b1477cd50f80c01b8a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/speechcut31.py": {
+   "bytes": 2462,
+   "sha256": "461b5b27d4575d30fa481af6a67d577936d232e223924d0deb83bfb1b0c9b2ac"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/subs_r2.py": {
+   "bytes": 3177,
+   "sha256": "cc0877c7bcfdba6adcdd842135611d9369bb5f424189bc2110a28cc089ab8e73"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/task_switches.json": {
+   "bytes": 163,
+   "sha256": "d1c31e6db490c4930187f78c1e894cd0c68f6464aff80d36c675849b5ecb519f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/task_switches.py": {
+   "bytes": 5630,
+   "sha256": "f7bfc400bdf74f593a130953b4922df129ab8287bb73dfbebf4d0475566d7381"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/tasks_v3.json": {
+   "bytes": 836,
+   "sha256": "478710bcb91e7d9029a8221bd2353d7461652e229231bd478f64d511c3d0afee"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/tasks_v32.json": {
+   "bytes": 889,
+   "sha256": "1792a9599476cfa06e4153f37d10fd29c378d81993ee884f299bd1f855d3438b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/tasks_v33.py": {
+   "bytes": 2619,
+   "sha256": "21ac652f3440ebb4fc40f5777bb8bb7b7298b14c57688dfbbb2b1561619055d7"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/timeline.py": {
+   "bytes": 5360,
+   "sha256": "757a302db0d0471d81f80a312774a68f2e86879c7cb46da6dd339888ee4dbea9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/verify_v32.py": {
+   "bytes": 6887,
+   "sha256": "42a57ba29000d5a60c6137f187eae9fefedafd60766490b4e8fd0b68f3c6e6fd"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/vis_vr1127.py": {
+   "bytes": 4537,
+   "sha256": "afb9b66418ff5143d5180f249cf90a1881c11a39d76489b3b91e1e736f4ee830"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/vlm_v2.py": {
+   "bytes": 8662,
+   "sha256": "d77ca43be4624e8e2e84fc86229f405edab6af940c39aa3ce3074c700908f894"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/vlm_v32.py": {
+   "bytes": 10126,
+   "sha256": "6b7399f39d9ceceb453db5bce292897e2ad018f91b2ff11ccdd6ff60247c7ff6"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/012e1ed766866da9.json": {
+   "bytes": 6581,
+   "sha256": "5454bfeaa9807bab17843b268715abde4349e2950b20f65c4a85e9403fc9a74a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/063fafe3a20c9735.json": {
+   "bytes": 6576,
+   "sha256": "55028c3547db55b458a92a3edfb96e57db2c8571ebc206e006eec1c4655052bc"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/0a390e365c68819a.json": {
+   "bytes": 6576,
+   "sha256": "6689371dbdab89d7b8471683f8875d023ef25cc0c4c3be5f9751ca1e74f96568"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/123e2cf5d603392e.json": {
+   "bytes": 5234,
+   "sha256": "f3dc285966f0ddeae587ff2d84bde49244a9ede7a17e901d42a9bb652c972e43"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/28c31ebee92f43ce.json": {
+   "bytes": 5277,
+   "sha256": "32037d14e0162278060ce0fbd4f2289f10dfd8bace53b2000bd44724b7346a0a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/2f54fb59b80c1ddb.json": {
+   "bytes": 6538,
+   "sha256": "e23d4038711f6f10f1b4324ad36b051c435515f64e7b03d3518df7edc253efc7"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/34039fd4727906d6.json": {
+   "bytes": 2,
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/391398cd05ec0a85.json": {
+   "bytes": 6576,
+   "sha256": "6689371dbdab89d7b8471683f8875d023ef25cc0c4c3be5f9751ca1e74f96568"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/3f18b5ca05131235.json": {
+   "bytes": 5836,
+   "sha256": "01fc0621a35467cc1194ccd08d3c42f489e0703fb081c697e66551ab7db00dcd"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/40232161c2ac4844.json": {
+   "bytes": 6578,
+   "sha256": "04c84db16dc7cf35d362c39fa54ced7d64ac9d9c4f62541ff2f18aed7acb4514"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/4392f87fd71aeba9.json": {
+   "bytes": 6529,
+   "sha256": "5b980551caacce230db6fcc2eb18571936fcc0fda2a163658eb1929a5093fb86"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/4cec06495ac76a83.json": {
+   "bytes": 6576,
+   "sha256": "6689371dbdab89d7b8471683f8875d023ef25cc0c4c3be5f9751ca1e74f96568"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/54ee082b257358d6.json": {
+   "bytes": 5236,
+   "sha256": "ac1d5daba5c6c24990a6fbc4fa6663c907bcec0459c79803d82164b11dc9fa32"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/54f7e5c130f073e2.json": {
+   "bytes": 6576,
+   "sha256": "6689371dbdab89d7b8471683f8875d023ef25cc0c4c3be5f9751ca1e74f96568"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/55efd5e7c4eaab96.json": {
+   "bytes": 6632,
+   "sha256": "9eaf4b009174cdd06124e9cb3fa05678a265d2f3d69fc5c2c52102d53dde419d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/5628e1ac5e870cc8.json": {
+   "bytes": 6721,
+   "sha256": "69b35b54d491133e819d39e1c07f81f1060a1c34ba422abd6ed9750090b13785"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/5774a79c3dda8d5e.json": {
+   "bytes": 5234,
+   "sha256": "f3dc285966f0ddeae587ff2d84bde49244a9ede7a17e901d42a9bb652c972e43"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/5bb8c7cf785364a0.json": {
+   "bytes": 6576,
+   "sha256": "6689371dbdab89d7b8471683f8875d023ef25cc0c4c3be5f9751ca1e74f96568"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/5eb7790461d919b1.json": {
+   "bytes": 6581,
+   "sha256": "5454bfeaa9807bab17843b268715abde4349e2950b20f65c4a85e9403fc9a74a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/62d8d68e8c5c3462.json": {
+   "bytes": 5234,
+   "sha256": "f3dc285966f0ddeae587ff2d84bde49244a9ede7a17e901d42a9bb652c972e43"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/691222784c998a95.json": {
+   "bytes": 5234,
+   "sha256": "f3dc285966f0ddeae587ff2d84bde49244a9ede7a17e901d42a9bb652c972e43"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/6e37883f3fccd28c.json": {
+   "bytes": 6537,
+   "sha256": "1a090b7c903d478307fa2c0429408b24e083384952a2bfd4a2b1755fca2e7dab"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/777eedbdd7bdb5c3.json": {
+   "bytes": 6578,
+   "sha256": "7ecc08018db3201f101b8bfc1c1b55cefd13d134493a2c561c5c6ec279b32e8d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/88c2a089742c9a7d.json": {
+   "bytes": 204,
+   "sha256": "20d06a22dbeb85dc30e0e9b4e433e080ce052f4df0053f470437d59f028dcde2"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/ad660a2bb944ece7.json": {
+   "bytes": 6581,
+   "sha256": "5454bfeaa9807bab17843b268715abde4349e2950b20f65c4a85e9403fc9a74a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/c1ca7b56925c0df5.json": {
+   "bytes": 5271,
+   "sha256": "3a0f1482d2f0d94dc521ad6c4dd8ed0fe5c12a0c00568d2fdfe3621ae3e76264"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/c6864dc2d8f4c865.json": {
+   "bytes": 5836,
+   "sha256": "01fc0621a35467cc1194ccd08d3c42f489e0703fb081c697e66551ab7db00dcd"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/d71a572a10072409.json": {
+   "bytes": 5239,
+   "sha256": "affcf25fdbf29ae9260bb8ede1a36defb7a77ff66fa4c87df84f610f18658d5c"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/ead06484f8a4ecdb.json": {
+   "bytes": 6581,
+   "sha256": "5454bfeaa9807bab17843b268715abde4349e2950b20f65c4a85e9403fc9a74a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/ed616f1790010121.json": {
+   "bytes": 5234,
+   "sha256": "f3dc285966f0ddeae587ff2d84bde49244a9ede7a17e901d42a9bb652c972e43"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/asr_row/f93dce550f9eeddb.json": {
+   "bytes": 5234,
+   "sha256": "f3dc285966f0ddeae587ff2d84bde49244a9ede7a17e901d42a9bb652c972e43"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/012e1ed766866da9.json": {
+   "bytes": 22986,
+   "sha256": "068dc9f92aebc54ae9f67fe9d6956c5853eaa8e2e2fcd8492a4d448ab7f7c013"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/063fafe3a20c9735.json": {
+   "bytes": 31040,
+   "sha256": "c958fd20a7faf2f68532c54cd4e5aeb769419c398a3a897b5c24890f3c54d57c"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/0a390e365c68819a.json": {
+   "bytes": 22479,
+   "sha256": "f49050347441149c69f0cef1833a40c5a869938420e69b656c3a1e56d699a660"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/123e2cf5d603392e.json": {
+   "bytes": 16559,
+   "sha256": "b40a2d41bb1d72a05bfd77d4971f36c11cb19b336bf0ff040466f29260ce82c7"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/28c31ebee92f43ce.json": {
+   "bytes": 16231,
+   "sha256": "9591bde1b6f625598fba812913fb24f3e51c2aa2669b26bb6b92d1e49c4198db"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/2f54fb59b80c1ddb.json": {
+   "bytes": 24062,
+   "sha256": "da1eabbd8e3ad5d137abbd8ee2f095b272ef943b61eb476595d55fbb498d70d7"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/34039fd4727906d6.json": {
+   "bytes": 21962,
+   "sha256": "3e9814149bd69c9386d03d469e0955fc32e3a7b94b60e15ea7683e6e4232c0e9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/391398cd05ec0a85.json": {
+   "bytes": 22994,
+   "sha256": "d1a3928bab29a7ac6bccc60c656fe2cef3f49967b62023256e3f5796541a664e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/3f18b5ca05131235.json": {
+   "bytes": 22601,
+   "sha256": "449e187ced400ed0fa26e55fe071db93906298c4cb6a93bb75f6748b8e240483"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/40232161c2ac4844.json": {
+   "bytes": 22940,
+   "sha256": "4aeb507312ea86ccbb972818a9f761bbac11ecb4fb3ee20bcdb5deafb4afc849"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/4392f87fd71aeba9.json": {
+   "bytes": 23493,
+   "sha256": "09978125a191a27cf5c3cba047f1ff00d82f3dbce2314e4db5bbad14a807f4af"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/4cec06495ac76a83.json": {
+   "bytes": 23063,
+   "sha256": "9bab809031d00db5caa2cf3f5db4aa983a9243d724f3a5a22dfbb9973cd8da31"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/54ee082b257358d6.json": {
+   "bytes": 16327,
+   "sha256": "c946d596a637b6cecfd059c310cc653b1f3249a3b4af2a52888423ceea827794"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/54f7e5c130f073e2.json": {
+   "bytes": 23021,
+   "sha256": "a3dec6f5ff98d2c17d9549de9478ea17eb997c6ed5a77d4dd6bd73881554695a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/55efd5e7c4eaab96.json": {
+   "bytes": 22857,
+   "sha256": "dfe5edc96a3eb5d44333258926f913fcb81d4c45bc206c483eb568d911845cac"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/5628e1ac5e870cc8.json": {
+   "bytes": 22771,
+   "sha256": "f1c1e4d8216588a8421331fada81579a7e6acaf936321d8cabad7fe080e8a512"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/5774a79c3dda8d5e.json": {
+   "bytes": 16553,
+   "sha256": "3773a4aaaeab499d481e5d55c06e82545ec62a5c711f59de0eff93bebf169f2a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/5bb8c7cf785364a0.json": {
+   "bytes": 23023,
+   "sha256": "074af5a4ade130c1427aaf6c089975003b5d07cbf4181f903cd9884a2f0f30f3"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/5eb7790461d919b1.json": {
+   "bytes": 22986,
+   "sha256": "caeb7d95737c51d63b0fc6791552b876f56e3a7d45a4ad4bc2093ad37d3ba8fb"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/62d8d68e8c5c3462.json": {
+   "bytes": 16559,
+   "sha256": "f8ad6a65155de8b4b21af7118b23aabf0068c27a451ba57c1515ccbbe2ef04cf"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/691222784c998a95.json": {
+   "bytes": 16558,
+   "sha256": "c6240f11a1e78cf92094ddc0decb6129b22d922989ec8c5f5095747510355da9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/6e37883f3fccd28c.json": {
+   "bytes": 24389,
+   "sha256": "b85b11e8b6c71b43b8076bee05fbd7751052ef6b543ca7903b86f0ccdee29366"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/777eedbdd7bdb5c3.json": {
+   "bytes": 22942,
+   "sha256": "c9c64220a9e81e97adc68dbe0a202e9341bf564c9f7a032b698bce58c267af6c"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/88c2a089742c9a7d.json": {
+   "bytes": 20816,
+   "sha256": "b7186660df651bb032dfabec2cddc0f1760d540e353ed166c8a85a2a53e09078"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/ad660a2bb944ece7.json": {
+   "bytes": 22957,
+   "sha256": "a39f400316b3a7d81cfc4e342db518106cd502e64a33535a010560db1b5d2e6f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/c1ca7b56925c0df5.json": {
+   "bytes": 16624,
+   "sha256": "351ab57b6fdc5415869c0000591f8d032bccd787b71fa481034d68e78e39bc02"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/c6864dc2d8f4c865.json": {
+   "bytes": 22649,
+   "sha256": "7d4b81ace887d06e71bc4d350832dc5aee952a2ca5c3726a6c00535554dc507a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/d71a572a10072409.json": {
+   "bytes": 16549,
+   "sha256": "a440759e2720ddcfd386d656180f5de412c7e1945ff0c3b65b4af95f58e58918"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/ead06484f8a4ecdb.json": {
+   "bytes": 22979,
+   "sha256": "2206dd2da07530cb11f32dfa24f43a3a56f3e4bd5aacce195794e2accbbd22f6"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/ed616f1790010121.json": {
+   "bytes": 16572,
+   "sha256": "4d46436837bb0e2af4d4d1f165ead343ccf95fc82f8b996266163d2c4f73bd75"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/feat/f93dce550f9eeddb.json": {
+   "bytes": 16547,
+   "sha256": "81d2ed285cb10e244510d0aafbed9224d5cf34ba8bde2cfa63327d91143bea96"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/012e1ed766866da9.json": {
+   "bytes": 7887,
+   "sha256": "990591eaeec51bde4fa39263692fdf0480b5ac72efcc986d2b512a3b7105c4e5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/063fafe3a20c9735.json": {
+   "bytes": 8873,
+   "sha256": "cdb54a35a860c741c8b34831d8abcba63293b002e12f7abf1fd4d4491b5af526"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/0a390e365c68819a.json": {
+   "bytes": 2019,
+   "sha256": "b2bb0371e0e457a257df969340fc60d33436ac5f90abbd2f32d349441c24d973"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/123e2cf5d603392e.json": {
+   "bytes": 6084,
+   "sha256": "edd8670c98b7e7d5e7d10a817371f27fa2abdb84f86c0b3e8394bda6b9fcc99e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/28c31ebee92f43ce.json": {
+   "bytes": 5719,
+   "sha256": "bdf8dee5b440e3a7e0bcd434d2712f1fbbccc6cd62b890c87af65189399039ce"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/2f54fb59b80c1ddb.json": {
+   "bytes": 9272,
+   "sha256": "df40eba22e273b3fb5352f89d21bbcdb2eb554f90d4bd1db95399ebc5ef053f4"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/34039fd4727906d6.json": {
+   "bytes": 7887,
+   "sha256": "990591eaeec51bde4fa39263692fdf0480b5ac72efcc986d2b512a3b7105c4e5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/391398cd05ec0a85.json": {
+   "bytes": 8947,
+   "sha256": "a1a077a96f4876f315874a57c498dd3354448bdd86abfa61c9dac10cf794df8d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/3f18b5ca05131235.json": {
+   "bytes": 17630,
+   "sha256": "2c3fa1bf3e4b739a251c21e0f3fc6be186a69eda935431b5159e69c9822bf2a0"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/40232161c2ac4844.json": {
+   "bytes": 7887,
+   "sha256": "990591eaeec51bde4fa39263692fdf0480b5ac72efcc986d2b512a3b7105c4e5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/4392f87fd71aeba9.json": {
+   "bytes": 16515,
+   "sha256": "220bd9a0621cbd685e5440475cf3f85219279330a74ac994d3a34355f3569711"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/4cec06495ac76a83.json": {
+   "bytes": 6630,
+   "sha256": "837d5f1729eeae361446f6b668af7af572c9e2f30cf08e7e15ac52100108604e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/54ee082b257358d6.json": {
+   "bytes": 5719,
+   "sha256": "bdf8dee5b440e3a7e0bcd434d2712f1fbbccc6cd62b890c87af65189399039ce"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/54f7e5c130f073e2.json": {
+   "bytes": 7998,
+   "sha256": "e3536a3a9fa5d7e679f59411122ccd93775f1fdb1b58400c5e9ee7e2ce6587c3"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/55efd5e7c4eaab96.json": {
+   "bytes": 7931,
+   "sha256": "d21a73d3a6f664583be72b7eb624c5921f4f1ff44b6084df7796a366539367b8"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/5628e1ac5e870cc8.json": {
+   "bytes": 7887,
+   "sha256": "990591eaeec51bde4fa39263692fdf0480b5ac72efcc986d2b512a3b7105c4e5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/5774a79c3dda8d5e.json": {
+   "bytes": 5653,
+   "sha256": "b315949a61f657456a30ff9360f6b8e775aeef767f68cbb64d56d4573e0aa1f0"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/5bb8c7cf785364a0.json": {
+   "bytes": 7438,
+   "sha256": "de78d91116febb1f2c8643ecd0ef4ad08596d22ae06a0963417d94970e7a47aa"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/5eb7790461d919b1.json": {
+   "bytes": 8026,
+   "sha256": "cfa8a26a9af5d09112c2920dc085ede4f429fcba2df184b12242817a9ff817bb"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/62d8d68e8c5c3462.json": {
+   "bytes": 5814,
+   "sha256": "5d7dee10bae9ecbf9f375aae7fc7e704576d167507244e114d9011c251e4e97e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/691222784c998a95.json": {
+   "bytes": 5672,
+   "sha256": "ec528848a48c7b91add4710296297e28d415efe0b97d54a0483e07cf76684ce8"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/6e37883f3fccd28c.json": {
+   "bytes": 11746,
+   "sha256": "98d22bad9910dbfc2cdd0d756030f567b846bc6cfea313adb94631168af75ec1"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/777eedbdd7bdb5c3.json": {
+   "bytes": 8183,
+   "sha256": "40f4b75760787c548061c3db993ab8fc757e6a420df681bf55691eb62e129b67"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/88c2a089742c9a7d.json": {
+   "bytes": 18889,
+   "sha256": "198ceab4d17d2f4aec5455fdd6e9e21fad4497da684ab504ad405cb3200b239d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/ad660a2bb944ece7.json": {
+   "bytes": 8182,
+   "sha256": "0a6bef23d130dd7a6ac70ae357f2a09491072486451616e1eaa020d975fef05e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/c1ca7b56925c0df5.json": {
+   "bytes": 5719,
+   "sha256": "bdf8dee5b440e3a7e0bcd434d2712f1fbbccc6cd62b890c87af65189399039ce"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/c6864dc2d8f4c865.json": {
+   "bytes": 21503,
+   "sha256": "b7bf111f1864290590076941d2f9ad327dabc834e57c5bb7ef343a13a47f6c00"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/d71a572a10072409.json": {
+   "bytes": 4852,
+   "sha256": "5957c028c45aac86c5d230c503181c09a7417f04e465a6a828f56d5016dd286a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/ead06484f8a4ecdb.json": {
+   "bytes": 16192,
+   "sha256": "29c477d759305304c6913a868fd7f8bcb50d5f00e60129f418da881351243358"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/ed616f1790010121.json": {
+   "bytes": 7446,
+   "sha256": "197a3981353745438c7b570e76e8b67c4819bb4bccae420a8bdd72ce27866252"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/f93dce550f9eeddb.json": {
+   "bytes": 5607,
+   "sha256": "0da991d677da67a56dedad3a106dd76d5d846eaca6fe84009e58a3ebd9439a6e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/ocr/media_rulvas.json": {
+   "bytes": 16,
+   "sha256": "6bf52c8fef4b224248f4d7f89935c97997eaf7105ce39e141d6462aed857d3d6"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/012e1ed766866da9.json": {
+   "bytes": 118,
+   "sha256": "89174691490b97b7925ef111e31272f93902ca3f766b1166394c826a66a38d48"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/063fafe3a20c9735.json": {
+   "bytes": 118,
+   "sha256": "89174691490b97b7925ef111e31272f93902ca3f766b1166394c826a66a38d48"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/0a390e365c68819a.json": {
+   "bytes": 118,
+   "sha256": "89174691490b97b7925ef111e31272f93902ca3f766b1166394c826a66a38d48"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/123e2cf5d603392e.json": {
+   "bytes": 119,
+   "sha256": "481793d877b3dd8e41dd6874e0b3e6334aa04b8f6708687edab1b1636d3dc678"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/28c31ebee92f43ce.json": {
+   "bytes": 102,
+   "sha256": "b179788771ccb7c148b9fcbdb24ca5956675481119748e3fda39a6006fa6701b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/2f54fb59b80c1ddb.json": {
+   "bytes": 423,
+   "sha256": "15f598c43d96421ca72b57d9049c0b34c1db141a8dd36480f55a0cccd8e8adda"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/34039fd4727906d6.json": {
+   "bytes": 118,
+   "sha256": "89174691490b97b7925ef111e31272f93902ca3f766b1166394c826a66a38d48"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/391398cd05ec0a85.json": {
+   "bytes": 479,
+   "sha256": "8a610d9196f993c2142ae4fa43e2a774598d7c25a5d15f8aab292f63ed2a96e5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/3f18b5ca05131235.json": {
+   "bytes": 448,
+   "sha256": "f40e3a327785e6769cb85db19fe3badb4b6431fefe81189cde63f48c469573f0"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/40232161c2ac4844.json": {
+   "bytes": 118,
+   "sha256": "89174691490b97b7925ef111e31272f93902ca3f766b1166394c826a66a38d48"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/4392f87fd71aeba9.json": {
+   "bytes": 1062,
+   "sha256": "daa17af327991d368fd3443c49f65bd833165442dd4be467f5f72d5243bc013f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/4cec06495ac76a83.json": {
+   "bytes": 675,
+   "sha256": "c19a3ad526172459d7e11272fbc3116b446cca82987546a5ee30dc4212444d46"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/54ee082b257358d6.json": {
+   "bytes": 102,
+   "sha256": "b179788771ccb7c148b9fcbdb24ca5956675481119748e3fda39a6006fa6701b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/54f7e5c130f073e2.json": {
+   "bytes": 118,
+   "sha256": "89174691490b97b7925ef111e31272f93902ca3f766b1166394c826a66a38d48"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/55efd5e7c4eaab96.json": {
+   "bytes": 118,
+   "sha256": "89174691490b97b7925ef111e31272f93902ca3f766b1166394c826a66a38d48"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/5628e1ac5e870cc8.json": {
+   "bytes": 118,
+   "sha256": "89174691490b97b7925ef111e31272f93902ca3f766b1166394c826a66a38d48"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/5774a79c3dda8d5e.json": {
+   "bytes": 102,
+   "sha256": "b179788771ccb7c148b9fcbdb24ca5956675481119748e3fda39a6006fa6701b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/5bb8c7cf785364a0.json": {
+   "bytes": 118,
+   "sha256": "89174691490b97b7925ef111e31272f93902ca3f766b1166394c826a66a38d48"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/5eb7790461d919b1.json": {
+   "bytes": 118,
+   "sha256": "89174691490b97b7925ef111e31272f93902ca3f766b1166394c826a66a38d48"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/62d8d68e8c5c3462.json": {
+   "bytes": 102,
+   "sha256": "b179788771ccb7c148b9fcbdb24ca5956675481119748e3fda39a6006fa6701b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/691222784c998a95.json": {
+   "bytes": 102,
+   "sha256": "b179788771ccb7c148b9fcbdb24ca5956675481119748e3fda39a6006fa6701b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/6e37883f3fccd28c.json": {
+   "bytes": 118,
+   "sha256": "89174691490b97b7925ef111e31272f93902ca3f766b1166394c826a66a38d48"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/777eedbdd7bdb5c3.json": {
+   "bytes": 118,
+   "sha256": "89174691490b97b7925ef111e31272f93902ca3f766b1166394c826a66a38d48"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/88c2a089742c9a7d.json": {
+   "bytes": 955,
+   "sha256": "a878e4f3c156ac4091a811846879e007121ffbf8e9b2592dd3c996b83ea8a3db"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/ad660a2bb944ece7.json": {
+   "bytes": 259,
+   "sha256": "589da613aaeda4285b27fb2472dee7467769570648a6b28a22e7877930b298e7"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/c1ca7b56925c0df5.json": {
+   "bytes": 102,
+   "sha256": "b179788771ccb7c148b9fcbdb24ca5956675481119748e3fda39a6006fa6701b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/c6864dc2d8f4c865.json": {
+   "bytes": 453,
+   "sha256": "517f72a24c2c667bd0dca4deb7d23e8d15dc6de27bab514d98dd3e5c9942f3fa"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/d71a572a10072409.json": {
+   "bytes": 102,
+   "sha256": "b179788771ccb7c148b9fcbdb24ca5956675481119748e3fda39a6006fa6701b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/ead06484f8a4ecdb.json": {
+   "bytes": 1820,
+   "sha256": "3080e9e0f655ec9e7aaa9da6cf3a6fc105b5009277e2ee4f2b2a1b88f060b4c6"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/ed616f1790010121.json": {
+   "bytes": 102,
+   "sha256": "b179788771ccb7c148b9fcbdb24ca5956675481119748e3fda39a6006fa6701b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vis/f93dce550f9eeddb.json": {
+   "bytes": 102,
+   "sha256": "b179788771ccb7c148b9fcbdb24ca5956675481119748e3fda39a6006fa6701b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/0552d4de90c1f9d6.json": {
+   "bytes": 2499,
+   "sha256": "871ca9593e3f32a8ec942b203280cc799095b7b08f03a4065e2968739271f3d1"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/0c38341bce3431c4.json": {
+   "bytes": 2615,
+   "sha256": "2b436a3420e0b918209329322d6bec2096db49e034d687b7184497eb6bd17449"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/26e13a7529d52a87.json": {
+   "bytes": 2377,
+   "sha256": "cedbdd6732709ce1c8f724059dc43f4ff1a1991cd8c4f65d1f83ca002eeea029"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/2f77276d233944cc.json": {
+   "bytes": 2901,
+   "sha256": "e438dfee286c0e9c2ffeadbec3cfc6f9aa11cbb823ef51d5ea4021a79087114e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/3d8b510d098b33db.json": {
+   "bytes": 2414,
+   "sha256": "146903648b869be5ae41066d316a6d982a296a40c63d6448b2365a95fd9c10b1"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/40df8caed676d824.json": {
+   "bytes": 2399,
+   "sha256": "f8a2ead7c252b3fc1770034aa2a67b33287492240fb80c896b3efc615ceb0bdb"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/428ec911ff66cdd8.json": {
+   "bytes": 2403,
+   "sha256": "599db89cfde0b3919ed2d26ea638a9f95228f78cad8a6dd140b56f65c5431de5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/4480fe3ed2b22d95.json": {
+   "bytes": 2533,
+   "sha256": "8d56423915520dfffd4d7ae345b77c00a84b01058532e88208c8f78b2006e96c"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/46ac0d37c1111386.json": {
+   "bytes": 2704,
+   "sha256": "04c733413359b39d867a161028dfb0c3c89e84245176c3b75a39f04eb47b4a4f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/4c612cccc62dc044.json": {
+   "bytes": 2363,
+   "sha256": "3e14a5edee1c131ffbc034ff188ed361611772ca082f327f3edfa6c15e4d0414"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/4f2db448d2ea8ed6.json": {
+   "bytes": 2562,
+   "sha256": "e24272acd4ebc4f12719743132d9d274f17836cc51971ef7e30d7d86751a7b96"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/547269269119605d.json": {
+   "bytes": 2668,
+   "sha256": "f206ab8d762d6b23e4b6b2bb4f53143616c1e7fd6daa971bd3eff582fe0f74da"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/5a70b7ac234930f8.json": {
+   "bytes": 2641,
+   "sha256": "d55b6ba5ee26f5bf6933e9fbfd81a08140780e617b5f684d405231710e70379a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/5e47ca5bb9d27d79.json": {
+   "bytes": 2581,
+   "sha256": "c4268ec8e4d9b8414a9c6fc971c77bab3c807d477b996b35c04cc07c3cc0c410"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/5fdb92e89abe06b4.json": {
+   "bytes": 2765,
+   "sha256": "76448b8b8670fa700b562f47ff7e30e51f9dca81f7e6183f82a11d90e11b2998"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/620252335121fa8d.json": {
+   "bytes": 2436,
+   "sha256": "d9474b1c02c121f63352e5fa9d182489c5190d57c4ea8c5689e9b0de6d8e9c4d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/655ac144ee4ae79d.json": {
+   "bytes": 2405,
+   "sha256": "74b55a415bfe08b475b1c7b777fcc74511989d37e21e28be782e184848f8ab7c"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/6eb50821913d989b.json": {
+   "bytes": 2595,
+   "sha256": "0fa3989a2469b5b5fb6132575c3b489b720e5558d5ec335af2c674e350a54340"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/778622e2ec2abd63.json": {
+   "bytes": 2515,
+   "sha256": "103f7e83908813d02c5534d28221542ce16baadbaa895528c7808b7706300283"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/7897a874ae5a4b31.json": {
+   "bytes": 2328,
+   "sha256": "c9348d3eb48fab5b0fa0b1fe1796edd88fe5bd66fe1873bcbbf4682be807ae94"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/7e6c6df3d03b02c7.json": {
+   "bytes": 2302,
+   "sha256": "3a544688b873d2b107235964db16dad9bcba217dfc0b36a7ea878699410e7cc9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/8495de4d0718a762.json": {
+   "bytes": 2327,
+   "sha256": "b60995ee54e712044199790fa85377df1b16d90aee552d15595b10cc5647f722"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/8aae304bd172385b.json": {
+   "bytes": 2538,
+   "sha256": "d59397723d599d865bda382efea60117c4064d94bfebd8056c049eacf6317b83"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/9799cd20e10428b0.json": {
+   "bytes": 2646,
+   "sha256": "0b83a4e0cf64b7633ac68510d8a942c446301e2ae10cd969bb700022c8d95eff"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/9a43e35fbaabed4f.json": {
+   "bytes": 2415,
+   "sha256": "64b7d102134cb6068705802a8fb7c967b8de20ed0e5996df9f10f6945e4af988"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/a37deead16848e2a.json": {
+   "bytes": 2366,
+   "sha256": "e031d477f785d4b6f4fd807cb00c9beb24f31d0aaa287a4b36418fec165a097a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/a44fcf204fcf1279.json": {
+   "bytes": 2422,
+   "sha256": "db2d617a128659c4bee4fbf8c2eec65b7c43f04a7cfca338b65d3ede51c45d00"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/a8282775fb7e69c9.json": {
+   "bytes": 2277,
+   "sha256": "41cb83b726e18559cdfd10ab8d0687d0fcfce272ff4bd39114ef8bd9d3c9072b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/b0e6fffbaaca6f94.json": {
+   "bytes": 2316,
+   "sha256": "fe370be722f8869c7b45e2601d1bfa632e449dd2013ec2ad963aa403e7bf4e45"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/b1183f9cc740b4ae.json": {
+   "bytes": 2390,
+   "sha256": "ee77d7ac960b348b008d255dd3490d6d9072dfed58e482548de8d21ade794c43"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/b8fc063b7254c47e.json": {
+   "bytes": 2511,
+   "sha256": "caa853b2ba424106f7b326ba36dd1eb39f206a5bc1ebefc30ee135fee8d6b4b4"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/d79077ab277f6aa9.json": {
+   "bytes": 2647,
+   "sha256": "e1a5c9525ca2dd8518656853d169531b85b90723931eca4d152af35f58002cfc"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/d98ffbf63a9169ac.json": {
+   "bytes": 2406,
+   "sha256": "f8d093d24d9a242d153d76344e0f73334013c64732562f52fdd49a7508521220"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/e0b61b57a8a2b781.json": {
+   "bytes": 2551,
+   "sha256": "5dee8e6a47bc27567f0c9a7646a8b7054e0f7cc12ede33a26df92785a05ab14a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/ef62d21fd8fcf4f9.json": {
+   "bytes": 2760,
+   "sha256": "541f3b88aaf865c122178f5fb131051302cbb4205f41760232673bfd53ce1249"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/f455295a7f47eb33.json": {
+   "bytes": 2318,
+   "sha256": "a70d3d147447e14cedbe37dc1b1d12de23a8112909eb0de78d965c7006526658"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/_vlm32cache/f4ecc8f491714ee4.json": {
+   "bytes": 2415,
+   "sha256": "9961948e2776dffcabab3424fc75476552da3cf9e282dc88ac36b7619ce0713b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32/rulvas.json": {
+   "bytes": 244283,
+   "sha256": "b81a01b3c5dcd9346d354cbeaf11e392d66cc1b9979e63fe612af11818de70ba"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32v/_cache/03a5c7a8735cef0c.json": {
+   "bytes": 430,
+   "sha256": "2fddd12c0a1b3667cd98c988ede70ac5c01acb73a1bcd86debec09984e455f48"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32v/_cache/1c549527a015ec3f.json": {
+   "bytes": 249,
+   "sha256": "0433e970a80f26ca87c87d93d5e8a0d6115fb5856f0bd5a952215461f51b6439"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32v/_cache/293048cf3be7675f.json": {
+   "bytes": 1186,
+   "sha256": "abdee50f957a88ceaa50afcdd53f5290f662e39945c9f67ef66df46caf8cb5c2"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32v/_cache/2a07521154e5e1a2.json": {
+   "bytes": 248,
+   "sha256": "4f46f3bd4ae0b5878c818ed0bbcb2519dcce95f0207cac8a7614a1d88d42de3e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32v/_cache/2a602373463ed198.json": {
+   "bytes": 281,
+   "sha256": "e45e0013bd6e2c1d7ea956dc0947fa572ec4c1a71b27aaaa9c804a428fff267c"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32v/_cache/4ac31c51c9e0a430.json": {
+   "bytes": 789,
+   "sha256": "8c6ee41fc52e5e5bf6debf50cddb9776d923c17315d1a0902d3a697075e8ee41"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32v/_cache/6fe8ee2e7ae61bcf.json": {
+   "bytes": 1009,
+   "sha256": "fa2da8ba146c5cbdd335e624da4b7bfdcd942493e9871491a8f9b1c4eaef1ff2"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32v/_cache/a03551510c9806cd.json": {
+   "bytes": 318,
+   "sha256": "dd3824ea2d547866d9cbc711529a4f01dd50e30a1afee554d92568c6d1d04962"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32v/_cache/b25c20caf40977ca.json": {
+   "bytes": 610,
+   "sha256": "b29cee6413ba9be033d245d973ce2b52792c07a1d736a052b4e12c7b89edfce4"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32v/_cache/b6550a03056f6d54.json": {
+   "bytes": 1315,
+   "sha256": "f4d794cad336ab7a66d5feefcdc956b87988f86cd38509e7de3774a2a658b693"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32v/_cache/c931d0411ee4211d.json": {
+   "bytes": 470,
+   "sha256": "cf152b17c940c2696345cade81dac7c7f8722b596ad283919a98c9569d557c97"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work/vlm32v/rulvas.json": {
+   "bytes": 5079,
+   "sha256": "8bcb06562850895280dc34ee6a3826af51ca1c1e8f3f4d8e8b613856e9842f2a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/asr/012e1ed766866da9.json": {
+   "bytes": 6581,
+   "sha256": "5454bfeaa9807bab17843b268715abde4349e2950b20f65c4a85e9403fc9a74a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/asr/123e2cf5d603392e.json": {
+   "bytes": 5234,
+   "sha256": "f3dc285966f0ddeae587ff2d84bde49244a9ede7a17e901d42a9bb652c972e43"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/asr/28c31ebee92f43ce.json": {
+   "bytes": 5277,
+   "sha256": "32037d14e0162278060ce0fbd4f2289f10dfd8bace53b2000bd44724b7346a0a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/asr/54ee082b257358d6.json": {
+   "bytes": 5236,
+   "sha256": "ac1d5daba5c6c24990a6fbc4fa6663c907bcec0459c79803d82164b11dc9fa32"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/asr/5774a79c3dda8d5e.json": {
+   "bytes": 5234,
+   "sha256": "f3dc285966f0ddeae587ff2d84bde49244a9ede7a17e901d42a9bb652c972e43"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/asr/62d8d68e8c5c3462.json": {
+   "bytes": 5234,
+   "sha256": "f3dc285966f0ddeae587ff2d84bde49244a9ede7a17e901d42a9bb652c972e43"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/asr/691222784c998a95.json": {
+   "bytes": 5234,
+   "sha256": "f3dc285966f0ddeae587ff2d84bde49244a9ede7a17e901d42a9bb652c972e43"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/asr/c1ca7b56925c0df5.json": {
+   "bytes": 5271,
+   "sha256": "3a0f1482d2f0d94dc521ad6c4dd8ed0fe5c12a0c00568d2fdfe3621ae3e76264"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/asr/d71a572a10072409.json": {
+   "bytes": 5239,
+   "sha256": "affcf25fdbf29ae9260bb8ede1a36defb7a77ff66fa4c87df84f610f18658d5c"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/asr/ed616f1790010121.json": {
+   "bytes": 5234,
+   "sha256": "f3dc285966f0ddeae587ff2d84bde49244a9ede7a17e901d42a9bb652c972e43"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/asr/f93dce550f9eeddb.json": {
+   "bytes": 5234,
+   "sha256": "f3dc285966f0ddeae587ff2d84bde49244a9ede7a17e901d42a9bb652c972e43"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/012e1ed766866da9.json": {
+   "bytes": 166,
+   "sha256": "f1963a79b94791ef013787e17d39d06a33abccc5a06186744821ddd92d541a15"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/063fafe3a20c9735.json": {
+   "bytes": 166,
+   "sha256": "133d78ca4b5af0044094772b0ed7e345d9e348d0d96043603735915eb8406579"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/0a390e365c68819a.json": {
+   "bytes": 166,
+   "sha256": "fad27532cec340fa86d15027964acdd0ab8cdd315c8565b8de82548ef0c6bb28"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/123e2cf5d603392e.json": {
+   "bytes": 155,
+   "sha256": "80a4892a66c0fa221cb27fc024df4ab8fa0107e8cc745f29a8ba829aae2ec959"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/28c31ebee92f43ce.json": {
+   "bytes": 155,
+   "sha256": "8f28ce8cbaf2044a1f8f321bcb40631b5d4d2b90a06b74e1ef772231ad07e880"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/2f54fb59b80c1ddb.json": {
+   "bytes": 166,
+   "sha256": "702e8e8e275512ce5605f2b978a94ec0e005a9085904b282e07b85e984290da5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/34039fd4727906d6.json": {
+   "bytes": 166,
+   "sha256": "05c254fa075d0ffda46281c0122afa2f8bfe3383f1f3d49dcbdda9e363f43138"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/391398cd05ec0a85.json": {
+   "bytes": 166,
+   "sha256": "c13b99f66381d3fcfd531c5c27e48118c11fe4d8fec2250862b1bc3e6726bdb9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/3f18b5ca05131235.json": {
+   "bytes": 165,
+   "sha256": "81d8ca344e4e4108e51dfc3932a6e114ee92529e18ff5c259e8cd5f13fdb4f7e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/40232161c2ac4844.json": {
+   "bytes": 167,
+   "sha256": "a7112a20c4dbc77149357015061f9535fcfa5bb953b9af519c5f21262d40d4b9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/4392f87fd71aeba9.json": {
+   "bytes": 167,
+   "sha256": "c121b0f7d9aa0514d4730defcb403b10bbe282fb4e734005a7b283a8dbb9c988"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/4cec06495ac76a83.json": {
+   "bytes": 166,
+   "sha256": "c13b99f66381d3fcfd531c5c27e48118c11fe4d8fec2250862b1bc3e6726bdb9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/54ee082b257358d6.json": {
+   "bytes": 155,
+   "sha256": "d4036f2275fa1ba400fa3122514da0379945805c413ccc9183432300c206761b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/54f7e5c130f073e2.json": {
+   "bytes": 166,
+   "sha256": "fad27532cec340fa86d15027964acdd0ab8cdd315c8565b8de82548ef0c6bb28"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/55efd5e7c4eaab96.json": {
+   "bytes": 166,
+   "sha256": "c3f433e6df79f207d3d25804c49b5d895d561bcbcab9a1bf4547a351cea63c91"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/5628e1ac5e870cc8.json": {
+   "bytes": 196,
+   "sha256": "8d3be95cfc2dc4d7719cfb336a7d3b30dcb50d657bde87d3dfb1b69c20a8c0c6"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/5774a79c3dda8d5e.json": {
+   "bytes": 155,
+   "sha256": "80a4892a66c0fa221cb27fc024df4ab8fa0107e8cc745f29a8ba829aae2ec959"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/5bb8c7cf785364a0.json": {
+   "bytes": 166,
+   "sha256": "fad27532cec340fa86d15027964acdd0ab8cdd315c8565b8de82548ef0c6bb28"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/5eb7790461d919b1.json": {
+   "bytes": 166,
+   "sha256": "f1963a79b94791ef013787e17d39d06a33abccc5a06186744821ddd92d541a15"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/62d8d68e8c5c3462.json": {
+   "bytes": 155,
+   "sha256": "80a4892a66c0fa221cb27fc024df4ab8fa0107e8cc745f29a8ba829aae2ec959"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/691222784c998a95.json": {
+   "bytes": 155,
+   "sha256": "80a4892a66c0fa221cb27fc024df4ab8fa0107e8cc745f29a8ba829aae2ec959"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/6e37883f3fccd28c.json": {
+   "bytes": 166,
+   "sha256": "24bb3b475f5733968bcd8eb4226ff13b78a2352f9e621f35250e877ec4846a26"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/777eedbdd7bdb5c3.json": {
+   "bytes": 166,
+   "sha256": "ed8203abe8fc4fdbc322f6802cbea7bed7ee0d74ac773839b2f893b1274f9eb6"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/88c2a089742c9a7d.json": {
+   "bytes": 165,
+   "sha256": "debc902d43a8537bcb8964c35b82685d5fee37f7e9f1dd006732d82a5a14a8bc"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/ad660a2bb944ece7.json": {
+   "bytes": 166,
+   "sha256": "f1963a79b94791ef013787e17d39d06a33abccc5a06186744821ddd92d541a15"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/c1ca7b56925c0df5.json": {
+   "bytes": 155,
+   "sha256": "8f28ce8cbaf2044a1f8f321bcb40631b5d4d2b90a06b74e1ef772231ad07e880"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/c6864dc2d8f4c865.json": {
+   "bytes": 165,
+   "sha256": "fe6552e6e77f2e23872069eedd5f2036f5c687bcad808ca409a7a11b4877139c"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/d71a572a10072409.json": {
+   "bytes": 155,
+   "sha256": "ede1da6cffd5277ea20ba3993c611308ac153334a8637c88065901e1a4602349"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/ead06484f8a4ecdb.json": {
+   "bytes": 166,
+   "sha256": "f1963a79b94791ef013787e17d39d06a33abccc5a06186744821ddd92d541a15"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/ed616f1790010121.json": {
+   "bytes": 155,
+   "sha256": "80a4892a66c0fa221cb27fc024df4ab8fa0107e8cc745f29a8ba829aae2ec959"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/audio/f93dce550f9eeddb.json": {
+   "bytes": 155,
+   "sha256": "80a4892a66c0fa221cb27fc024df4ab8fa0107e8cc745f29a8ba829aae2ec959"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_063fafe3a20c9735_v33-pair-1.json": {
+   "bytes": 19749,
+   "sha256": "c27a0eab289f955071fdac6860ffc3b857c63307cc844a043360c7257d4a1a78"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_0a390e365c68819a_v33-pair-1.json": {
+   "bytes": 19107,
+   "sha256": "cdd25d17ba71c3e38e2a4605dde0a7f7e495a5ef41e8dd69d1f70b73c9f25978"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_123e2cf5d603392e_v33-pair-1.json": {
+   "bytes": 21393,
+   "sha256": "b4e5f925d2f7e0abad529c932cd5ffc8689236da8834f286db97ee8f465f9171"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_28c31ebee92f43ce_v33-pair-1.json": {
+   "bytes": 20335,
+   "sha256": "c7e5f825ef05ccda25928dd375c46322d9955e68f54fc613aecb3e28c5d1d4c3"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_2f54fb59b80c1ddb_v33-pair-1.json": {
+   "bytes": 19321,
+   "sha256": "61c311227dae1e5106fd89470fce4129c922da2a67fab3b7369cf0201c80ee9a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_391398cd05ec0a85_v33-pair-1.json": {
+   "bytes": 20276,
+   "sha256": "ddb4965c313cc4f2b21e36e40940566df2757f1e38d3720d3b04015245a8cb0a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_3f18b5ca05131235_v33-pair-1.json": {
+   "bytes": 21057,
+   "sha256": "5dfb1b1dd8c5b3c53b449fef75b970901ff8db8e766e9423bbc8d2f3a512f4fc"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_40232161c2ac4844_v33-pair-1.json": {
+   "bytes": 21360,
+   "sha256": "ce277630f2bd0fe82361b1cd5d1ec6e1dd79b6b92a879fcc1b53288866f9f401"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_4392f87fd71aeba9_v33-pair-1.json": {
+   "bytes": 19497,
+   "sha256": "d8025714684abd77d15ae867932b42a1801aa9bf8b357d14af27fd488358100e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_4cec06495ac76a83_v33-pair-1.json": {
+   "bytes": 20981,
+   "sha256": "c01d63eaf04d25e1c79d9e546a839d66824b56c3b08ba73cf8ed6ca075de7e6b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_54ee082b257358d6_v33-pair-1.json": {
+   "bytes": 21029,
+   "sha256": "7bfd33de4f52ae29141e08d68f4cd942260ae4dd0b3444fddaac7ca9fdc29eec"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_54f7e5c130f073e2_v33-pair-1.json": {
+   "bytes": 19956,
+   "sha256": "74fca5fa57653946c0638f8a4392403d66f9466d658077af67b009c50a52529c"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_55efd5e7c4eaab96_v33-pair-1.json": {
+   "bytes": 20881,
+   "sha256": "4cbb683ce98cdb9363a345e30eb393925925694e2c4d4ac7a1e7abb5229b5c90"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_5774a79c3dda8d5e_v33-pair-1.json": {
+   "bytes": 20180,
+   "sha256": "332d3e6d84fd8874dfd103070b14b602e0e745ba89d0c402dae92d42ff0eb0b4"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_5bb8c7cf785364a0_v33-pair-1.json": {
+   "bytes": 21945,
+   "sha256": "fd1aaf9af3cc8d00bb03c4462c67c63c5d5486f87ed09838d7b80ec30c8e9e39"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_5eb7790461d919b1_v33-pair-1.json": {
+   "bytes": 21111,
+   "sha256": "5865789fe50e37a0542b76b8bb07470ce33b78e5277b3bb865641e74bf0f0dd8"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_62d8d68e8c5c3462_v33-pair-1.json": {
+   "bytes": 20426,
+   "sha256": "ff70b465b3567c89b13206142c58b0ae37e237788d59c27b4562ef06f4ffc9fc"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_691222784c998a95_v33-pair-1.json": {
+   "bytes": 19756,
+   "sha256": "7be90a1a4165de8febcdf3143aa4d96de5d7d0fe30d81d7d20b117f0bb1f914c"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_6e37883f3fccd28c_v33-pair-1.json": {
+   "bytes": 21583,
+   "sha256": "a8e37d9a7c5ba701367cdce20f9bda2eb33578e0480c31ae7f3ea1bbf6d47285"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_777eedbdd7bdb5c3_v33-pair-1.json": {
+   "bytes": 20032,
+   "sha256": "f7434ceece0ada4a1bd107e28116696511401ca134b81ecb0702895b018cde60"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_ad660a2bb944ece7_v33-pair-1.json": {
+   "bytes": 20751,
+   "sha256": "776b3c0cf48eb36ce7a0efe5c0feb2e4f26e759ab89261ea0a0ac1d07d3c1c4a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_c1ca7b56925c0df5_v33-pair-1.json": {
+   "bytes": 20563,
+   "sha256": "ece524b25d461da31d5441ea4f96b509c2708503ad52e84e507267cf0d7b8155"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_c6864dc2d8f4c865_v33-pair-1.json": {
+   "bytes": 20951,
+   "sha256": "14faf2f00380be6dd37bf7b1e7dc318910947fa8ef731bae4bcd4c06353f8190"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_d71a572a10072409_v33-pair-1.json": {
+   "bytes": 20737,
+   "sha256": "118b1c9c9fe51ba49a8a90ec5e28e5bfe452942fd9ee276e533c50c099457d4f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_ead06484f8a4ecdb_v33-pair-1.json": {
+   "bytes": 19174,
+   "sha256": "3f869f77623a1fd31d5ac7576e5e99516ac9f8bc14345b5453884094513b2645"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_ed616f1790010121_v33-pair-1.json": {
+   "bytes": 19176,
+   "sha256": "62549db16901792be8795ceebd577f725f8abe38c14dad1375493fec5d62d197"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/pair_cache/rulvas_f93dce550f9eeddb_v33-pair-1.json": {
+   "bytes": 19024,
+   "sha256": "0cb3dc13914476cac33d96342f9a3e41b75def3f494ec99fb7c148f5d14f64b6"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work33/raw_v31_all.json": {
+   "bytes": 16642,
+   "sha256": "7db176df89cde25780baf3cc09ed8a2c5233942097fc163466ebb8180d6b416b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/fl_012e1ed766866da9.json": {
+   "bytes": 676,
+   "sha256": "c9ba3255d455d196a733ffa1b263a50b05447ea57d11ebd4f901c15b4c1a7c61"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/fl_123e2cf5d603392e.json": {
+   "bytes": 663,
+   "sha256": "45e4e276fde6c1e69df9f0e10d87d20bb7b5444d1b0c3de991d846442e71dab1"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/fl_28c31ebee92f43ce.json": {
+   "bytes": 676,
+   "sha256": "c9ba3255d455d196a733ffa1b263a50b05447ea57d11ebd4f901c15b4c1a7c61"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/fl_4392f87fd71aeba9.json": {
+   "bytes": 516,
+   "sha256": "97d06d300f212c7d8578eff252d0e9222e533243417c9a8b2bce9aab43d87494"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/fl_54ee082b257358d6.json": {
+   "bytes": 676,
+   "sha256": "c9ba3255d455d196a733ffa1b263a50b05447ea57d11ebd4f901c15b4c1a7c61"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/fl_5774a79c3dda8d5e.json": {
+   "bytes": 663,
+   "sha256": "c83e65684dbbcecdab862a12f602c7883123e8daf68f4e6a84983e6bd69dbfb2"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/fl_62d8d68e8c5c3462.json": {
+   "bytes": 663,
+   "sha256": "06705c8128e77201478e51b3e0c8efe785d561aed3ead010e3986a82d781c1be"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/fl_691222784c998a95.json": {
+   "bytes": 799,
+   "sha256": "222a4634e04421ad8c5c968543fbabf7fce365aa4bf6a9394a4c90e75a72df5a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/fl_c1ca7b56925c0df5.json": {
+   "bytes": 676,
+   "sha256": "c9ba3255d455d196a733ffa1b263a50b05447ea57d11ebd4f901c15b4c1a7c61"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/fl_d71a572a10072409.json": {
+   "bytes": 711,
+   "sha256": "2c721a11813bb07cb33f2423b20ed500950cfc146e97f26ce7b9952febbd8478"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/fl_ed616f1790010121.json": {
+   "bytes": 663,
+   "sha256": "e2aecd7e59be59b8bd46372b150a314e42823500afb40f289c01ae915986377d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/fl_f93dce550f9eeddb.json": {
+   "bytes": 615,
+   "sha256": "d7a7479bb0458af37128146b1fea3cac90169b55b1b8645f19486d01998da1a5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_012e1ed766866da9_a1c8ab71.json": {
+   "bytes": 6860,
+   "sha256": "5c694643c82d0d17cc446c40d1e20538aa0bc3f1f62f4ca8cd126e42955b994a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_012e1ed766866da9_bec6eb50.json": {
+   "bytes": 3188,
+   "sha256": "1a47681f197a7cc3607319f9bde8e1ba6a4d75e98b8a449b90c6069057dc543f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_012e1ed766866da9_ea2bf913.json": {
+   "bytes": 1069,
+   "sha256": "fad2ee782cc382a229a4b23f4372abb32880229b373ba6e6e9633c40ba4f9385"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_012e1ed766866da9_ebd36436.json": {
+   "bytes": 3189,
+   "sha256": "4f922b26f30ac68b5eece4242e28d9d5bd28f31cd17bbf34d1484c4d2c40b446"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_012e1ed766866da9_f558680e.json": {
+   "bytes": 4852,
+   "sha256": "b454d160f1e88f5c5de34e0c1e91d82b0b9af414488525554564d42c3dd605c5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_012e1ed766866da9_none.json": {
+   "bytes": 1069,
+   "sha256": "fad2ee782cc382a229a4b23f4372abb32880229b373ba6e6e9633c40ba4f9385"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_063fafe3a20c9735_a1c8ab71.json": {
+   "bytes": 8332,
+   "sha256": "a93591071835128cd3aaba5ccaddbc65a3d2a67cded99f6ef57f70f3179d6ef8"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_0a390e365c68819a_c721e021.json": {
+   "bytes": 5909,
+   "sha256": "ebf7063f501e9fabf2d0fa433923855cef52a903d3143f7a151017e3426a1402"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_123e2cf5d603392e_fad6f956.json": {
+   "bytes": 4835,
+   "sha256": "a5f10a28470b5d8536ffdd4c798938b6eaba8ceb22807fe445f91d800bddcc52"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_28c31ebee92f43ce_5ef95a9d.json": {
+   "bytes": 4954,
+   "sha256": "6fd291c9be312852ae7e1eac3003b318fb75943169d350a941bce71e0b14ebaf"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_2f54fb59b80c1ddb_5e89a8e5.json": {
+   "bytes": 5301,
+   "sha256": "47c9dae35c096ac9ec502e8f90925efc0d4712d35623c83b0e288eb43292db04"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_34039fd4727906d6_44737618.json": {
+   "bytes": 6844,
+   "sha256": "279cb8f305816502c5a4de91a44951a1d5d1b85e3a7f46b3336ea6a79e9b9ee4"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_391398cd05ec0a85_a1c8ab71.json": {
+   "bytes": 5909,
+   "sha256": "8ce40d9a2bda1ae7eab3a165249b40eb524c33728ce54a4a0f018f65bf6814e4"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_3f18b5ca05131235_6a1f0cff.json": {
+   "bytes": 3889,
+   "sha256": "ec9bc561d2f164ea5484bc2731fc0352ff0f9a54766fb4c7aa1f2d71ea6af436"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_40232161c2ac4844_a1c8ab71.json": {
+   "bytes": 6921,
+   "sha256": "4aa0be6218cbb5198678cf68652a1d1b3e3136b853992e8c62d0528098446d0d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_4392f87fd71aeba9_8e5c49e3.json": {
+   "bytes": 5959,
+   "sha256": "e0c9340a7b8787b6c602900c5aedaba675c7d6bac3124eca579d81caa14e4b27"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_4392f87fd71aeba9_90d2b873.json": {
+   "bytes": 4173,
+   "sha256": "5bc8ad495faa5bca0b760f5730a3ba713c1c06beebed2455d2131a0b03adaaaf"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_4cec06495ac76a83_50db6867.json": {
+   "bytes": 6488,
+   "sha256": "25daa5382569130bba4043996e2190f755baa73210f4fea2351921912dea9860"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_54ee082b257358d6_5ef95a9d.json": {
+   "bytes": 4879,
+   "sha256": "6b2a0c6f94d0cc963c9881369b8ee53148f410570f9b2c0af4ce71cfcdab4abd"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_54f7e5c130f073e2_2c085392.json": {
+   "bytes": 6845,
+   "sha256": "96bf1e34cbc22adc49a58e5fa8228e4230b238b48e007d22a91092b9d034c2f9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_55efd5e7c4eaab96_a0b3583f.json": {
+   "bytes": 7056,
+   "sha256": "b1b2d87ac49775d2b75ac75c53b3de45d21a0be5c80c22fc3eb8a56d9ecee4e2"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_5628e1ac5e870cc8_a1c8ab71.json": {
+   "bytes": 7072,
+   "sha256": "4ac21910092171fb77de71d8a8f5cdc4dc32701d9ae8d1a4af8f963683716c03"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_5774a79c3dda8d5e_8755ea31.json": {
+   "bytes": 4835,
+   "sha256": "4b715769e847075565dda614c626758030d145562e0cc90a070ab470522d0330"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_5bb8c7cf785364a0_7f974dcd.json": {
+   "bytes": 6773,
+   "sha256": "a00617ba296ccc9b0f30dd331e48e7025e7a4649232f7ac49378bad11fb46bcb"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_5eb7790461d919b1_a1c8ab71.json": {
+   "bytes": 6988,
+   "sha256": "b1466fab498f1033efef00cd7471b8db4526948828558ae4bac676af50ab08c2"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_62d8d68e8c5c3462_6f318b99.json": {
+   "bytes": 4835,
+   "sha256": "bb2261989ceb832864edb85496248d2117b0b6fad323d9593545f18d3ef99179"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_691222784c998a95_f423baee.json": {
+   "bytes": 4971,
+   "sha256": "3a0d8ed58880f8b56dc57bfde0fe9eb5c0bd1b4ef825094ef9f8ba4a59ff00db"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_6e37883f3fccd28c_eba97a9c.json": {
+   "bytes": 6047,
+   "sha256": "458d0493f61cc738dcea5d78ebd1004eb086ffbbd192a5e554506949712f3542"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_777eedbdd7bdb5c3_19e8862f.json": {
+   "bytes": 7931,
+   "sha256": "f61025c275d2c6b6605163927fe0da08935043030333e4ecb6c0989ed5fa2f6f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_88c2a089742c9a7d_8e2c18eb.json": {
+   "bytes": 3850,
+   "sha256": "c0296dcb484466d52f6511603cf21af1c3c2e4d4bf84b56d19066f9d0def1913"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_ad660a2bb944ece7_a1c8ab71.json": {
+   "bytes": 6632,
+   "sha256": "41c106f86ae0014330dacd51ed47589585964359c68c952e065dc89370fb22c7"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_c1ca7b56925c0df5_5ef95a9d.json": {
+   "bytes": 4845,
+   "sha256": "7ec59a2baf883e2862c47ad157429c38c42833d97e2bd8ac88d3a3adfe9811f5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_c6864dc2d8f4c865_8a07236d.json": {
+   "bytes": 4396,
+   "sha256": "0826261c0293b37b304227cdec3a8c55d5ef838f8c33b0b9f0042712f06cfbad"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_d71a572a10072409_5ef95a9d.json": {
+   "bytes": 4887,
+   "sha256": "0f910a569fb47e0125314db450cc9b7802c9a214c1fcf3185cdf3dfe3fe63737"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_ead06484f8a4ecdb_a1c8ab71.json": {
+   "bytes": 6922,
+   "sha256": "89dfa07386ed376c927bced9c3e6fa37560b1dae974304f8fa16e473229f69f5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_ed616f1790010121_5ef95a9d.json": {
+   "bytes": 4835,
+   "sha256": "614fcd43567d214608c6d9823ba43340124754dd14bd9b59336c2b24a2dbf62b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/det/rulvas_f93dce550f9eeddb_f05504b1.json": {
+   "bytes": 4787,
+   "sha256": "7aa491883c384f6c83757ebc2755e316beb27fd8a7c091c334f913f0760d7ef5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_012e1ed766866da9.json": {
+   "bytes": 3278,
+   "sha256": "df54c4b3fbeab2c114a492d2b6bfba8d38eb38331772303d010b435059e9ba70"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_063fafe3a20c9735.json": {
+   "bytes": 6405,
+   "sha256": "20f0c41332826a3ef87e0e824802b3ec159d605eb777799fd7570d14026a5b0b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_0a390e365c68819a.json": {
+   "bytes": 2684,
+   "sha256": "23c98da73253a2510780dd26470d5b5d55facd95932c6351b405e85e9e936a2c"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_123e2cf5d603392e.json": {
+   "bytes": 4363,
+   "sha256": "8f21c5c4f4da942a60f9c18a1303c07566d3e037e903adc9ae57152debbede16"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_28c31ebee92f43ce.json": {
+   "bytes": 3264,
+   "sha256": "a32be956dae904abd2bd4fb425b8adae5e680ec1711042cbf9d41270d9ec2bc6"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_2f54fb59b80c1ddb.json": {
+   "bytes": 1884,
+   "sha256": "ad818029798c72ab3196648b65e8b5e559becdbab75e01e1cf198da80467165e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_34039fd4727906d6.json": {
+   "bytes": 3220,
+   "sha256": "0e6b12cdef8c80775e99259795c95d00627463d7c9a03caef831536575625c6a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_391398cd05ec0a85.json": {
+   "bytes": 6371,
+   "sha256": "d3bdd37a5a20bf6bc4ab6f51aa6fc17b67fa6dce9963b8b7bf072d0b225b9f9b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_3f18b5ca05131235.json": {
+   "bytes": 8147,
+   "sha256": "1e696ca87416bd624f869b24b7a159781f721aa34a830975d69d210aaea8c7fe"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_40232161c2ac4844.json": {
+   "bytes": 3320,
+   "sha256": "9bd33404b60e33b70e7ee617d12f85c12c2d7dec2801eb70e5317bbbb9c1effc"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_4392f87fd71aeba9.json": {
+   "bytes": 2003,
+   "sha256": "48e45953632807eafc16e6373fc55a344cc261d39c326fcb144d92117b93d029"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_4cec06495ac76a83.json": {
+   "bytes": 13156,
+   "sha256": "c8226d2e841cf183cf14fcb75d63a3d835f84e44562acc002d5693439c9bfa58"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_54ee082b257358d6.json": {
+   "bytes": 3762,
+   "sha256": "c45d16d27c6deda579b5d08ec5e97db4fda381f55579084bce3856e0ca32e2bc"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_54f7e5c130f073e2.json": {
+   "bytes": 3690,
+   "sha256": "3ca669417a2de23fa0deab8a365f9366a6c157ec1a341da47244570da79478c9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_55efd5e7c4eaab96.json": {
+   "bytes": 3797,
+   "sha256": "6710089c028c25e0d8e56ce2e95f4e8f2f324c2204dda6e928652f1258cf03cb"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_5628e1ac5e870cc8.json": {
+   "bytes": 3263,
+   "sha256": "7228e14e56d24c9347eaaf415bd4cf505a3a2b7ad152c30ace99dfa95477714c"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_5774a79c3dda8d5e.json": {
+   "bytes": 3102,
+   "sha256": "f2515d63510e6f4bb35dd7e53f874ee15c4e8a42efb18198018ccc867b740b6c"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_5bb8c7cf785364a0.json": {
+   "bytes": 4884,
+   "sha256": "32185e6a339cd9200e00efee69b90ba5c7b2e9b128b030bb51da5c839767092c"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_5eb7790461d919b1.json": {
+   "bytes": 3181,
+   "sha256": "d99426977fad79f5909983414d66d8df446d873e0387d6fe50d3cf2eb42f3072"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_62d8d68e8c5c3462.json": {
+   "bytes": 3746,
+   "sha256": "767aedf7ae77a69a3ddcca4935738b208146e8a4b7607177172c73bc8bf66a0d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_691222784c998a95.json": {
+   "bytes": 14298,
+   "sha256": "f32df068dfa85bda9bf7a9ed4163cec6a7d3b4e4b2ab896381f5e4d5b3ef59a4"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_6e37883f3fccd28c.json": {
+   "bytes": 89,
+   "sha256": "5dc580e99b1869b19bebd8a162d01dd1fcf5e23897cb1a5236fafdd0db18cc7c"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_777eedbdd7bdb5c3.json": {
+   "bytes": 3747,
+   "sha256": "f58d37d94729a87ef25a7341e2ed5ceb1eacbf1d4af268278876d940821a2fc6"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_88c2a089742c9a7d.json": {
+   "bytes": 2433,
+   "sha256": "6bc36ecc5c707f161ef59eb902a53bc677ce923500113541b8523a7016f0a826"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_ad660a2bb944ece7.json": {
+   "bytes": 4337,
+   "sha256": "67f1ebd4f3a851f9b4959d36492d4ac0d015a85674a9b78eceb2c6dd1934e7dc"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_c1ca7b56925c0df5.json": {
+   "bytes": 3080,
+   "sha256": "4b37799c0b6dd1e2bff652cfd287292a147ea3b2fd8ebcec556b51bfa547e83b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_c6864dc2d8f4c865.json": {
+   "bytes": 14091,
+   "sha256": "cf8515465bcb95a6bf40a1f2acd25ad04c979617bbef812d34b2d1fde540601d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_d71a572a10072409.json": {
+   "bytes": 3242,
+   "sha256": "e5c3c2531b2855fbec2d3948a48b887bdcd29a2aae75f7224360f2dfd2de4a01"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_ead06484f8a4ecdb.json": {
+   "bytes": 3195,
+   "sha256": "5da970384fa6192fbde6874c492270c672003f8617af93ae46f31648585aab4d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_ed616f1790010121.json": {
+   "bytes": 4797,
+   "sha256": "e7700afe3572cc27c190a3932fc0b93a8370993a6191488f250ebd8dbc72f6a8"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work34/judge/rulvas_f93dce550f9eeddb.json": {
+   "bytes": 3987,
+   "sha256": "c4ef4d1dac54e48a0a244130a020b81c1449904d08a6ba953f66627f2d296736"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/012e1ed766866da9.json": {
+   "bytes": 3175,
+   "sha256": "96dec200134f346ad85bbe1ba67e703d0dc206056b138b3017cb2014e50d4db3"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/063fafe3a20c9735.json": {
+   "bytes": 3194,
+   "sha256": "65a85d3bf4e779bc9a8b17abb4189dced4092bce8d1a7395038255f7ab81ddcd"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/0a390e365c68819a.json": {
+   "bytes": 3167,
+   "sha256": "c7c016bebaee6e61b3a8141aec37f356a933c274f7ca2bd48a06376d33c2138d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/123e2cf5d603392e.json": {
+   "bytes": 3169,
+   "sha256": "f745afd0b25c3451adc9dc78f8631b7d75ad19034de0d389891357bfa01ce56f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/28c31ebee92f43ce.json": {
+   "bytes": 3196,
+   "sha256": "cb1b22f4bc559b252f3e66795568201cebb2994121d77b1de93c578204d805ce"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/2f54fb59b80c1ddb.json": {
+   "bytes": 3155,
+   "sha256": "cf206d3ad24d3445e1a87fbbdba9594b292b687dd972da4337bb82e6e86cfad1"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/34039fd4727906d6.json": {
+   "bytes": 2,
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/391398cd05ec0a85.json": {
+   "bytes": 3167,
+   "sha256": "c7c016bebaee6e61b3a8141aec37f356a933c274f7ca2bd48a06376d33c2138d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/3f18b5ca05131235.json": {
+   "bytes": 2737,
+   "sha256": "da5e130ae87c104f0220f5278f2f743a6fa158ff3c1e1cdf7e37b6cf63e3e3a4"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/40232161c2ac4844.json": {
+   "bytes": 3170,
+   "sha256": "e8abf36ae4bf39fa60b873ea694f2b51d384ad9665fa4edfe7dd7a53dc994043"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/4392f87fd71aeba9.json": {
+   "bytes": 3147,
+   "sha256": "885022791787f4cf24601bf2026a0cbabc6040145b24b7b305f0e46c5005d93d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/4cec06495ac76a83.json": {
+   "bytes": 3167,
+   "sha256": "c7c016bebaee6e61b3a8141aec37f356a933c274f7ca2bd48a06376d33c2138d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/54ee082b257358d6.json": {
+   "bytes": 3173,
+   "sha256": "96b5f81d7fe5c9892bf09d88b90c390fb76d2f6994790f308ef14ad5b5a75a7a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/54f7e5c130f073e2.json": {
+   "bytes": 3167,
+   "sha256": "c7c016bebaee6e61b3a8141aec37f356a933c274f7ca2bd48a06376d33c2138d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/55efd5e7c4eaab96.json": {
+   "bytes": 3199,
+   "sha256": "ef0d03bdb981bd35d1538c07dd3fd687ed5250e2694a039331798b911331793d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/5628e1ac5e870cc8.json": {
+   "bytes": 3202,
+   "sha256": "ad7077808c18b4320117cb20a037659257e79704372e56fc0c2912e055ece7b1"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/5774a79c3dda8d5e.json": {
+   "bytes": 3169,
+   "sha256": "f745afd0b25c3451adc9dc78f8631b7d75ad19034de0d389891357bfa01ce56f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/5bb8c7cf785364a0.json": {
+   "bytes": 3167,
+   "sha256": "c7c016bebaee6e61b3a8141aec37f356a933c274f7ca2bd48a06376d33c2138d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/5eb7790461d919b1.json": {
+   "bytes": 3175,
+   "sha256": "96dec200134f346ad85bbe1ba67e703d0dc206056b138b3017cb2014e50d4db3"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/62d8d68e8c5c3462.json": {
+   "bytes": 3169,
+   "sha256": "f745afd0b25c3451adc9dc78f8631b7d75ad19034de0d389891357bfa01ce56f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/691222784c998a95.json": {
+   "bytes": 3169,
+   "sha256": "f745afd0b25c3451adc9dc78f8631b7d75ad19034de0d389891357bfa01ce56f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/6e37883f3fccd28c.json": {
+   "bytes": 3173,
+   "sha256": "55429820e818185f58e70b9dde2d16b054685236c6928357b4cb16aa61d6145a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/777eedbdd7bdb5c3.json": {
+   "bytes": 3174,
+   "sha256": "6ca4fa2caad89a1d88ed601e73fc6a32065efb792aa63a29ec3327424b6b4bc8"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/88c2a089742c9a7d.json": {
+   "bytes": 101,
+   "sha256": "dfa89dcb921e9bfc03192a8586324db7cab22c3769b32dce7dd44071fddd007a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/ad660a2bb944ece7.json": {
+   "bytes": 3175,
+   "sha256": "96dec200134f346ad85bbe1ba67e703d0dc206056b138b3017cb2014e50d4db3"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/c1ca7b56925c0df5.json": {
+   "bytes": 3190,
+   "sha256": "5fca6587cae28aba3bc888cd783cbb718d66445b30c09ae15db071817967931b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/c6864dc2d8f4c865.json": {
+   "bytes": 2737,
+   "sha256": "da5e130ae87c104f0220f5278f2f743a6fa158ff3c1e1cdf7e37b6cf63e3e3a4"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/d71a572a10072409.json": {
+   "bytes": 3175,
+   "sha256": "96dec200134f346ad85bbe1ba67e703d0dc206056b138b3017cb2014e50d4db3"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/ead06484f8a4ecdb.json": {
+   "bytes": 3175,
+   "sha256": "96dec200134f346ad85bbe1ba67e703d0dc206056b138b3017cb2014e50d4db3"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/ed616f1790010121.json": {
+   "bytes": 3169,
+   "sha256": "f745afd0b25c3451adc9dc78f8631b7d75ad19034de0d389891357bfa01ce56f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/asr/f93dce550f9eeddb.json": {
+   "bytes": 3169,
+   "sha256": "f745afd0b25c3451adc9dc78f8631b7d75ad19034de0d389891357bfa01ce56f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/012e1ed766866da9.json": {
+   "bytes": 15875,
+   "sha256": "785a735f04accb0409792ff734efe73ff760c63dfa18fe4d7ac5b02226ac8fed"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/063fafe3a20c9735.json": {
+   "bytes": 15803,
+   "sha256": "061e886bad396a892f5c59114a0dd1ae10b80485901a473e72dff86540124b4a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/0a390e365c68819a.json": {
+   "bytes": 2,
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/123e2cf5d603392e.json": {
+   "bytes": 16823,
+   "sha256": "fef78ca195752f828a9948aff3bb4f63806459001b1d6126fe0189247a7a20f0"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/28c31ebee92f43ce.json": {
+   "bytes": 15912,
+   "sha256": "976948a5ced4d2b6b4c512eebdffc61d48b2d7354fa3806c24d46df2a5e1d8da"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/2f54fb59b80c1ddb.json": {
+   "bytes": 17373,
+   "sha256": "2827106a73244e1cd08118b55c09ece4b9a5db52d78f79b3cbb15014b9908e7e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/34039fd4727906d6.json": {
+   "bytes": 15912,
+   "sha256": "976948a5ced4d2b6b4c512eebdffc61d48b2d7354fa3806c24d46df2a5e1d8da"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/391398cd05ec0a85.json": {
+   "bytes": 18539,
+   "sha256": "b17d97ee498f99cc13beb012b3a3389199db926e1be99b955143aa9611733461"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/3f18b5ca05131235.json": {
+   "bytes": 39782,
+   "sha256": "88080bdd8c3201e82519506b724d4e5e16982126aa9978c07d1a72bf6e6ca220"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/40232161c2ac4844.json": {
+   "bytes": 15912,
+   "sha256": "976948a5ced4d2b6b4c512eebdffc61d48b2d7354fa3806c24d46df2a5e1d8da"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/4392f87fd71aeba9.json": {
+   "bytes": 38693,
+   "sha256": "416b3c3f391290f134ef4fb885275f241fb38bc0e2662021856fe0565a7aa371"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/4cec06495ac76a83.json": {
+   "bytes": 10687,
+   "sha256": "f49c8bec2f6bf6c17948bd715d999ec29ef26c6f513b48e6d6d8179ddc67083a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/54ee082b257358d6.json": {
+   "bytes": 15912,
+   "sha256": "976948a5ced4d2b6b4c512eebdffc61d48b2d7354fa3806c24d46df2a5e1d8da"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/54f7e5c130f073e2.json": {
+   "bytes": 16063,
+   "sha256": "ad4bdbbd70e730fd0b189d4c6b333edad8439a84be0c583da0e55b0e0e2f07de"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/55efd5e7c4eaab96.json": {
+   "bytes": 15906,
+   "sha256": "9d3f5744ab658d48355c4541083cda439b782798706da7643f37406bc739bc16"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/5628e1ac5e870cc8.json": {
+   "bytes": 15912,
+   "sha256": "976948a5ced4d2b6b4c512eebdffc61d48b2d7354fa3806c24d46df2a5e1d8da"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/5774a79c3dda8d5e.json": {
+   "bytes": 16074,
+   "sha256": "efe29ef3dfdbe994bae420cc6441c46b8b326a472eb6a6dbc5437beb41fbbb98"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/5bb8c7cf785364a0.json": {
+   "bytes": 14004,
+   "sha256": "3e09bde3ceee8dbf0e4bac41aed12644f3324f31b0bc65f66060e57eedc89037"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/5eb7790461d919b1.json": {
+   "bytes": 15718,
+   "sha256": "78d29c8fd5ee0c981db12e433d88057433a62d65edd307b156bda87fecc499d0"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/62d8d68e8c5c3462.json": {
+   "bytes": 15828,
+   "sha256": "bf9daa0f3c27a6b60ee5793538500d4868c3c954f10fb815012a47288c9b59d9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/691222784c998a95.json": {
+   "bytes": 16554,
+   "sha256": "1887c4334eb9aac1339a604afec406cb85878751688f0e4c4b01f2abeb1b95b0"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/6e37883f3fccd28c.json": {
+   "bytes": 26067,
+   "sha256": "fead1a9587d71e2d1f2117b46bb6f2ad8e7cef45d5629df3c5372df173599609"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/777eedbdd7bdb5c3.json": {
+   "bytes": 16770,
+   "sha256": "f30ae4a17e736dec5af8d920e909de67ce4fbc0b6fecc15f2d45a911658c72d0"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/88c2a089742c9a7d.json": {
+   "bytes": 49697,
+   "sha256": "42351c8cd039e213a5de59ae543cfaf50ffc57e724623a072e71d7fc210b77ab"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/ad660a2bb944ece7.json": {
+   "bytes": 15971,
+   "sha256": "c691135617f0c144b7aaaaaa96055d15ccc213afe60c56c00dcbddeafc6df584"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/c1ca7b56925c0df5.json": {
+   "bytes": 15912,
+   "sha256": "976948a5ced4d2b6b4c512eebdffc61d48b2d7354fa3806c24d46df2a5e1d8da"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/c6864dc2d8f4c865.json": {
+   "bytes": 48413,
+   "sha256": "2c01e2b9342ed17516308e7fc3e23c69d72640d08c72e58631d93d43f9056e74"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/d71a572a10072409.json": {
+   "bytes": 13134,
+   "sha256": "1c480a1cae094daff5b6b0ca86d050b01302be43143da5b49f4f37c32dbc879f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/ead06484f8a4ecdb.json": {
+   "bytes": 36024,
+   "sha256": "e07950efb418080f134b8569fd707f08ed9d2f57e2a9b557e9f94b80eca4f7a5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/ed616f1790010121.json": {
+   "bytes": 24569,
+   "sha256": "4bb65ee39a9455042d0f66c4d1541f2edc343be60758b3a571584fba9a740822"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ocr/f93dce550f9eeddb.json": {
+   "bytes": 14593,
+   "sha256": "ea6e58ec654e14ebeabbfad5160ae0da14c91c5d37cdbc741754467d05a5ff44"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/012e1ed766866da9.json": {
+   "bytes": 3285,
+   "sha256": "35d38ccd2ad0bcbfa1574793498e08f405c0624173739e1514571ab8e9f261d9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/063fafe3a20c9735.json": {
+   "bytes": 3355,
+   "sha256": "1ae5c6a2891a3dbc15e07cf99e34e4757e705712b1e2f4774b46e85f3e418ec1"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/0a390e365c68819a.json": {
+   "bytes": 3287,
+   "sha256": "64fb032c090ef15cbb63cfa8156d5b14545fe76625804f285499f762fb07f76e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/123e2cf5d603392e.json": {
+   "bytes": 3316,
+   "sha256": "94d8c25137d0dd77467d056e3a7c50650d0695c08085c638b666ffd8545e8904"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/28c31ebee92f43ce.json": {
+   "bytes": 3036,
+   "sha256": "1871c50ec9f6b542f2ea835049c4c845ac859b8c9fb0685c0db713c9e2821cba"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/2f54fb59b80c1ddb.json": {
+   "bytes": 2767,
+   "sha256": "44205d8a71d2f3cf27be91f51db5bacc1b05c7e0688c4a16559172d4802d08e0"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/34039fd4727906d6.json": {
+   "bytes": 4246,
+   "sha256": "a1b970c3a32614cdce74619c5998b4541d86c0e6ec37cee89cee4346234f1aea"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/391398cd05ec0a85.json": {
+   "bytes": 3287,
+   "sha256": "64fb032c090ef15cbb63cfa8156d5b14545fe76625804f285499f762fb07f76e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/3f18b5ca05131235.json": {
+   "bytes": 3012,
+   "sha256": "f4774fbe46684e13a5d476c2a47cb0878136dd44979710a5c65f6aa2d1537acd"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/40232161c2ac4844.json": {
+   "bytes": 3114,
+   "sha256": "1c47a1a967fc081b97b5b37a66f4f74c168fb74142c2d6cc50ac343dbb2e91c5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/4392f87fd71aeba9.json": {
+   "bytes": 2692,
+   "sha256": "b1b9901d9d98c0a080863dabcac1dd47d50530dcadc0bee0bcd30ce6a094a0dd"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/4cec06495ac76a83.json": {
+   "bytes": 3287,
+   "sha256": "64fb032c090ef15cbb63cfa8156d5b14545fe76625804f285499f762fb07f76e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/54ee082b257358d6.json": {
+   "bytes": 2731,
+   "sha256": "b4839aa6f47cf7c6f6d61f0b64523c690de5fa4c5fdd4544dac80403bf0a7ca8"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/54f7e5c130f073e2.json": {
+   "bytes": 3287,
+   "sha256": "64fb032c090ef15cbb63cfa8156d5b14545fe76625804f285499f762fb07f76e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/55efd5e7c4eaab96.json": {
+   "bytes": 3231,
+   "sha256": "d836ea0d1716c45dcbf57e94773ffd533c51a9a7b75036b8b626101e1f5f707f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/5628e1ac5e870cc8.json": {
+   "bytes": 1965,
+   "sha256": "7ed8e32973d89a7cafbc0d852bea3dd3a43130bb445df7dec506918422016aac"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/5774a79c3dda8d5e.json": {
+   "bytes": 3316,
+   "sha256": "94d8c25137d0dd77467d056e3a7c50650d0695c08085c638b666ffd8545e8904"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/5bb8c7cf785364a0.json": {
+   "bytes": 3287,
+   "sha256": "64fb032c090ef15cbb63cfa8156d5b14545fe76625804f285499f762fb07f76e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/5eb7790461d919b1.json": {
+   "bytes": 3285,
+   "sha256": "35d38ccd2ad0bcbfa1574793498e08f405c0624173739e1514571ab8e9f261d9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/62d8d68e8c5c3462.json": {
+   "bytes": 3316,
+   "sha256": "94d8c25137d0dd77467d056e3a7c50650d0695c08085c638b666ffd8545e8904"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/691222784c998a95.json": {
+   "bytes": 3316,
+   "sha256": "94d8c25137d0dd77467d056e3a7c50650d0695c08085c638b666ffd8545e8904"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/6e37883f3fccd28c.json": {
+   "bytes": 2701,
+   "sha256": "fa388fb087b22c97328b7abf8343bb4bc563e5f17460db8d3193703828ed0e6e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/777eedbdd7bdb5c3.json": {
+   "bytes": 3409,
+   "sha256": "d35cf9ebe6156a2539bcad4cd3e2b9b0acd90310864390a1d0813d1be556b7cb"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/88c2a089742c9a7d.json": {
+   "bytes": 3286,
+   "sha256": "3b72ef1942d0ed875bb300423e0e44433ec614f1f48c6f68bb92e1803f49a1b2"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/ad660a2bb944ece7.json": {
+   "bytes": 3285,
+   "sha256": "35d38ccd2ad0bcbfa1574793498e08f405c0624173739e1514571ab8e9f261d9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/c1ca7b56925c0df5.json": {
+   "bytes": 3350,
+   "sha256": "e523e1118f9c0a31a54f501e97da039b58f017ef6ca7853c0d4c898aa044a56c"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/c6864dc2d8f4c865.json": {
+   "bytes": 3012,
+   "sha256": "f4774fbe46684e13a5d476c2a47cb0878136dd44979710a5c65f6aa2d1537acd"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/d71a572a10072409.json": {
+   "bytes": 3285,
+   "sha256": "35d38ccd2ad0bcbfa1574793498e08f405c0624173739e1514571ab8e9f261d9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/ead06484f8a4ecdb.json": {
+   "bytes": 3285,
+   "sha256": "35d38ccd2ad0bcbfa1574793498e08f405c0624173739e1514571ab8e9f261d9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/ed616f1790010121.json": {
+   "bytes": 3316,
+   "sha256": "94d8c25137d0dd77467d056e3a7c50650d0695c08085c638b666ffd8545e8904"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/sfx/f93dce550f9eeddb.json": {
+   "bytes": 3316,
+   "sha256": "94d8c25137d0dd77467d056e3a7c50650d0695c08085c638b666ffd8545e8904"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/012e1ed766866da9.json": {
+   "bytes": 35,
+   "sha256": "9e5c57ba89e559c75e89e7b553d74785e28c2d675242f136548a62328f9e14a5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/063fafe3a20c9735.json": {
+   "bytes": 33,
+   "sha256": "06b7c3ecaa2f8169b304981d8b55db81c608beab02ed351a59a3bdea50a26aef"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/0a390e365c68819a.json": {
+   "bytes": 19,
+   "sha256": "91d9507a4c07501bd8d650658ac3810ccdee8e0b23e0cade53a250557aada0cf"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/123e2cf5d603392e.json": {
+   "bytes": 35,
+   "sha256": "2077d3fb00968391a0e8fa96feaac33c5e3cfd98f9f096f9cef4180909c1ec46"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/28c31ebee92f43ce.json": {
+   "bytes": 35,
+   "sha256": "9e5c57ba89e559c75e89e7b553d74785e28c2d675242f136548a62328f9e14a5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/2f54fb59b80c1ddb.json": {
+   "bytes": 34,
+   "sha256": "9c002e643af3b1eaa9cf3704625405e0fa9a1b1a270cd668afc079af676e49ab"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/34039fd4727906d6.json": {
+   "bytes": 35,
+   "sha256": "9e5c57ba89e559c75e89e7b553d74785e28c2d675242f136548a62328f9e14a5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/391398cd05ec0a85.json": {
+   "bytes": 35,
+   "sha256": "466f20b839e3a01412095928cee537dfbcaffba1d6fc07d0097152dfcd4c5c61"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/3f18b5ca05131235.json": {
+   "bytes": 35,
+   "sha256": "1218f79f1695cbfbecac16d7abf59eb19626cfa9c97c943301c0aab8aec65ea6"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/40232161c2ac4844.json": {
+   "bytes": 35,
+   "sha256": "9e5c57ba89e559c75e89e7b553d74785e28c2d675242f136548a62328f9e14a5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/4392f87fd71aeba9.json": {
+   "bytes": 34,
+   "sha256": "8913ac65108e92cd0935d6079e8a30c0e91f02ab882628c0280a778d8edbf2a2"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/4cec06495ac76a83.json": {
+   "bytes": 33,
+   "sha256": "743d45e611b58f122825be79259a0e5f9389e47ec69eaad378ae51830dc520e3"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/54ee082b257358d6.json": {
+   "bytes": 35,
+   "sha256": "9e5c57ba89e559c75e89e7b553d74785e28c2d675242f136548a62328f9e14a5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/54f7e5c130f073e2.json": {
+   "bytes": 34,
+   "sha256": "ef4544272f3861f8f98aedef45333b5faadadc510f3420fee21e81b8b29616d9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/55efd5e7c4eaab96.json": {
+   "bytes": 35,
+   "sha256": "d69112605efa7ff2b29ee9d2dba1819abea82877253c65f25de4d2987308c8f5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/5628e1ac5e870cc8.json": {
+   "bytes": 35,
+   "sha256": "9e5c57ba89e559c75e89e7b553d74785e28c2d675242f136548a62328f9e14a5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/5774a79c3dda8d5e.json": {
+   "bytes": 33,
+   "sha256": "d781dad9f15542e0f6635c10ac69b9fb061bc911a0cd97d008b85f69ebd27acd"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/5bb8c7cf785364a0.json": {
+   "bytes": 34,
+   "sha256": "a4d3aa57b2f90fbe5977ef726df7c35ed281e6dca7b0f0f9d9ae1dabaa29b9f5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/5eb7790461d919b1.json": {
+   "bytes": 34,
+   "sha256": "98386320216708eb6d1eda5f44445604972a8c6ae1daafce16087fe0f0aa4be3"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/62d8d68e8c5c3462.json": {
+   "bytes": 34,
+   "sha256": "5f78d2c74d90254827669bbae1fa4ec40f263b0d3b4c0e1277a4c7a6bcbe0ff0"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/691222784c998a95.json": {
+   "bytes": 35,
+   "sha256": "e7f0bc878927837efbe57cdaacf9e458dddc964650ff411c21113db171d58f0d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/6e37883f3fccd28c.json": {
+   "bytes": 34,
+   "sha256": "a344bf9347c3893d213c006203f98ad7e4b5de0ec86b823a1240aeec3e01dd13"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/777eedbdd7bdb5c3.json": {
+   "bytes": 35,
+   "sha256": "9dcb6f593f6bc1078dfb1a83d635d2ccb3e547ff9130140f98df7eec2b37816c"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/88c2a089742c9a7d.json": {
+   "bytes": 32,
+   "sha256": "2900d6877aa32ab35794bd749b1bab749b9edc0112b6c02e7e95a75f54f76fba"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/ad660a2bb944ece7.json": {
+   "bytes": 34,
+   "sha256": "9c370975d8bc513305b312c4436d13dea597cb387b5093f24948c792247cc6d2"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/c1ca7b56925c0df5.json": {
+   "bytes": 35,
+   "sha256": "9e5c57ba89e559c75e89e7b553d74785e28c2d675242f136548a62328f9e14a5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/c6864dc2d8f4c865.json": {
+   "bytes": 34,
+   "sha256": "59f0ccd7c15e4906ef21c33597c201005a14004db9fc345a162748ef439ae421"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/d71a572a10072409.json": {
+   "bytes": 34,
+   "sha256": "cac3f2a2c54c6fd6991f04125985d95b92cb699f325d77b5df4488e4bbb0723e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/ead06484f8a4ecdb.json": {
+   "bytes": 32,
+   "sha256": "b07810ca2ee82761756dc6a9782f969c2cccfc9be1447c6b07a1f7e7e68f55af"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/ed616f1790010121.json": {
+   "bytes": 35,
+   "sha256": "a5aa1f997f39c2789635aa3184f352f79ccbc86a57c342bc51d4f2521e0a89b5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/scorer_v34/work_rel/ups/f93dce550f9eeddb.json": {
+   "bytes": 35,
+   "sha256": "b27885d9fff804c98f73a15a5b3eaae99a336082d1a5672de673b5066f860c0b"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/analyse_rows.py": {
+   "bytes": 1567,
+   "sha256": "a585d04a5be2375f1d6db122ab3a241d0bf458ac146ae46b91d98e3a2240adb1"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/demucs_rows.py": {
+   "bytes": 2228,
+   "sha256": "74fcef59a39245ca7998cb7c31e6557256d419dd72af6e858518d7d6c63fbc9e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/flat_probe.py": {
+   "bytes": 1460,
+   "sha256": "30e239ae58a84ce4b79a36688728c30daa5d4e825ab26cd8cc0e77831494d050"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/rows.py": {
+   "bytes": 2644,
+   "sha256": "5119776e5d95ae86df6f282417d6817c92cd43da009fc6af9ed0e5118d8e4777"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/score_v2.py": {
+   "bytes": 10602,
+   "sha256": "752be0d30cc35f22c9c42452c578986e3972a981bb8605bf52841256494ca03e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/tasks_v2.json": {
+   "bytes": 500,
+   "sha256": "f7273111a4821972e55898d545205898cb0f9e7772ce436bcce630243d7232cc"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/timeline.py": {
+   "bytes": 5360,
+   "sha256": "757a302db0d0471d81f80a312774a68f2e86879c7cb46da6dd339888ee4dbea9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/vlm_v2.py": {
+   "bytes": 8662,
+   "sha256": "d77ca43be4624e8e2e84fc86229f405edab6af940c39aa3ce3074c700908f894"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/012e1ed766866da9.json": {
+   "bytes": 1474,
+   "sha256": "186215b26d62c05795f02a818a316df5cb87ed1839f83a5ff8e6c62b0d1dca5f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/063fafe3a20c9735.json": {
+   "bytes": 2067,
+   "sha256": "f94c87878c4dd7772007877df2c761baab923054f3a243e1882d8973aebd300a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/0a390e365c68819a.json": {
+   "bytes": 1465,
+   "sha256": "685fc561f4668645fb77730a8388c9a9908d850f0c5cd780994ee1d43ecb4c37"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/123e2cf5d603392e.json": {
+   "bytes": 1158,
+   "sha256": "02df03b0cc2cdfbef1a530b4d06a2d5182b2d499f9b855755519576b86b40187"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/28c31ebee92f43ce.json": {
+   "bytes": 1173,
+   "sha256": "16d5e3d9e7a7c25bfa4908046a73081e36fa744860a61349350b080f04d61fed"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/2f54fb59b80c1ddb.json": {
+   "bytes": 1560,
+   "sha256": "7dd544530e0ea824c9123605f996be0875edd0485a5ffea0a3daf466eaf349b3"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/34039fd4727906d6.json": {
+   "bytes": 1475,
+   "sha256": "3c565414af57dc856e8b06e2e1e7dfc9a31c732a460d3b0525c413d86b8fc092"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/391398cd05ec0a85.json": {
+   "bytes": 1469,
+   "sha256": "926dde5b204fdb55258c85cfb1e776567a9398c25870272800c63b176cf6049d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/3f18b5ca05131235.json": {
+   "bytes": 1473,
+   "sha256": "d6e41fe4a9d7705b163036212378ad72ffc55da235370f7d3f9498f010a9d2cd"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/40232161c2ac4844.json": {
+   "bytes": 1476,
+   "sha256": "96ca9f428e701eb2aea47794f868b7cb3a40e6b14831abb03813886235b8cd9f"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/4392f87fd71aeba9.json": {
+   "bytes": 1501,
+   "sha256": "5489411dcd32f91d9eb2f067ff8b8740bb028491093ae01c91e5cd4e80b19d11"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/4cec06495ac76a83.json": {
+   "bytes": 1462,
+   "sha256": "1eec3ab602edf8883cd8a31f0f97f2f58dc32f681e0606c85670124cb879cd08"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/54ee082b257358d6.json": {
+   "bytes": 1172,
+   "sha256": "7638688d913a198914d3a64c3717f677b81b7f365c131a9c61974b19f05a6dff"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/54f7e5c130f073e2.json": {
+   "bytes": 1464,
+   "sha256": "19dda259de96f5114ed4b7666fd321f9683ecd4a0ad99b7a113febd3f2ef162e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/55efd5e7c4eaab96.json": {
+   "bytes": 1465,
+   "sha256": "d40e19a8be961d7ba603bb4a81131927b65f5b5ea43b6d1eadb80d6dcb3ee4c7"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/5628e1ac5e870cc8.json": {
+   "bytes": 1475,
+   "sha256": "9e121317467166455dd25eb3b94d460b65cb7a097db7cc604a95c42ec2d23fe3"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/5774a79c3dda8d5e.json": {
+   "bytes": 1163,
+   "sha256": "dc6769f083432fa4fecd9dbbe39fa70eff89f4240685cd671601d3d3123be023"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/5bb8c7cf785364a0.json": {
+   "bytes": 1466,
+   "sha256": "101d5c37852e04b734f0d77034bc4e6d179935477258586dbea5d6fe8064f276"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/5eb7790461d919b1.json": {
+   "bytes": 1472,
+   "sha256": "bbd7303c69dddfea6decb9cd1b9e129b67d29660583b6d3986aead6f6309bfb0"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/62d8d68e8c5c3462.json": {
+   "bytes": 1165,
+   "sha256": "02cc9daaaafe1b49d128a1e9847e39c4fb218f59c58ac3c7cd57603bd1d9d36e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/691222784c998a95.json": {
+   "bytes": 1154,
+   "sha256": "f65b169e60fc68df5692a0283223b878997ec1f93052a010c781c42a66d436ed"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/6e37883f3fccd28c.json": {
+   "bytes": 1591,
+   "sha256": "99290645b032296167a0e38d506c00d84b69f182d8fe7c7387254b8d1150fd86"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/777eedbdd7bdb5c3.json": {
+   "bytes": 1474,
+   "sha256": "a3fdc0d60dd2fb69b9febe89bdeb43ff19c24fb50bc9ab690a329ecdeeef6139"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/88c2a089742c9a7d.json": {
+   "bytes": 1468,
+   "sha256": "b2f24da41905d20fa0d16436f48fe65351ae9e8fe27de870d4434f630d88be41"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/ad660a2bb944ece7.json": {
+   "bytes": 1474,
+   "sha256": "3f3a6444c2c21e9a4ea4bc7a7696c2cfc2422f5341f72db8e701dfd485fddefc"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/c1ca7b56925c0df5.json": {
+   "bytes": 1180,
+   "sha256": "9db3bdd783ac8b713be9576540a6b2eb496f5a758a5d03cc9ca0a3303e28e7e2"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/c6864dc2d8f4c865.json": {
+   "bytes": 1471,
+   "sha256": "268cf5e940fb0bb07ae2af2e4f7324ae4174b2808361ff80c8dc41e184865e06"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/d71a572a10072409.json": {
+   "bytes": 1175,
+   "sha256": "059706cff96e342063ed92902fe7522d3bda86addd313d1db2d47dde6a7e2ba9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/ead06484f8a4ecdb.json": {
+   "bytes": 1474,
+   "sha256": "5c60f438751becfb9e57ce7109fb820fd210dc9c7ff45af5916d1f7169ab0f28"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/ed616f1790010121.json": {
+   "bytes": 1160,
+   "sha256": "9b267bd3feb149d2e5003371fc406f4e02f6eb2ff3d46a339002b607f761689d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/stems/f93dce550f9eeddb.json": {
+   "bytes": 1160,
+   "sha256": "98ab0216efd64a83ab8c966f1cfe722538247632936fa84560160bb7af083e2e"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/_ref_cache.json": {
+   "bytes": 38538,
+   "sha256": "efc73cf65f8676b1c4fe0a59c4e867648d60b97f674fd578cd0c6212bc4ce418"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/c_music_hole.json": {
+   "bytes": 38538,
+   "sha256": "6b814d9ae3201dc4153825300251c0fffa37790111febb8738e6f1dc75314018"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/c_stray_frame.json": {
+   "bytes": 39257,
+   "sha256": "f8f23731d16b51897caf76a83394dba1cdff673164d0e45d06e05bef67ead7a0"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/ctl_alt_cut.json": {
+   "bytes": 39580,
+   "sha256": "8c84ec07ac7c35e8943c701fe44313818cb9e70bd9819a86cec90d52e7306cff"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/ctl_edl_shifted.json": {
+   "bytes": 39313,
+   "sha256": "0f801cfe2b53b46d294317c21ba4147d82c3e590cf620c556e7861559c84f9f8"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/ctl_edl_sparse.json": {
+   "bytes": 39313,
+   "sha256": "0f801cfe2b53b46d294317c21ba4147d82c3e590cf620c556e7861559c84f9f8"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/ctl_fake_edl.json": {
+   "bytes": 39313,
+   "sha256": "0f801cfe2b53b46d294317c21ba4147d82c3e590cf620c556e7861559c84f9f8"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/ctl_missing_vo.json": {
+   "bytes": 39313,
+   "sha256": "d4ead43734cceaba4722dbf06ecee6680ecb5b99578fa0c4a771871592a530ad"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/ctl_music_only.json": {
+   "bytes": 31375,
+   "sha256": "474f0ee29878793c8f0d07f871c936ad9c8e295cd7bec8cbaec585c682332b16"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/ctl_off_beat.json": {
+   "bytes": 38778,
+   "sha256": "760221c8e36048bc344667d03db7271b297dba100e61da3bc9354cdfe6ef6c3c"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/ctl_ref.json": {
+   "bytes": 39313,
+   "sha256": "0f801cfe2b53b46d294317c21ba4147d82c3e590cf620c556e7861559c84f9f8"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/ctl_ref_no_edl.json": {
+   "bytes": 39313,
+   "sha256": "0f801cfe2b53b46d294317c21ba4147d82c3e590cf620c556e7861559c84f9f8"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/ctl_wrong_numbers.json": {
+   "bytes": 39089,
+   "sha256": "89fb00c8719642b2678d2babb8941dcf37694da683d1f94eb8f6e943b582dda8"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/ctl_wrong_order.json": {
+   "bytes": 38914,
+   "sha256": "c7dbc08d9d9bc733ebcaf3b1f39e5c31145be100533b7da82247fcaeeb5879a4"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/r2_caps_pass.json": {
+   "bytes": 36765,
+   "sha256": "c06600ffcd57720cd3cfd1709871df8c1c26f684a578862c2b9df67027ff8b76"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/r2_frozen.json": {
+   "bytes": 35657,
+   "sha256": "b661675103c6de30011ca21fea75b53681cef50b0cd2d82a0faab3866b9dfdcd"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/r2_long_tail.json": {
+   "bytes": 47851,
+   "sha256": "f792333facdd88838a3a91422b0f506be168012d013b4b6c5e9ac6071a60b845"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/r2_loud_only.json": {
+   "bytes": 23730,
+   "sha256": "56419115eb21ddd1eeb8fe629a7e4dcf495aafab018abae08f028a3ee44e5d58"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/r2_passthrough.json": {
+   "bytes": 36831,
+   "sha256": "89aeb65f84d458e1fb7e9883b4af41539e8ea5042f360028492894e2282ecba4"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/r2_text_only.json": {
+   "bytes": 37928,
+   "sha256": "8de456a4ca5d481a4539453ac8edf0cd89c6ea4e6bd7d8184e274e2cffc64333"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/run_a.json": {
+   "bytes": 39952,
+   "sha256": "7d79c7257eb56a8725d5885ea0c6d899962078e66dcac73fb0d9f4e83d3a5e6d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/run_b.json": {
+   "bytes": 36678,
+   "sha256": "0a2c4352b9184468bbe1b9344d6bd51cca6bef784961ebfd8a119f06471bafd9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/run_c.json": {
+   "bytes": 41708,
+   "sha256": "32f710b7968be5e009b777f31f524f5e3d265efc6ced689e009118af0c0e1aeb"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/v2_no_music.json": {
+   "bytes": 39313,
+   "sha256": "cbb23ae474582baa3fac4eed54e34e84b3377d783c547a625d6077f800b800a9"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/vr_chrome.json": {
+   "bytes": 38036,
+   "sha256": "f2031e431c16cbd54606c8e0461e7d170bd66c838a85ce342f56ad08c8324bbb"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/tl/rulvas/vr_freeze.json": {
+   "bytes": 38416,
+   "sha256": "8fb4c653573b380a1aacdbb45575ba41f49b5e3b79f1f3dbdf83de170086f04a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/vlm/_vlmcache/0c8e9c82c0e4ebf5.json": {
+   "bytes": 2111,
+   "sha256": "852efa8afb477cee1d317f108c47ab16e203ed890ce574d3a7e10fdbc8cbd1ed"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/vlm/_vlmcache/403b37b317b0f255.json": {
+   "bytes": 1733,
+   "sha256": "a1337d91fad182e76dd46386ae0f3c64bd23fa1e882273b1b8430341ba11bd0d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/vlm/_vlmcache/41d741c0584cb9e3.json": {
+   "bytes": 2630,
+   "sha256": "0583cbb3828ad4373f46aab2d0615423e21adbfd173319c3e74b5d08f24712a8"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/vlm/_vlmcache/48acf697562e8c7a.json": {
+   "bytes": 1977,
+   "sha256": "0c2a65cebe54622e0d2eb2f8024370ca2c18d8b63358894b742fe62d1abb6984"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/vlm/_vlmcache/646054bde1f3ad16.json": {
+   "bytes": 1925,
+   "sha256": "41fd7169ae35d82643f8a7f50c9464e579f942b83fe14758f617f7b51ab7de70"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/vlm/_vlmcache/79cbb510ba48a7f2.json": {
+   "bytes": 1984,
+   "sha256": "5be07075d5648a7c3b939dcc82c3003e21a3c678be79e5bf977af03fbfa98fd2"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/vlm/_vlmcache/83dd0ba3f11cc84c.json": {
+   "bytes": 2537,
+   "sha256": "e559caf3c8e4a6d579f81342e962908725413ec24b08875f532407e8ed25a1d2"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/vlm/_vlmcache/d6f6146c31cfb7a5.json": {
+   "bytes": 1892,
+   "sha256": "d74d5d6d3b799ce141ec0e2aca04dd60f3ca44cff3ff737c511e57774b8692b8"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/vlm/_vlmcache/fbd221ab2e19c009.json": {
+   "bytes": 2401,
+   "sha256": "84125939fa8f0a60de631d80ad3072ddcaa03ba5463ff40fba817c071b7e667d"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/g4/hydrogen/v2d/work/vlm/rulvas.json": {
+   "bytes": 59535,
+   "sha256": "a2c590a222914ca215f80f1704c3e3d2761964ad204f2d65ce8c6aab0e3a3bc5"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/v2d/rows/rulvas/no_music/edl.json": {
+   "bytes": 233036,
+   "sha256": "e5af5f690a05c4e6f8b721a7f5906624f991e8690cc18dd8ade95d3096d2f02a"
+  },
+  "verifier/lib/root/avbp/root/noapp/score/v2d/rows/rulvas/no_music/grade_novlm.json": {
+   "bytes": 24775,
+   "sha256": "155b8e56dde3d2566f1a5db83ba7dda59e94c8798e947fa35a77155b216debbc"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/alt_cut/edl.json": {
+   "bytes": 233380,
+   "sha256": "70d6d07478932564acc91466bc8afd690c04b3cb77154754d044cd860b65464f"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/alt_cut/grade_novlm.json": {
+   "bytes": 24609,
+   "sha256": "6df6280c74e0dad578b78cf457fc7bc7a9d2aa92c4b5f39f2e268dab47f9315b"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/edl_shifted/edl.json": {
+   "bytes": 211019,
+   "sha256": "7e5e37f71d6c1c8dea9b614616ff40fb56830ad526212653367fea54d4ccf0ec"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/edl_shifted/grade_novlm.json": {
+   "bytes": 24842,
+   "sha256": "07cc1ab90f425fb768a557e41540c37f17d0e5cb76edd9ddaf677daa09feba51"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/edl_sparse/edl.json": {
+   "bytes": 86904,
+   "sha256": "58b3647f19dcd939d8a0ab05865ad7df0aadedcb6d40ecdd4cf0d8b747980f36"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/edl_sparse/grade_novlm.json": {
+   "bytes": 16689,
+   "sha256": "cce19fdddee8bed8d3084327a574cdda5fee78ad93358f289ab4f890963d307a"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/fake_edl/edl.json": {
+   "bytes": 164496,
+   "sha256": "d02e3c9f598ca6a1568aa7c125d54664d011ba6169bf16a8dbebd6b9b586a013"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/fake_edl/grade_novlm.json": {
+   "bytes": 25634,
+   "sha256": "4c3a4b9754851afc5045abb010b52ac4f95e78b2c6d855889fbfd13ebb48dd6e"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/missing_vo/edl.json": {
+   "bytes": 227047,
+   "sha256": "a4034868b6c3409704dd9c75546c57cc1747a5f0eb4ca3c873c42f60b4c516fa"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/missing_vo/grade_novlm.json": {
+   "bytes": 21936,
+   "sha256": "8b7ff761635dd779b4b382cde2d91a48dd6dad5c3240d9ef39ec23d16e7de76e"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/music_only/edl.json": {
+   "bytes": 1009,
+   "sha256": "f9c7dc167d645d579dfb15fa08803e10f78d86b4175a4a0cb25326bf10742ae8"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/music_only/grade_novlm.json": {
+   "bytes": 7786,
+   "sha256": "4dd3fd464e096f6ab01b654a39145432b8d3f962ea17d954bf6d0687a5b6fc8f"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/off_beat/edl.json": {
+   "bytes": 199976,
+   "sha256": "00b9edc792e87eda1f256cd9bf25c4e823cae7ee12b71f2a83456bd0e89af38a"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/off_beat/grade_novlm.json": {
+   "bytes": 25034,
+   "sha256": "e8fcb12bbada00c20444da5ce7d632283a98538848ebf50b6321165f10fc0103"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/ref/edl.json": {
+   "bytes": 165907,
+   "sha256": "303f9f63ec0f09b54a7f8e793404d2db0f8a57ebba751a4473f6446dab505369"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/ref/grade_novlm.json": {
+   "bytes": 24686,
+   "sha256": "5c685327a3b354ec7408406e98caae14bb1884a94046865b664d9f05f8f7cf17"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/ref_no_edl/grade_novlm.json": {
+   "bytes": 7124,
+   "sha256": "6706be5cf01d6de6e6a56942f758952328f6678599f151f40c2dcd1a8528aa68"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/wrong_numbers/edl.json": {
+   "bytes": 233043,
+   "sha256": "7d83f4ea47d75a3a8641c38f89b2048e3a2c89f3af103452a167ca73a13edabd"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/wrong_numbers/grade_novlm.json": {
+   "bytes": 24920,
+   "sha256": "39f9e86eae55f578a9ea7cef308f696905169cc7888e9500192078daef69c23a"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/wrong_order/edl.json": {
+   "bytes": 239589,
+   "sha256": "f79f96064d35d53e0272208f9bacf4720d32a602b683ed949b504f547ed1599d"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/controls/wrong_order/grade_novlm.json": {
+   "bytes": 25680,
+   "sha256": "f7b4e93e0cd1ba2453c0a771e67ffc22cea988b2fe1051e4a2594720516aa887"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/collagec4_012e1ed766866da9_3_fdf98f70.json": {
+   "bytes": 16887,
+   "sha256": "8349a258efdcf3aa0c3c57646af47384ef1dfb8775f84e625bd8c4ab26e3ade9"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/collagec4_123e2cf5d603392e_3_fdf98f70.json": {
+   "bytes": 11428,
+   "sha256": "a40ab105ae4ab27a88512b098d8b9890b21e32d8bad100ea7089cfa8a26a575b"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/collagec4_28c31ebee92f43ce_3_fdf98f70.json": {
+   "bytes": 11154,
+   "sha256": "62260176e80ea2e3f8f1f640c45ee211fa23d8766f139772aa650547a7cd558a"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/collagec4_54ee082b257358d6_3_fdf98f70.json": {
+   "bytes": 11154,
+   "sha256": "62260176e80ea2e3f8f1f640c45ee211fa23d8766f139772aa650547a7cd558a"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/collagec4_5774a79c3dda8d5e_3_fdf98f70.json": {
+   "bytes": 10480,
+   "sha256": "a96f19fcf2d80bf42a7d0617335d460ed0cb96fa9ca9b068d3088df8b19d00bd"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/collagec4_62d8d68e8c5c3462_3_fdf98f70.json": {
+   "bytes": 11143,
+   "sha256": "b6158ee2247cae110bbdbf8386b9b9e13ce68e6bb6a9cf3a4e74239e9886fae3"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/collagec4_691222784c998a95_3_fdf98f70.json": {
+   "bytes": 11040,
+   "sha256": "c15e22f2b3329ddd5a51a9fb556c974e5e9c84bf939a5f44abb16bb67a60d1a3"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/collagec4_c1ca7b56925c0df5_3_fdf98f70.json": {
+   "bytes": 11154,
+   "sha256": "62260176e80ea2e3f8f1f640c45ee211fa23d8766f139772aa650547a7cd558a"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/collagec4_d71a572a10072409_3_fdf98f70.json": {
+   "bytes": 9891,
+   "sha256": "15782b5068d555419e5051de4329ae85a5a51c1232ee99e3aa5bb6c6385a193a"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/collagec4_ed616f1790010121_3_fdf98f70.json": {
+   "bytes": 10953,
+   "sha256": "fc8d0a7f7894d960f3bf6e9b172c355783ee5986f97e979f4dfab1ffa9d0c83b"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/collagec4_f93dce550f9eeddb_3_fdf98f70.json": {
+   "bytes": 10865,
+   "sha256": "8b91e981724aadd9afedaf3fa611e2854e76e055a62150260c191ade06f8afbd"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/ocr_012e1ed766866da9_3.json": {
+   "bytes": 21197,
+   "sha256": "c4af8535c10820dd809cafc1450d06665a96b4ada8143fc42c79b8e8905ef50d"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/ocr_123e2cf5d603392e_3.json": {
+   "bytes": 16823,
+   "sha256": "fef78ca195752f828a9948aff3bb4f63806459001b1d6126fe0189247a7a20f0"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/ocr_28c31ebee92f43ce_3.json": {
+   "bytes": 15912,
+   "sha256": "976948a5ced4d2b6b4c512eebdffc61d48b2d7354fa3806c24d46df2a5e1d8da"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/ocr_54ee082b257358d6_3.json": {
+   "bytes": 15912,
+   "sha256": "976948a5ced4d2b6b4c512eebdffc61d48b2d7354fa3806c24d46df2a5e1d8da"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/ocr_5774a79c3dda8d5e_3.json": {
+   "bytes": 16074,
+   "sha256": "efe29ef3dfdbe994bae420cc6441c46b8b326a472eb6a6dbc5437beb41fbbb98"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/ocr_62d8d68e8c5c3462_3.json": {
+   "bytes": 15828,
+   "sha256": "bf9daa0f3c27a6b60ee5793538500d4868c3c954f10fb815012a47288c9b59d9"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/ocr_691222784c998a95_3.json": {
+   "bytes": 16554,
+   "sha256": "1887c4334eb9aac1339a604afec406cb85878751688f0e4c4b01f2abeb1b95b0"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/ocr_c1ca7b56925c0df5_3.json": {
+   "bytes": 15912,
+   "sha256": "976948a5ced4d2b6b4c512eebdffc61d48b2d7354fa3806c24d46df2a5e1d8da"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/ocr_d71a572a10072409_3.json": {
+   "bytes": 13134,
+   "sha256": "1c480a1cae094daff5b6b0ca86d050b01302be43143da5b49f4f37c32dbc879f"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/ocr_ed616f1790010121_3.json": {
+   "bytes": 24569,
+   "sha256": "4bb65ee39a9455042d0f66c4d1541f2edc343be60758b3a571584fba9a740822"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/ocr_f93dce550f9eeddb_3.json": {
+   "bytes": 14593,
+   "sha256": "ea6e58ec654e14ebeabbfad5160ae0da14c91c5d37cdbc741754467d05a5ff44"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache/sfx_ref.json": {
+   "bytes": 384,
+   "sha256": "b552cacff8dd748c7d5bc599b94075880ede2aa2a00ce5db77b4ab5b221cac7d"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_cache_music.wav.npy": {
+   "bytes": 1498048,
+   "sha256": "220309a38686780844e09fee66c0c8d8592dc52a6e6e172381324c958db66cd0"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_refs/photo_wall_t01.png": {
+   "bytes": 1894851,
+   "sha256": "1f467cba06855c629eeeb4b1a06d5616117bd5cb0bcefa7879142a9d09af4d33"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_refs/photo_wall_t02.png": {
+   "bytes": 1326481,
+   "sha256": "1a990c8c13da146871031293574e50373758bbf2ff3d935d6f6d9c8ad013f7a4"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_refs/photo_wall_t03.png": {
+   "bytes": 560789,
+   "sha256": "f72b1933ca601b79bd8b7945ae568e75380bab456f90a173c32dff3d8185ff6a"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_refs/photo_wall_t04.png": {
+   "bytes": 664235,
+   "sha256": "d02dbb6a7270e01cb16e10be12ac1c253108831651738aa712815f5758af2e61"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_refs/photo_wall_t05.png": {
+   "bytes": 1066364,
+   "sha256": "49c299654469a353ce6e6e945960e61b1b2c29215c3824ff48b736ba2ceed4fc"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_refs/photo_wall_t06.png": {
+   "bytes": 1442489,
+   "sha256": "9f012d7da958167089a3346f8813abc004c52372dd9b11bc2a0dd960c9ced690"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_refs/photo_wall_t07.png": {
+   "bytes": 1747580,
+   "sha256": "d8069e30b7d53ef4c376495b6a3ed53143559b77d2245fed87b5c0da3368ce34"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_refs/photo_wall_t08.png": {
+   "bytes": 1628133,
+   "sha256": "6808b4e365363934bc1dacb10918e1b908d5d7d2fca6b185f683511445ecc048"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_refs/photo_wall_t09.png": {
+   "bytes": 959453,
+   "sha256": "cb6b02d2b0747676fc6bfa419863775187ceae200e90f4661d051909c2ce3aea"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_refs/photo_wall_t10.png": {
+   "bytes": 510309,
+   "sha256": "9a0dffbe6764b928868c55ea205ac382330f40b3f653dea4d7b80884cf4641bb"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/_refs/photo_wall_t11.png": {
+   "bytes": 485586,
+   "sha256": "2fbf605a6bec31f34a4cf51c7208780b389d30f19acd40c57390de613c2d2132"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/baked_words.json": {
+   "bytes": 3369,
+   "sha256": "6f45a5d56c59a9e9c9e7f30436ac6ff1bd80be7f4946feb99fcc1c70e8ea66fe"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/facts.json": {
+   "bytes": 12304,
+   "sha256": "0942e7ef7604954cf1efbf0a7d17162a654762f3a289dc6d92f179126a6a6624"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/ref_analysis_linux.npz": {
+   "bytes": 1252026,
+   "sha256": "7d03a876e5a91b7324783f20a143558de8905dfdecac305355463af698bf7463"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/ref_edl.json": {
+   "bytes": 165948,
+   "sha256": "44f70f79d8fd02fb0e38c2d7c215a88185266bea546910c4a100a0012d1182e4"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/srcindex.npz": {
+   "bytes": 3726663,
+   "sha256": "8ea645ff5d4f4c6b0ff51204757871f925ff66150e4f80bef7007f8b0843743e"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/grader/task.json": {
+   "bytes": 4017,
+   "sha256": "225948509c5fc815c5e60f85490b19db4bf47669602f0cebf0cc244b766e2e87"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/runs/run_a/out/edl.json": {
+   "bytes": 121757,
+   "sha256": "ccedd418d367f141c1a217d52ea1ef222509770cf639762091a0c2cda6b775cd"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/runs/run_a/out/grade_novlm.json": {
+   "bytes": 21354,
+   "sha256": "e6db982bd789e612aaf82a93eeef06f03b48984e77a4ae39cb68ca79645f5393"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/runs/run_b/out/edl.json": {
+   "bytes": 97273,
+   "sha256": "9580b61f62e351f0f8d74e98eef71e759ea72c6b4a6f0972d43247128184b8f0"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/runs/run_b/out/grade_novlm.json": {
+   "bytes": 22504,
+   "sha256": "ae564def82fc925a2683dfe79f94290a881d575ec0d06433ddd73eab0f65b982"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/runs/run_c/out/edl.json": {
+   "bytes": 37781,
+   "sha256": "ad0451bc64103ab4be5c8a336f5db6c83b0da2327048bf872509763349282bee"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/runs/run_c/out/grade_novlm.json": {
+   "bytes": 20711,
+   "sha256": "b57bb807febf80717461e91dabea79899915a8143a030326c21e7e0ea9749897"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/task/BRIEF.md": {
+   "bytes": 6183,
+   "sha256": "9a2ba88b15eb59f178b6d803db97a62912b36c73fb580aa3fdcf5c3edcff6eea"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/task/edl/edl_schema.json": {
+   "bytes": 12583,
+   "sha256": "6ab23d14646461a71122f0a8889dabb9264f497aa106d599dedfb1ee2b296206"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/task/edl/validate_edl.py": {
+   "bytes": 7855,
+   "sha256": "3afd72266ff15483acc64ddcd6b855934f9ad20b7fc616d87b911d307faf5160"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/_asr_cache/012e1ed766866da9_small.json": {
+   "bytes": 11400,
+   "sha256": "2eda3ce07c18e8d00105ffe3e0e49cbd749f6eb453576734da4407899487e692"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/_asr_cache/123e2cf5d603392e_small.json": {
+   "bytes": 7371,
+   "sha256": "b62869b442a207971a1fc85b48916d6dd64bf2be8d5730420faf9d814a878f4b"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/_asr_cache/28c31ebee92f43ce_small.json": {
+   "bytes": 7431,
+   "sha256": "9cc94446de769e7f8ffcdabbab1eb18f2648dad481697f7fe588de74fdb23f9b"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/_asr_cache/54ee082b257358d6_small.json": {
+   "bytes": 7386,
+   "sha256": "e681ba6264c8c1b9cdfab44d34a070674c979eed9d049bd1ce875d96fdceb29e"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/_asr_cache/5774a79c3dda8d5e_small.json": {
+   "bytes": 7371,
+   "sha256": "b62869b442a207971a1fc85b48916d6dd64bf2be8d5730420faf9d814a878f4b"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/_asr_cache/62d8d68e8c5c3462_small.json": {
+   "bytes": 7371,
+   "sha256": "b62869b442a207971a1fc85b48916d6dd64bf2be8d5730420faf9d814a878f4b"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/_asr_cache/691222784c998a95_small.json": {
+   "bytes": 7371,
+   "sha256": "b62869b442a207971a1fc85b48916d6dd64bf2be8d5730420faf9d814a878f4b"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/_asr_cache/c1ca7b56925c0df5_small.json": {
+   "bytes": 7419,
+   "sha256": "333d3c6132ea783c8dae16eae1d1974cec771c026607a3c1d49ca2de99480175"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/_asr_cache/d71a572a10072409_small.json": {
+   "bytes": 7383,
+   "sha256": "a8553276d1c889e7c323b78b2a64ab78e7a8333b0bb630db041010f7ea658186"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/_asr_cache/ed616f1790010121_small.json": {
+   "bytes": 7371,
+   "sha256": "b62869b442a207971a1fc85b48916d6dd64bf2be8d5730420faf9d814a878f4b"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/_asr_cache/f93dce550f9eeddb_small.json": {
+   "bytes": 7371,
+   "sha256": "b62869b442a207971a1fc85b48916d6dd64bf2be8d5730420faf9d814a878f4b"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/asr.py": {
+   "bytes": 2934,
+   "sha256": "bb3d9cf263fb0a042d55fd7a8f09e8b20b7eaaceb4a83a379f390db0addd68ad"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/collage.py": {
+   "bytes": 6687,
+   "sha256": "31e3b6382908c9ad2773b32fe963386509b8da24371ed5f32039fa87cf67b9a5"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/gemini_judge.py": {
+   "bytes": 11038,
+   "sha256": "9ed657b29714d2f2cbe446627d334fd7b22724eedec087e260dcb7dc34f2e2b5"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/grade_rows.py": {
+   "bytes": 1147,
+   "sha256": "5355c5024ddea9086008e2ecf378f46199dffd6745d8275724149a13c0b837e5"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/linocr.py": {
+   "bytes": 3977,
+   "sha256": "ca1efaee2a179397ae97b5501ac75191894f801bb564b710169141df743292e2"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/refcore.py": {
+   "bytes": 35396,
+   "sha256": "cd5ef70003e4059378a705bc8df99715d7a8c40c1863bd422a79b6ca5aef5ea4"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/story_grade.py": {
+   "bytes": 56178,
+   "sha256": "51825f8bfd4949b1483624ccf44bd96def9da8dbbdc7b4a5b2119de6f4b9c6aa"
+  },
+  "verifier/lib/root/avbp/root/noapp/tasks/rulvas/verifier/vlm_judge.py": {
+   "bytes": 7732,
+   "sha256": "ab6a5619af111298cd74d80d8c04b58f2ed254c043760cbf3b62bde2477c0e24"
+  },
+  "verifier/lib/rows_index.json": {
+   "bytes": 6474,
+   "sha256": "b329b982cb3c0932408d600820e12bc4f0d7b89b20014aafbaf5af99b021db53"
+  }
+ },
+ "prefix": "tasks/noapp-studio-story-reel/verifier/",
+ "revision": "fd3e188dc95a54857af8423135b8ae33f911320d"
+}
