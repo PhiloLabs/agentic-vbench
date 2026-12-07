@@ -5,10 +5,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 ARG VIDEO_REVISION=52c28b43c496e842f12cb2b31e08bd14208b87d8
-ARG VIDEO_URL=https://huggingface.co/datasets/Jordan8717/agentic-vbench-europarl/resolve/${VIDEO_REVISION}/debate.mp4
+ARG VIDEO_URL=https://huggingface.co/datasets/Jordan8717/agentic-vbench-europarl/resolve/52c28b43c496e842f12cb2b31e08bd14208b87d8/debate.mp4
 ARG VIDEO_SHA256=fef8b986d03d35d2d61b2ed8104f130dbc125f95cfee8704cee121cc5a2f4e8e
 ARG ROSTER_REVISION=adc020288555054866734b29e431795a9ad6b32a
-ARG ROSTER_URL=https://huggingface.co/datasets/Jordan8717/agentic-vbench-europarl/resolve/${ROSTER_REVISION}/roster.tar.gz
+ARG ROSTER_URL=https://huggingface.co/datasets/Jordan8717/agentic-vbench-europarl/resolve/adc020288555054866734b29e431795a9ad6b32a/roster.tar.gz
 ARG ROSTER_SHA256=f8ad7ab83278a2112c2ceab8e13accd373005ef53ef5388588727baa99eef0ea
 
 RUN mkdir -p /baked \
