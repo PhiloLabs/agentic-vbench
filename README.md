@@ -1,31 +1,109 @@
-# agentic-vbench
+# AgenticVBench Pro
 
 <p align="center">
   <a href="https://agenticvbench.com/"><img src="https://img.shields.io/badge/🌐_Website-agenticvbench.com-green" alt="Website"></a>
-  <a href="https://arxiv.org/abs/2605.27705"><img src="https://img.shields.io/badge/📖_Paper-arXiv:2605.27705-b31b1b" alt="Paper"></a>
+  <a href="paper/agenticvbench-pro.pdf"><img src="https://img.shields.io/badge/📖_Paper-AgenticVBench_Pro-b31b1b" alt="AgenticVBench Pro paper"></a>
   <a href="https://agenticvbench.com/leaderboard"><img src="https://img.shields.io/badge/🏆_Leaderboard-Live-yellow" alt="Leaderboard"></a>
+  <a href="https://arxiv.org/abs/2605.27705"><img src="https://img.shields.io/badge/📖_AgenticVBench-arXiv:2605.27705-lightgrey" alt="AgenticVBench paper"></a>
 </p>
+
+**Can AI agents deliver real post-production jobs in professional apps?**
+
+**AgenticVBench Pro** has 53 complete post-production tasks from real productions. Agents work in CapCut, DaVinci Resolve, Premiere Pro and Kdenlive as computer-use agents, through the app's GUI plus a command line. Each task is graded against the edit the client released, with partial credit for each post-production skill: the untouched starter scores 0 and the released edit scores 1. In a blind study, professional editors rank agents the same way our graders do (Spearman 0.97).
 
 <p align="center">
-  <img src="asset/overall_fig.png" alt="AgenticVBench: four task families — Assembly, Repair, Sequencing, Repurpose" width="100%">
+  <img src="asset/pro/fig0_overview.png" alt="AgenticVBench Pro overview: inputs, agents, two outputs per task, grading against the released edit; 53 tasks by video type" width="100%">
 </p>
 
-**AgenticVBench** is a 100-task benchmark for evaluating AI agents on real-world video post-production workflows — **Assembly**, **Repair**, **Sequencing**, and **Repurpose**. Tasks are authored by 20 industry experts (avg. 6 years of professional experience) and scored on a 0–1 scale, mixing programmatic verifiers with rubric-based LLM judges.
-
-Built on [Harbor](https://www.harborframework.com/) — agent installation, sandboxed execution, concurrency, and trial scoring are handled for you.
+📖 Paper: [`paper/agenticvbench-pro.pdf`](paper/agenticvbench-pro.pdf)
 
 ---
 
 ## 🔥 News
 
-*   **`2026.12.07`** 🚀 **AgenticVBench Pro** is launched: 50 client-style post-production tasks in real editing apps (CapCut, Kdenlive, Premiere Pro, DaVinci Resolve) or with no app. See [`tasks/agentic_vbench_pro/README.md`](tasks/agentic_vbench_pro/README.md).
+*   **`2026.12.07`** 🚀 **AgenticVBench Pro** is launched: 53 client-style post-production tasks in real editing apps (CapCut, Kdenlive, Premiere Pro, DaVinci Resolve) or with no app. 5 of them are open-sourced in [`tasks/agentic_vbench_pro/`](tasks/agentic_vbench_pro/README.md).
 *   **`2026.09.25`** 📊 AgenticVBench is cited in the [Qwen3.8-Omni-Flash release](https://qwen.ai/blog?id=qwen3.8-omni-flash) from the Qwen team.
 *   **`2026.09.24`** 🎉 AgenticVBench has been accepted to **NeurIPS 2026**!
-*   **`2026.06.01`** 📖 Our paper is now public on [arXiv](https://arxiv.org/abs/2605.27705) — read the full description of the benchmark, task families, and verifier design.
+*   **`2026.06.01`** 📖 The AgenticVBench paper is public on [arXiv](https://arxiv.org/abs/2605.27705).
 
 ---
 
-## 📊 What's in the suite
+## 📊 The 53 tasks
+
+| Video type | Environment | Tasks | What the tasks ask for | Deadline (min) |
+|---|---|---:|---|---|
+| Creator and brand videos | CapCut | 5 | cuts on the beat, speed ramps, captions and graphics, a first-pass assembly | 80–100 |
+| | Resolve | 5 | cuts, a finish, an end-to-end teaser | 100–130 |
+| | Premiere Pro | 5 | a cut and four finishes: animated text, sound effects, the mix | 120 |
+| | Kdenlive | 5 | cuts and finishes, including a 12-minute documentary assembly | 65 |
+| Short films | Resolve | 15 | live action: scene editing, the mix, the color grade, a trailer, a revision from director's notes | 130–310 |
+| | Kdenlive | 6 | AI-generated: best take per shot, removing generation failures, pacing, music cues | 130 |
+| App-independent | CLI-only, video agents | 12 | ten creator and brand tasks and two short-film tasks, with ffmpeg, melt, HyperFrames and Python | 120–130 |
+
+- **Real productions.** Every task comes from a real professional production and is scored against the edit the client approved and released. The film tasks were built with their production teams.
+- **Professional apps.** Agents operate the apps through screenshots, mouse and keyboard. They may use a command line to check their work, but not to render video or write project files.
+- **Partial credit per skill.** Exact requirements (the brief's words, loudness targets, a locked cut left untouched) are checked directly. Judgment-heavy items, such as where a cut lands, earn partial credit for coming close. Every grader is validated before any agent runs, against the released edit, the untouched starter, and edits with deliberate flaws.
+
+---
+
+## 🏆 Results
+
+We evaluate 12 frontier coding agents, each in its native harness (Claude Code, Codex, Antigravity, Grok Build, Kimi Code, Muse Code, Mistral Vibe). On the app-independent tasks we also compare three video agents: Luma Agents, Runway Agent and Descript's Underlord.
+
+<p align="center">
+  <img src="asset/pro/fig1_categories.png" alt="Mean score per agent in each task category" width="100%">
+</p>
+
+- **Four agents deliver acceptable edits.** Fable 5.2, GPT-6.2 Astra, Sonnet 5.5 and Opus 5.5 return a render and a saved project on 97% of their app runs. The best agent still averages only 0.39 on creator and brand videos and 0.29 on short films, where the released edit scores 1.0.
+- **Agents complete the task but miss the craft.** The top four score well on what a brief can state and a meter can confirm (audio specifications, 0.85) and worst on where each cut lands (0.34). Told exactly what to cut, they score 0.79; choosing the cut themselves, 0.33.
+- **Agents measure their edit but cannot watch or hear it.** No harness we tested plays the edit back to the model. Adding a command line beside the app raises two of the three agents we ablated by about 0.1.
+- **Video-specific harnesses show no advantage yet.** On the 12 app-independent tasks, Luma Agents averages 0.31, Runway Agent 0.24 and Underlord 0.08, against 0.41 for the best coding agent.
+
+<p align="center">
+  <img src="asset/pro/fig18_craft_profile.png" alt="Mean check score by post-production skill" width="100%">
+</p>
+
+<p align="center">
+  <img src="asset/pro/fig21_pareto.png" alt="Cost per run against score" width="70%">
+</p>
+
+Model scores are on the [leaderboard](https://agenticvbench.com/leaderboard).
+
+---
+
+## 🚀 Run the open-sourced Pro tasks
+
+5 of the 53 tasks are open-sourced in [`tasks/agentic_vbench_pro/`](tasks/agentic_vbench_pro/README.md), with their data on [Hugging Face](https://huggingface.co/datasets/philo-labs/agentic-vbench-pro):
+
+| Task | App | Agent works in |
+|---|---|---|
+| `kdenlive-history-cold-open` | Kdenlive 26.08.1 | Linux container (Kdenlive on a virtual desktop) |
+| `noapp-studio-story-reel` | none (shell, ffmpeg) | Linux container |
+| `premiere-padel-club-recap` | Premiere Pro 26.x | your own machine, signed in |
+| `resolve-dinner-scene-cut` | DaVinci Resolve 21.0.x (free) | Windows GPU VM, or your own machine |
+| `resolve-kitchen-scene-fine-cut` | DaVinci Resolve 21.0.x (free) | Windows GPU VM, or your own machine |
+
+```bash
+git clone https://github.com/PhiloLabs/agentic-vbench.git && cd agentic-vbench
+curl -LsSf https://astral.sh/uv/install.sh | sh     # ./avb runs Harbor 0.28.0 through uvx
+uvx modal setup                                     # or use local Docker with -e docker
+
+./avb run kdenlive-history-cold-open -a claude-code -m anthropic/claude-opus-5-5
+./avb run kdenlive-history-cold-open -a oracle      # the reference solution; scores ~1.0
+./avb grade noapp-studio-story-reel path/to/deliverables/   # grade output made by anything
+```
+
+Keys, Windows/Premiere setup, results and calibration: [`tasks/agentic_vbench_pro/README.md`](tasks/agentic_vbench_pro/README.md). Runtime and grader contract: [`docs/PRO_RUNTIME.md`](docs/PRO_RUNTIME.md).
+
+---
+
+## 🎬 AgenticVBench (v1)
+
+<p align="center">
+  <img src="asset/overall_fig.png" alt="AgenticVBench: four task families — Assembly, Repair, Sequencing, Repurpose" width="100%">
+</p>
+
+[**AgenticVBench**](https://arxiv.org/abs/2605.27705) (NeurIPS 2026) is a 100-task benchmark for agents working in a command line on video post-production. Tasks are authored by 20 industry experts (avg. 6 years of professional experience) and scored 0–1 with programmatic verifiers and rubric-based LLM judges.
 
 | Family | Count | What the agent does |
 |---|---:|---|
@@ -34,15 +112,9 @@ Built on [Harbor](https://www.harborframework.com/) — agent installation, sand
 | `agentic_vbench_sequencing` | 28 | Re-order a set of shuffled clips into the correct narrative sequence. |
 | `agentic_vbench_repurpose` | 36 | Re-cut a long-form source video into a short vertical clip that satisfies a per-task creative brief. |
 
-The `repair`, `assembly`, and `sequencing` families score with deterministic per-family judges and ship a bundled **oracle solver** + **broken/random baseline** — by construction the oracle scores 1.0 and the baseline scores 0.0. See [`docs/VERIFIER_DESIGN.md`](docs/VERIFIER_DESIGN.md) for the per-family scoring math. The `repurpose` family uses a rubric-based LLM-as-judge against a per-task creative brief (deterministic format checks + Gemini/Opus content judges; same 0–1 reward shape) — running it requires both `GEMINI_API_KEY` and `ANTHROPIC_API_KEY` on the verifier side.
+`repair`, `assembly` and `sequencing` score with deterministic per-family judges and ship an **oracle solver** (scores 1.0) and a **broken baseline** (scores 0.0); see [`docs/VERIFIER_DESIGN.md`](docs/VERIFIER_DESIGN.md). `repurpose` uses a rubric-based LLM judge and needs `GEMINI_API_KEY` and `ANTHROPIC_API_KEY` on the verifier side.
 
-Typical model scores live on the [leaderboard](https://agenticvbench.com/leaderboard) — use it to gauge whether your run is in the expected range.
-
----
-
-## 🚀 Quick start
-
-### 1. Install
+### Install
 
 ```bash
 git clone https://github.com/PhiloLabs/agentic-vbench.git
@@ -51,105 +123,61 @@ cd agentic-vbench
 python3 -m venv .venv && .venv/bin/pip install --upgrade pip
 ```
 
-### 2. Run one task with an agent
+### Run one task
 
-Pick any agent supported by Harbor (`claude-code`, `codex`, `gemini-cli`, `opencode`, …), export the matching API key, and run via the `./avb` CLI (a thin wrapper that auto-injects per-agent + per-family env vars into `harbor run`):
+Any Harbor agent works (`claude-code`, `codex`, `gemini-cli`, `opencode`, …). `./avb` wraps `harbor run` and forwards the agent's and the family's keys:
 
 ```bash
-# Claude Code (Anthropic):
 export ANTHROPIC_API_KEY=...
 ./avb run exp-codec-restore-task01 -a claude-code -m anthropic/claude-sonnet-4-6
 
-# Codex (OpenAI):
-export OPENAI_API_KEY=...
-./avb run exp-codec-restore-task01 -a codex -m openai/gpt-5.5
-```
-
-For `agentic_vbench_repurpose` tasks the **verifier** additionally needs `GEMINI_API_KEY` (the rubric LLM judge uses Gemini for audio/video grading) — export it and `avb` will forward it via Harbor's `--ve` flag. Run `./avb tasks env <task>` to see what credentials a given task and agent combo need.
-
-**Bringing your own agent.** The four agents listed above are vendor-native Harbor agents that work against the task set out of the box. Custom agents — including open-source harnesses and proprietary stacks — plug into Harbor through a small adapter. See [Harbor's agents docs](https://www.harborframework.com/docs/agents) for the adapter contract.
-
-**Free smoke test (no agent API spend).** Every repair/assembly/sequencing task ships a bundled oracle solver. Use it to confirm the harness is wired up end-to-end:
-
-```bash
-./avb run exp-codec-restore-task01 -a oracle            # on Modal (the default executor)
+./avb run exp-codec-restore-task01 -a oracle            # free smoke test on Modal (the default executor)
 ./avb run exp-codec-restore-task01 -a oracle -e docker  # or on local Docker
-# reward.json → ≈ 1.0, ~30 s on a cached image, zero agent cost
 ```
 
-`./avb` runs every family on the Harbor version pinned in `scripts/install-harbor.sh` (0.28.0), via `uvx`, and defaults to `-e modal` (set `MODAL_TOKEN_ID` / `MODAL_TOKEN_SECRET`, or run `modal setup`).
+`./avb` runs every family on the Harbor version pinned in `scripts/install-harbor.sh` (0.28.0) via `uvx`, and defaults to `-e modal` (set `MODAL_TOKEN_ID` / `MODAL_TOKEN_SECRET`, or run `modal setup`). `./avb tasks env <task>` shows the keys a task and agent need. Custom agents plug in through a [Harbor adapter](https://www.harborframework.com/docs/agents).
 
-**Time + cost budget.** A real-agent rollout on Modal typically takes ~10 min per task wall clock. Cost depends entirely on agent + model — order-of-magnitude $0.10–$2 per task with mid-tier models, scaling linearly with the agent's token use. Plan accordingly for a 100-task sweep.
+A real-agent rollout on Modal takes about 10 min per task; cost is roughly $0.10–$2 per task with mid-tier models. Each task's brief is at `tasks/<family>/<task>/steps/solve/instruction.md`.
 
-**Here's what a task prompt actually looks like** (`exp-codec-restore-task01`):
+### Read the results
 
-> # Restore A Muffled Stretch Of Audio
->
-> I have a short mono speech recording at `/workspace/materials/noisy.wav`. For a stretch in it, the audio sounds muffled — like the high end has been chopped off and the voice lost its sparkle. The rest of the recording sounds clean and full.
->
-> Please restore the muffled stretch so it sounds as clear and full as the rest of the recording. Leave the already-clean parts unchanged.
->
-> ## What to deliver
-> - `/workspace/output/enhanced.wav` — 16-bit PCM mono at 16 kHz, same total length (sample count) as the input.
-
-Each task ships its own such brief at `tasks/<family>/<task>/steps/solve/instruction.md`.
-
-**Inspect the result.** Each trial drops these artifacts under `jobs/<job-name>/<trial-id>/`:
+Each trial writes to `jobs/<job-name>/<trial-id>/`:
 
 | File | What it is |
 |---|---|
 | `steps/solve/verifier/reward.json` | Final score, `{"reward": x}` (the only file Harbor parses). |
 | `steps/solve/verifier/details.json` | Per-metric breakdown from the verifier. |
-| `steps/solve/agent/trajectory.json` | Full event stream Harbor captured for the agent (tool calls, tool results, model messages, final output). |
-| `result.json` | Per-trial Harbor summary (timings, exit codes, exception info). |
-| `trial.log` | Combined stdout/stderr stream for the whole trial. |
+| `steps/solve/agent/trajectory.json` | The agent's full event stream. |
+| `result.json` | Per-trial Harbor summary (timings, exit codes, exceptions). |
+| `trial.log` | Combined stdout/stderr for the trial. |
+
+`./avb results show` prints rewards from the latest job. Run `./avb -h` for every subcommand.
+
+### Run a full family
 
 ```bash
-./avb results show          # rewards from the latest job
-cat jobs/<job-name>/*/steps/solve/verifier/reward.json
-# {"reward": 0.55}
-cat jobs/<job-name>/*/steps/solve/verifier/details.json
-# {"reward": 0.55, "details": {"reason": "ok", ...}}
-```
-
-While a trial is running, `./avb run` prints `tail -F jobs/<job>/*/trial.log` — copy that to watch progress in another shell.
-
-Run `./avb -h` to see every subcommand (`tasks list / check / env`, `run`, `rollout`, `results show`).
-
-### 3. Run a full family in parallel
-
-```bash
-export ANTHROPIC_API_KEY=...
-export MODAL_TOKEN_ID=... MODAL_TOKEN_SECRET=...
-
 ./avb rollout --family repair --agent claude-code --env modal --max-parallel 20
 ```
 
-Same pattern for the other families. Per-task rewards land in `logs/rollout-results.tsv`; full per-trial artifacts (agent trajectory, verifier breakdown) under `jobs/<job-name>/`.
+Per-task rewards land in `logs/rollout-results.tsv`.
 
----
+### Submit to the leaderboard
 
-## 🏆 Submitting to the leaderboard
+Run all 100 tasks, zip `jobs/`, and follow the submission flow at [agenticvbench.com](https://agenticvbench.com/). Reviewers check that every task has an intact trajectory and a score in `[0, 1]`, then publish to the [leaderboard](https://agenticvbench.com/leaderboard).
 
-Once you've run all 100 tasks, zip the `jobs/` directory (which contains the `reward.json` + `trajectory.json` + `result.json` per trial) and follow the submission flow at [agenticvbench.com](https://agenticvbench.com/) — that page has the email template + a Google Drive link prompt. Reviewers verify that every task in the suite has an intact trajectory and that scores fall in `[0, 1]`, then publish to the [leaderboard](https://agenticvbench.com/leaderboard).
+### Executors
 
----
-
-## ⚙️ Supported executors
-
-Any executor that [Harbor](https://www.harborframework.com/) supports works — pass `-e <executor>` to `harbor run` (or `./avb run`). Common picks:
+Any [Harbor](https://www.harborframework.com/) executor works: pass `-e <executor>`.
 
 | Executor | Use when | Required env |
 |---|---|---|
 | `docker` | Local sanity checks, single-task debugging | none |
-| `modal` | Large parallel runs across the suite | `MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET` |
-| `daytona` | Cloud sandboxes (alternative to Modal) | `DAYTONA_API_KEY` |
-| `e2b` | Sandbox-as-a-service for code execution | `E2B_API_KEY` |
+| `modal` | Large parallel runs | `MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET` |
+| `daytona` | Cloud sandboxes | `DAYTONA_API_KEY` |
+| `e2b` | Sandbox-as-a-service | `E2B_API_KEY` |
 | `runloop` | Long-running cloud workspaces | `RUNLOOP_API_KEY` |
 
-Plus `apple_container`, `gke`, `singularity`, `tensorlake`, and anything else Harbor adds — see Harbor's `--env` choices in `harbor run -h` for the live list.
-
-All task materials are hosted on Hugging Face under [`ameddserM/agentic_vbench_video_*`](https://huggingface.co/ameddserM) and baked into each task's Docker image at build time, so the same image runs on any executor without provider-specific configuration.
+Task materials are on Hugging Face under [`ameddserM/agentic_vbench_video_*`](https://huggingface.co/ameddserM) and baked into each task's Docker image, so the same image runs on any executor.
 
 ---
 
@@ -157,16 +185,14 @@ All task materials are hosted on Hugging Face under [`ameddserM/agentic_vbench_v
 
 ```
 agentic-vbench/
-├── tasks/                              # 100 Harbor task directories
-│   ├── agentic_vbench_repair/          # 18 repair tasks
-│   ├── agentic_vbench_assembly/        # 18 assembly tasks
-│   ├── agentic_vbench_sequencing/      # 28 sequencing tasks
-│   └── agentic_vbench_repurpose/       # 36 repurpose tasks
-├── scripts/
-│   ├── install-harbor.sh               # Harbor CLI pin
-│   ├── parallel_rollout.py             # batched rollout + reward collection
-│   ├── monitor_job.py                  # tail a running trial
-│   └── _task_paths.py                  # task-name → path resolver
-├── docs/VERIFIER_DESIGN.md             # per-family scoring math
+├── tasks/
+│   ├── agentic_vbench_pro/             # 5 open-sourced Pro tasks (of 53)
+│   ├── agentic_vbench_repair/          # 18 v1 repair tasks
+│   ├── agentic_vbench_assembly/        # 18 v1 assembly tasks
+│   ├── agentic_vbench_sequencing/      # 28 v1 sequencing tasks
+│   └── agentic_vbench_repurpose/       # 36 v1 repurpose tasks
+├── scripts/                            # ./avb, Harbor pin, rollout, Pro runtime (scripts/pro/)
+├── docs/                               # VERIFIER_DESIGN.md, PRO_RUNTIME.md, PRO_WINDOWS.md
+├── paper/                              # agenticvbench-pro.pdf, paper.pdf (v1)
 └── README.md, LICENSE, AGENTS.md
 ```
