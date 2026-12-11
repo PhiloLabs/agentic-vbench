@@ -57,7 +57,10 @@ def record(name, status, message):
 
 
 def read_reward(path):
-    return float(json.loads(Path(path).read_text())["reward"])
+    reward = float(json.loads(Path(path).read_text())["reward"])
+    if not 0 <= reward <= 1:
+        raise ValueError(f"reward must be in [0, 1], got {reward}")
+    return reward
 
 
 def probe_archive_or_direct(url):
