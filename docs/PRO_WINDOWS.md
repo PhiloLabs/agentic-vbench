@@ -170,9 +170,10 @@ inspection shell plus the `computer` tool. Every edit, save, export and render m
   `proc_watch.log`; the audit voids such a run (`shell_launch`).
 - Every agent must be able to see screenshots, look at the image files it makes and run its shell. When you add another
   agent harness, check all three before a batch (one short run that runs `hostname`, opens an image it did not make with
-  `view_image` or its own image tool, and takes a screenshot), and do not turn off a harness's own image tool. A harness's own
-  command sandbox may not work as the restricted agent user (example: a sandbox that creates a new desktop for each command
-  fails there with "CreateDesktop: Access is denied"); turn that sandbox off, since this sandbox restricts every agent.
+  `view_image` or its own image tool, and takes a screenshot), and do not turn off a harness's own image tool. A harness
+  whose command runner needs things a restricted, desktop-less user may not have can fail on every command (example: a runner
+  that creates a hidden desktop per command fails at low integrity with "CreateDesktop: Access is denied"); find that in the
+  check, not in the results.
 - The transcript is written by the runner, not the agent. The API key you pass is visible to the agent process (as with any
   agent CLI): use a dedicated key with a spend limit.
 
