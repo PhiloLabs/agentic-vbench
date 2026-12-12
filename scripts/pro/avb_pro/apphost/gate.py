@@ -7,6 +7,8 @@ The agent runs elsewhere (Harbor's operator container) and reaches this machine 
              folder; on a sandboxed machine lockdown.Watch ends any shell-like program started from the desktop
   shell      (sandboxed machines only) one PowerShell command as the restricted agent user (batch logon, session 0, no desktop,
              the sandbox's file and network rules), stdout + stderr returned; the helper verbs avbp-shot / avbp-relaunch work
+  view_image (sandboxed machines only) one image file the agent user can read (its frames, contact sheets, avbp-shot shots),
+             read AS that user and returned as an image (PNG, longest side <= VIEW_MAX_PX), so the agent can look at what it made
 
 The gate holds the screen-server token; the agent side gets only the gate token. The screen server's full API (run_command,
 file access, ...) is never reachable from the agent side.
@@ -18,6 +20,7 @@ HTTP (every request needs header X-AVB-Desktop-Token):
   GET  /v1/tools                        {"tools": ["computer", "shell"?]}
   POST /v1/computer  {action, coordinate, coordinate2, text, keys, scroll_amount}
   POST /v1/shell     {command, timeout_s}
+  POST /v1/view_image {path}
   -> {"content": [{"type": "text", "text": ...} | {"type": "image", "data": <base64 png>, "mimeType": "image/png"}]}
 Runs in the desktop session (it drives the screen through the screen server and, for the shell, registers the agent user's task:
 admin rights on a sandboxed machine)."""
@@ -28,6 +31,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 WIN = os.name == "nt"
 SHELL_MAX_S, OUT_MAX = 900, 60000
+VIEW_MAX_BYTES, VIEW_MAX_PX = 25 << 20, 1600
+IMG_MAGIC = (b"\x89PNG", b"\xff\xd8\xff", b"GIF8", b"BM", b"RIFF")
 
 
 class _Sink(io.StringIO):
@@ -73,7 +78,7 @@ def main():
         import lockdown   # anything shell-like started from the desktop (Explorer, a file dialog, the app) is ended and logged
         lockdown.Watch(rd, log).start()
         open(os.path.join(rd, "gate_sandbox.json"), "w").write(json.dumps({"work": sbx_run.work}))
-    tools = ["computer"] + (["shell"] if sbx_run else [])
+    tools = ["computer"] + (["shell", "view_image"] if sbx_run else [])
     shell_log = os.path.join(rd, "shell_calls.jsonl")
 
     def do_computer(args):
@@ -112,6 +117,39 @@ def main():
         if a.deadline_ts:
             tail += f"\n[~{max(0, (a.deadline_ts - time.time()) / 60):.0f} min left of your wall-clock budget]"
         return [{"type": "text", "text": body + tail}]
+
+    def do_view_image(args):
+        """read the file AS the agent user (its sandbox rules decide what it may open), check it is an image, return it as PNG"""
+        path = str(args.get("path") or "").strip()
+        if not path or "\n" in path or "\r" in path:
+            return [{"type": "text", "text": "[error] give one image file path"}]
+        q = path.replace("'", "''")
+        cmd = (f"$f = Get-Item -LiteralPath '{q}' -ea Stop; if ($f.Length -gt {VIEW_MAX_BYTES}) {{ 'TOO-LARGE ' + $f.Length; exit 3 }}; "
+               "[Convert]::ToBase64String([IO.File]::ReadAllBytes($f.FullName))")
+        raw, err = _Sink(), _Sink()
+        ps = ["powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command",
+              "$ErrorActionPreference='Stop'; $s = [Console]::In.ReadToEnd(); Invoke-Expression $s; if ($LASTEXITCODE) { exit $LASTEXITCODE }"]
+        with slock:
+            r = sbx_run.run_turn(ps, sbx_run.agent_env(), cmd, raw, err, time.time() + 120, 0)
+        o, e = raw.getvalue().strip(), err.getvalue().strip()
+        with open(shell_log, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "view_image": path, "rc": r.get("rc"), "bytes": len(o) * 3 // 4,
+                                "stderr": e[-2000:]}) + "\n")
+        if r.get("rc") or not o or o.startswith("TOO-LARGE"):
+            return [{"type": "text", "text": f"[cannot open {path}] " + (o if o.startswith("TOO-LARGE") else (e or "no output"))[:500]}]
+        try:
+            data = base64.b64decode(o)
+        except ValueError:
+            return [{"type": "text", "text": f"[cannot open {path}] not readable as a file"}]
+        if not data.startswith(IMG_MAGIC):
+            return [{"type": "text", "text": f"[cannot open {path}] not an image (png, jpg, gif, bmp, webp)"}]
+        from PIL import Image as PILImage
+        im = PILImage.open(io.BytesIO(data)); im.load()
+        w, h = im.size
+        if max(w, h) > VIEW_MAX_PX:
+            im = im.resize((max(1, w * VIEW_MAX_PX // max(w, h)), max(1, h * VIEW_MAX_PX // max(w, h))), PILImage.LANCZOS)
+        buf = io.BytesIO(); im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB").save(buf, "PNG")
+        return [{"type": "text", "text": f"{path} ({w}x{h})"}, {"type": "image", "data": base64.b64encode(buf.getvalue()).decode(), "mimeType": "image/png"}]
 
     class H(BaseHTTPRequestHandler):
         def log_message(self, *x):
@@ -153,6 +191,9 @@ def main():
                 if self.path == "/v1/shell" and sbx_run:
                     log(f"shell {str(args.get('command'))[:200]!r}")
                     return self._send(200, {"content": do_shell(args)})
+                if self.path == "/v1/view_image" and sbx_run:
+                    log(f"view_image {str(args.get('path'))[:200]!r}")
+                    return self._send(200, {"content": do_view_image(args)})
             except Exception as e:
                 log(f"ERR {self.path}: {type(e).__name__}: {e}")
                 return self._send(200, {"content": [{"type": "text", "text": f"[desktop error] {type(e).__name__}: {str(e)[:300]}"}]})

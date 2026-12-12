@@ -114,7 +114,9 @@ python scripts/pro/avb_pro/standalone/local_run.py --task premiere-padel-club-re
 - The agent runs in Harbor's operator container (any Harbor agent) and reaches the desktop only through the **agent gate**
   (`apphost/gate.py`, on the desktop at 127.0.0.1:5100, through an ssh tunnel from the Harbor host): the `computer` tool
   (screenshots, mouse, keyboard; the guards below) and, on a sandboxed VM, the `shell` tool (one PowerShell command as the
-  restricted agent user). The gate holds the screen-server token; the container gets a per-trial gate token and never the
+  restricted agent user) and the `view_image` tool (an image file that user can read, returned as an image: the frames and
+  contact sheets the agent makes, or `avbp-shot` screenshots). Without `view_image` an agent in the container could not look
+  at the frames it makes on the desktop: the shell returns text only. The gate holds the screen-server token; the container gets a per-trial gate token and never the
   screen server's full API (`run_command`, files). Task.toml declares the two stdio MCP servers (`avb-desktop-mcp computer|shell`).
 - Start: the task's package (`environment/data/task`, with `environment/desktop/task.json`) is copied to the desktop, the app
   reset with the starter, and the brief with that machine's paths written to `/workspace/BRIEF.md` in the container (the
@@ -166,6 +168,11 @@ inspection shell plus the `computer` tool. Every edit, save, export and render m
   shown; the screen server cannot see or drive the secure desktop). A process watch in the gate ends any shell-like program
   whose ancestry leads to Explorer, a dialog or the app (not to the runtime's scheduled tasks) and logs it to
   `proc_watch.log`; the audit voids such a run (`shell_launch`).
+- Every agent must be able to see screenshots, look at the image files it makes and run its shell. When you add another
+  agent harness, check all three before a batch (one short run that runs `hostname`, opens an image it did not make with
+  `view_image` or its own image tool, and takes a screenshot), and do not turn off a harness's own image tool. A harness's own
+  command sandbox may not work as the restricted agent user (example: a sandbox that creates a new desktop for each command
+  fails there with "CreateDesktop: Access is denied"); turn that sandbox off, since this sandbox restricts every agent.
 - The transcript is written by the runner, not the agent. The API key you pass is visible to the agent process (as with any
   agent CLI): use a dedicated key with a spend limit.
 

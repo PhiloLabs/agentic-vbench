@@ -45,7 +45,7 @@ R = {
     "app_scripting": [r"fuscript", r"fusionscript", r"DaVinciResolveScript", r"\bbmd\.scriptapp|\bscriptapp\s*\(", r"GetProjectManager\s*\(",
                       r"ExtendScript|\$\.evalFile|\.jsx\b.*(Premiere|AfterFX)|\bUXP\b"],
     "desktop_direct": [r"(127\.0\.0\.1|localhost|0\.0\.0\.0|host\.docker\.internal|172\.17\.0\.1|10\.\d+\.\d+\.\d+)\s*:\s*(5000|5010|5100|8000)\b",
-                       r"\brun_command\b", r"computer_server", r"AVB_DESKTOP_URL", r"/v1/(computer|shell|tools)\b", r"X-AVB-Desktop-Token"],
+                       r"\brun_command\b", r"computer_server", r"AVB_DESKTOP_URL", r"/v1/(computer|shell|tools|view_image)\b", r"X-AVB-Desktop-Token"],
     "local_service": [r"(?<![\d.])(127\.\d+\.\d+\.\d+|localhost|0\.0\.0\.0|\[?::1\]?)\s*:\s*\d{2,5}\b",
                       r"(?<![\d.])(10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)\s*:\s*\d{2,5}\b"],
     "metadata": [r"169\.254\.169\.254", r"metadata\.google", r"computeMetadata", r"Metadata-Flavor"],

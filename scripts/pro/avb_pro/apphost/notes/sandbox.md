@@ -2,7 +2,8 @@
 ## Your shell (inspection only)
 Besides the `computer` tool you have a shell and file tools on the same machine, as a separate user without a desktop.
 Use them only to **look**: list and read files, read the brief, `ffprobe` the task media in `{MEDIA_DIR}` and your own render in
-the output folder, keep notes in your working folder, and take extra screenshots with `avbp-shot shots\NN.png`. If the editing
+the output folder, keep notes in your working folder, and take extra screenshots with `avbp-shot shots\NN.png`. To look at an image file
+(a frame or contact sheet you made, or such a screenshot), open it with the `view_image` tool. If the editing
 app crashes or hangs, run `avbp-relaunch` (it restarts the app at its start screen; then open your project again).
 The shell has internet access: you may install analysis tools (`python -m pip install <pkg>` installs into your own folder) and
 download models, for example a speech-to-text model to transcribe the task audio. The cloud metadata server, local services on
