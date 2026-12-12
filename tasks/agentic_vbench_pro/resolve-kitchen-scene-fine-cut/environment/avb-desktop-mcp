@@ -2,7 +2,8 @@
 """avb-desktop-mcp computer|shell -- the operator container's stdio MCP servers for a desktop task (Harbor `windows-vm` /
 `local-desktop`). Each one forwards its tool to the desktop's agent gate (scripts/pro/avb_pro/apphost/gate.py) at
 $AVB_DESKTOP_URL with $AVB_DESKTOP_TOKEN (set by the environment). The gate is the only route to the desktop: screen, mouse
-and keyboard (`computer`) and, on a sandboxed desktop, an inspection shell as a restricted user (`shell`). It never exposes the
+and keyboard (`computer`) and, on a sandboxed desktop, an inspection shell as a restricted user (`shell`) plus `view_image`
+(look at an image file that user can read). It never exposes the
 screen server or its token.
 
 Canonical copy: scripts/pro/avb_pro/desktop_mcp.py; each desktop task's environment/ holds a copy for its operator image
@@ -63,6 +64,13 @@ def shell(command: str, timeout_s: int = 300) -> list:
     return unpack(call("/v1/shell", dict(command=command, timeout_s=timeout_s), timeout=max(60, min(900, int(timeout_s))) + 120))
 
 
+def view_image(path: str) -> list:
+    """Look at an image file on the desktop machine (png, jpg, gif, bmp, webp): a frame or contact sheet you made with the shell,
+    or a screenshot saved with `avbp-shot`. Opened as the same restricted user as the shell. Returns the image (longest side at
+    most 1600 px)."""
+    return unpack(call("/v1/view_image", dict(path=path), timeout=240))
+
+
 def main():
     which = (sys.argv[1:] or ["computer"])[0]
     if not URL or not TOKEN:   # fail loudly: an agent without its desktop must not look like an agent that did nothing
@@ -76,6 +84,8 @@ def main():
         have = (call("/v1/tools", timeout=30) or {}).get("tools") or []
         if "shell" in have:
             mcp.tool()(shell)
+        if "view_image" in have:
+            mcp.tool()(view_image)
     else:
         sys.exit("usage: avb-desktop-mcp computer|shell")
     mcp.run()
