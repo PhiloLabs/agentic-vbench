@@ -141,10 +141,14 @@ def main():
             data = base64.b64decode(o)
         except ValueError:
             return [{"type": "text", "text": f"[cannot open {path}] not readable as a file"}]
-        if not data.startswith(IMG_MAGIC):
-            return [{"type": "text", "text": f"[cannot open {path}] not an image (png, jpg, gif, bmp, webp)"}]
+        bad = [{"type": "text", "text": f"[cannot open {path}] not an image (png, jpg, gif, bmp, webp)"}]
+        if not data.startswith(IMG_MAGIC) or (data.startswith(b"RIFF") and data[8:12] != b"WEBP"):   # RIFF: webp only, not wav/avi
+            return bad
         from PIL import Image as PILImage
-        im = PILImage.open(io.BytesIO(data)); im.load()
+        try:
+            im = PILImage.open(io.BytesIO(data)); im.load()
+        except Exception:   # a damaged or truncated file, or one too large to decode safely
+            return bad
         w, h = im.size
         if max(w, h) > VIEW_MAX_PX:
             im = im.resize((max(1, w * VIEW_MAX_PX // max(w, h)), max(1, h * VIEW_MAX_PX // max(w, h))), PILImage.LANCZOS)
