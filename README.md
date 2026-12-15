@@ -2,20 +2,20 @@
 
 <p align="center">
   <a href="https://agenticvbench.com/"><img src="https://img.shields.io/badge/🌐_Website-agenticvbench.com-green" alt="Website"></a>
-  <a href="paper/agenticvbench-pro.pdf"><img src="https://img.shields.io/badge/📖_Paper-AgenticVBench_Pro-b31b1b" alt="AgenticVBench Pro paper"></a>
+  <a href="https://arxiv.org/abs/2612.14340"><img src="https://img.shields.io/badge/📖_Paper-arXiv:2612.14340-b31b1b" alt="AgenticVBench Pro paper"></a>
   <a href="https://agenticvbench.com/leaderboard"><img src="https://img.shields.io/badge/🏆_Leaderboard-Live-yellow" alt="Leaderboard"></a>
   <a href="https://arxiv.org/abs/2605.27705"><img src="https://img.shields.io/badge/📖_AgenticVBench-arXiv:2605.27705-lightgrey" alt="AgenticVBench paper"></a>
 </p>
 
 **Can AI agents deliver real post-production jobs in professional apps?**
 
-**AgenticVBench Pro** has 53 complete post-production tasks from real productions. Agents work in CapCut, DaVinci Resolve, Premiere Pro and Kdenlive as computer-use agents, through the app's GUI plus a command line. Each task is graded against the edit the client released, with partial credit for each post-production skill: the untouched starter scores 0 and the released edit scores 1. In a blind study, professional editors rank agents the same way our graders do (Spearman 0.97).
+**AgenticVBench Pro** is a video editing and post-production benchmark for AI agents, with 53 complete tasks from real productions. Agents work in CapCut, DaVinci Resolve, Premiere Pro and Kdenlive as computer-use agents, through the app's GUI plus a command line. Each task is graded against the edit the client released, with partial credit for each post-production skill: the untouched starter scores 0 and the released edit scores 1. In a blind study, professional editors rank agents the same way our graders do (Spearman 0.97).
 
 <p align="center">
   <img src="asset/pro/fig0_overview.png" alt="AgenticVBench Pro overview: inputs, agents, two outputs per task, grading against the released edit; 53 tasks by video type" width="100%">
 </p>
 
-📖 Paper: [`paper/agenticvbench-pro.pdf`](paper/agenticvbench-pro.pdf)
+📖 Paper: [arXiv:2612.14340](https://arxiv.org/abs/2612.14340) ([PDF](paper/agenticvbench-pro.pdf))
 
 ---
 
@@ -67,7 +67,7 @@ We evaluate 12 frontier coding agents, each in its native harness (Claude Code, 
   <img src="asset/pro/fig21_pareto.png" alt="Cost per run against score" width="70%">
 </p>
 
-Model scores are on the [leaderboard](https://agenticvbench.com/leaderboard).
+These results are from the paper. The [leaderboard](https://agenticvbench.com/leaderboard) has newer agents, including GPT-6.3 Astra.
 
 ---
 
@@ -103,7 +103,7 @@ Keys, Windows/Premiere setup, results and calibration: [`tasks/agentic_vbench_pr
   <img src="asset/overall_fig.png" alt="AgenticVBench: four task families — Assembly, Repair, Sequencing, Repurpose" width="100%">
 </p>
 
-[**AgenticVBench**](https://arxiv.org/abs/2605.27705) (NeurIPS 2026) is a 100-task benchmark for agents working in a command line on video post-production. Tasks are authored by 20 industry experts (avg. 6 years of professional experience) and scored 0–1 with programmatic verifiers and rubric-based LLM judges.
+[**AgenticVBench**](https://arxiv.org/abs/2605.27705) (NeurIPS 2026) is a 100-task video production benchmark for AI agents working in a command line. Tasks are authored by 20 industry experts (avg. 6 years of professional experience) and scored 0–1 with programmatic verifiers and rubric-based LLM judges.
 
 | Family | Count | What the agent does |
 |---|---:|---|
