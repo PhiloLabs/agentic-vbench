@@ -6,7 +6,7 @@ Validates the three things every task in this area must satisfy:
   1. INPUT VIDEO   reachable + downloadable, length 10-300 min, height >= 720p.
   2. ROLLOUT       a strong agent's run took > 50 tool-call turns (long-horizon).
   3. CALIBRATION   oracle reward == 1.0, null/empty baseline <= 0.10, strong
-                   agent reward < 0.50.
+                   agent reward < 0.10.
 
 Each check runs only if you give it the inputs; skipped checks are reported. Exit
 status is non-zero if any provided check FAILS, so it drops into CI.
@@ -14,11 +14,11 @@ status is non-zero if any provided check FAILS, so it drops into CI.
 Examples
 --------
   # video only (needs ffprobe on PATH; yt-dlp for YouTube links)
-  python tools/check_task.py --video-url "https://archive.org/download/.../game.mp4"
+  python scripts/understanding/check_task.py --video-url "https://archive.org/download/.../game.mp4"
 
   # full check after a run
-  python tools/check_task.py \
-      --task-dir tasks/agentic_vbench_sports/gsw-cle-2018-finals-g4-boxscore \
+  python scripts/understanding/check_task.py \
+      --task-dir tasks/agentic_vbench_understanding/gsw-cle-2018-finals-g4-three-point-timeline \
       --video-url "https://..." \
       --oracle-reward jobs/<job>/reward.json \
       --baseline-reward jobs/<empty>/reward.json \
@@ -137,7 +137,7 @@ def check_calibration(oracle, baseline, agent):
             record(f"strong agent < {AGENT_MAX}", "PASS" if r < AGENT_MAX else "FAIL",
                    f"reward = {r} (need < {AGENT_MAX})")
         except Exception as exc:  # noqa: BLE001
-            record("strong agent < 0.5", "FAIL", f"unreadable: {exc}")
+            record(f"strong agent < {AGENT_MAX}", "FAIL", f"unreadable: {exc}")
 
 
 def check_rollout(turns):

@@ -7,7 +7,7 @@ read_when: Authoring a task. Copy this file into your task folder and fill every
 # Task Spec Card
 
 Copy this file into your task folder as `SPEC.md` and fill in every field. A reviewer
-checks the card against the task; the checker (`tools/check_task.py`) verifies the
+checks the card against the task; the checker (`scripts/understanding/check_task.py`) verifies the
 measurable parts. A task with an incomplete card does not enter review.
 
 The card exists because "a good task" is easy to claim and hard to check. Each field
