@@ -66,6 +66,15 @@ def _score_max(item: dict, passed: bool) -> tuple[int, int]:
     return (w if passed else 0), 0
 
 
+def _p0_item_pass(item: dict, check_ok: bool) -> bool:
+    """Map a Pillar-0 check result (True = output is clean) onto rubric pass
+    semantics. A negative-weight violation item passes when the violation is
+    present, so a clean result must not fire the penalty."""
+    if item["weight"] < 0 and not item.get("narrative_essential"):
+        return not check_ok
+    return check_ok
+
+
 def _violation_framing(item: dict) -> str:
     if item["weight"] >= 0 or item.get("narrative_essential"):
         return ""
@@ -240,6 +249,8 @@ def _check_duration(dur, source_dur=None, item: dict | None = None):
         return 58.0 <= dur <= 62.0, f"{dur:.2f}s"
     text = ((item.get("criterion", "") or "") + " " +
             (item.get("check", "") or "")).lower()
+    # Drop clock-time glosses such as "226 s (3:46)" so they don't split the range.
+    text = re.sub(r"\(\s*\d+:\d{2}\s*\)", "", text)
     # 1a) Two-unit range: "between 206.0 seconds and 228.0 seconds" / "206 s to 228 s"
     #     (handles the case where the unit word appears after BOTH numbers, not just the second)
     rng = re.search(r"(\d+(?:\.\d+)?)\s*(?:s\b|sec\b|seconds?\b)\s*(?:[–-]|\s+and\s+|\s+to\s+)\s*(\d+(?:\.\d+)?)\s*(?:s\b|sec|seconds)", text)
@@ -271,6 +282,12 @@ def _check_duration(dur, source_dur=None, item: dict | None = None):
         target = max(plausible)
         tol = 2.0  # default ±2s when only a target is stated
         return abs(dur - target) <= tol, f"{dur:.2f}s (target {target}±{tol}s)"
+    # 4) Unitless bounds: "pass if 234.2 ≤ duration_seconds ≤ 258.8"
+    ineq = re.search(r"(\d+(?:\.\d+)?)\s*(?:≤|<=)\s*(?:duration\w*|d)\s*(?:≤|<=)\s*(\d+(?:\.\d+)?)", text)
+    if ineq:
+        lo, hi = float(ineq.group(1)), float(ineq.group(2))
+        if 1 < lo < hi < 600:
+            return lo <= dur <= hi, f"{dur:.2f}s (target {lo}-{hi}s)"
     # Fall back to legacy 60s default
     return 58.0 <= dur <= 62.0, f"{dur:.2f}s"
 
@@ -335,6 +352,12 @@ def _check_resolution(vstream, item: dict | None = None):
             return w > h, f"{w}x{h} AR={w/h:.2f} (landscape={w>h})"
         if "portrait" in text_lc and w > 0 and h > 0:
             return h > w, f"{w}x{h} AR={w/h:.2f} (portrait={h>w})"
+        # Named ratio: "Display aspect ratio is 16:9"
+        named = re.search(r"\b(\d{1,2})\s*:\s*(\d{1,2})\b", text)
+        if named and w > 0 and h > 0 and int(named.group(2)) > 0:
+            target_ar = int(named.group(1)) / int(named.group(2))
+            ok = abs(w / h - target_ar) <= 0.02 and sar_square
+            return ok, f"{w}x{h} AR={w/h:.4f} sar={sar} (target {named.group(1)}:{named.group(2)})"
     return (w, h) == (1920, 1080) and sar_square, f"{w}x{h} sar={sar}"
 
 
@@ -402,6 +425,12 @@ def _check_fps(vstream, item: dict | None = None):
             lo, hi = float(rng.group(1)), float(rng.group(2))
             if 5 < lo < 240 and 5 < hi < 240:
                 return lo <= fps <= hi, f"{fps:.3f}fps (target {lo}-{hi})"
+        # Lower bound: "at least 24 fps" / "avg_frame_rate ≥ 24". NTSC rates
+        # (24000/1001) count as their nominal integer rate.
+        floor = re.search(r"(?:at least|≥|>=)\s*(\d+(?:\.\d+)?)", text)
+        if floor and 5 < float(floor.group(1)) < 240:
+            lo = float(floor.group(1))
+            return fps >= lo * 1000 / 1001 - 1e-6, f"{fps:.3f}fps (target ≥ {lo})"
         # Otherwise: collect ALL fps targets from criterion text. Two patterns:
         #   (a) per-number "<X> fps" mentions: "24 fps or 25 fps"
         #   (b) shared-suffix list inside braces/brackets/parens with ≥2
@@ -526,7 +555,8 @@ def infer_format_check(item: dict) -> str:
     if "AUDIO-PRESENT" in iid or "AUDIO_PRESENT" in iid: return "audio_present"
     if any(t in iid for t in ("AUD-NONSILENT", "AUDIO-NONSILENT", "NONSILENT", "NON-SILENT")): return "audio_nonsilent"
     if any(t in blob for t in ("aud-nonsilent", "audio-nonsilent", "non-silent", "non silent", "nonsilent")) or \
-       ("audio is non-silent" in blob) or ("rms" in blob and "dbfs" in blob):
+       ("audio is non-silent" in blob) or ("rms" in blob and "dbfs" in blob) or \
+       ("audible" in blob and "dbfs" in blob):
         return "audio_nonsilent"
     if "VO-WORDCOUNT" in iid or "VO_WORDCOUNT" in iid:   return "vo_wordcount"
     if "VO-PRESENT"   in iid or "VO_PRESENT"   in iid:   return "vo_present"
@@ -559,13 +589,14 @@ def infer_format_check(item: dict) -> str:
         return "duration"
     if "frame rate" in blob or "framerate" in blob or "r_frame_rate" in blob or re.search(r"\d+(?:\.\d+)?\s*fps", blob):
         return "fps"
-    if "resolution" in blob or re.search(r"\d{3,4}\s*[x×]\s*\d{3,4}", blob) or "wide by" in blob or "wide × " in blob or "wide x " in blob:
+    if "resolution" in blob or re.search(r"\d{3,4}\s*[x×]\s*\d{3,4}", blob) or "wide by" in blob or "wide × " in blob or "wide x " in blob \
+       or "aspect ratio" in blob or "aspect_ratio" in blob:
         return "resolution"
     if ("h.264" in blob and "codec" in blob) or ("h264" in blob and "codec" in blob):
         return "video_codec"
     if ("aac" in blob and "codec" in blob):
         return "audio_codec"
-    if "container" in blob and "mp4" in blob:
+    if ("container" in blob and "mp4" in blob) or "playable mp4" in blob:
         return "container"
     if "lufs" in blob or "loudness" in blob:
         return "loudness"
@@ -579,6 +610,8 @@ def infer_format_check(item: dict) -> str:
         return "titlecard"
     if "source-derived footage" in blob or "content density" in blob:
         return "content_density"
+    if "black-leader" in blob or "solid-color pad" in blob:
+        return "leading_black"
     if "black frame" in blob or "black frames" in blob or "blank frame" in blob or "blank frames" in blob or "blackdetect" in blob:
         return "black_frames"
     if "scene cut" in blob or "shot cut" in blob or "scenedetect" in blob:
@@ -604,9 +637,20 @@ def _check_audio_present(astream):
     return bool(astream), "audio stream present" if astream else "no audio stream"
 
 
+def _parse_clock_window(text: str) -> tuple[float, float] | None:
+    """Parse an "M:SS-M:SS" / "between M:SS and M:SS" window into seconds."""
+    m = re.search(r"(\d+):(\d{2})\s*(?:[–-]|\s+and\s+|\s+to\s+)\s*(\d+):(\d{2})", text)
+    if not m:
+        return None
+    start = int(m.group(1)) * 60 + int(m.group(2))
+    end = int(m.group(3)) * 60 + int(m.group(4))
+    return (float(start), float(end)) if end > start else None
+
+
 def _check_audio_nonsilent(repurpose_path: str, item: dict | None = None):
     """librosa RMS check that audio body is not silent.
     Default: mean RMS over the body (5–55 s clipped to runtime) > −50 dBFS.
+    A window stated in the item ("over 0:05-3:40") replaces the default body.
     """
     try:
         y, sr = librosa.load(repurpose_path, sr=16000, mono=True)
@@ -617,6 +661,10 @@ def _check_audio_nonsilent(repurpose_path: str, item: dict | None = None):
     dur = len(y) / sr
     a = int(min(5, dur * 0.1) * sr)
     b = int(min(55, dur - 5) * sr) if dur > 10 else len(y)
+    window = _parse_clock_window(((item or {}).get("criterion", "") or "") + " " +
+                                 ((item or {}).get("check", "") or ""))
+    if window:
+        a, b = int(window[0] * sr), int(min(window[1], dur) * sr)
     body = y[a:b] if b > a else y
     if len(body) < sr // 2:
         body = y
@@ -696,7 +744,12 @@ def _check_content_density(repurpose_path, title_keywords):
 
 
 def _check_black_frames(repurpose_path: str, item: dict | None = None):
-    """Detect unintended black/blank frame runs with ffmpeg blackdetect."""
+    """Detect unintended black/blank frame runs with ffmpeg blackdetect.
+
+    Returns True when the cut is clean. Honors a `blackdetect=d=..:pix_th=..`
+    spec, an "M:SS-M:SS" window, and a "sums `black_duration` ... > X s"
+    cumulative limit when the item states them.
+    """
     text = ""
     if item:
         text = ((item.get("criterion", "") or "") + " " + (item.get("check", "") or "")).lower()
@@ -704,13 +757,37 @@ def _check_black_frames(repurpose_path: str, item: dict | None = None):
     m = re.search(r"(\d+(?:\.\d+)?)\s*(?:s|sec|seconds?)\s+or\s+longer", text)
     if m:
         threshold = float(m.group(1))
+    m = re.search(r"blackdetect=d=(\d+(?:\.\d+)?)", text)
+    if m:
+        threshold = float(m.group(1))
+    m = re.search(r"pix_th=(\d+(?:\.\d+)?)", text)
+    pix_th = float(m.group(1)) if m else 0.10
+    window = _parse_clock_window(text)
+    seek = ["-ss", f"{window[0]:.3f}", "-to", f"{window[1]:.3f}"] if window else []
     r = subprocess.run(
-        ["ffmpeg", "-hide_banner", "-nostats", "-i", repurpose_path,
-         "-vf", f"blackdetect=d={threshold}:pic_th=0.98:pix_th=0.10",
+        ["ffmpeg", "-hide_banner", "-nostats", *seek, "-i", repurpose_path,
+         "-vf", f"blackdetect=d={threshold}:pic_th=0.98:pix_th={pix_th}",
          "-an", "-f", "null", "-"],
         capture_output=True, text=True)
     hits = [line for line in r.stderr.splitlines() if "black_start:" in line]
+    cumulative = re.search(r"sums?\b.*?>\s*(\d+(?:\.\d+)?)\s*s", text)
+    if cumulative:
+        limit = float(cumulative.group(1))
+        total = sum(float(x) for x in re.findall(r"black_duration:\s*(\d+(?:\.\d+)?)", r.stderr))
+        return total <= limit, f"{total:.2f}s cumulative black (limit {limit}s)"
     return not hits, "no blackdetect hits" if not hits else hits[0][:180]
+
+
+def _check_leading_black(repurpose_path: str):
+    """Opening frames carry content: mean luma > 15 (0-255) at ≥ 2 of t=0.0/0.1/0.3 s."""
+    lit = 0
+    means = []
+    for t in (0.0, 0.1, 0.3):
+        f = extract_frame_at(repurpose_path, t)
+        mean = float(np.asarray(f.convert("L")).mean()) if f is not None else 0.0
+        means.append(round(mean, 1))
+        lit += mean > 15
+    return lit >= 2, f"opening mean luma {means} (need > 15 at ≥ 2 of 3)"
 
 
 def score_pillar_0(repurpose_path: str, source_path: str,
@@ -775,6 +852,8 @@ def score_pillar_0(repurpose_path: str, source_path: str,
             passed, note = _check_content_density(repurpose_path, title_keywords)
         elif kind == "black_frames":
             passed, note = _check_black_frames(repurpose_path, item=it)
+        elif kind == "leading_black":
+            passed, note = _check_leading_black(repurpose_path)
         elif kind == "cut_count":
             try:
                 cuts = scene_cut_times(repurpose_path)
@@ -787,7 +866,8 @@ def score_pillar_0(repurpose_path: str, source_path: str,
             # Could not infer a check — escalate to VLM judge rather than silent fail.
             passed, note = False, f"no deterministic check wired for {iid} ({it.get('criterion','')[:80]})"
 
-        sc, mx = _score_max(it, bool(passed))
+        passed = _p0_item_pass(it, bool(passed))
+        sc, mx = _score_max(it, passed)
         result["items"][iid] = {
             "pass": bool(passed),
             "score": sc,
