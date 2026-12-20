@@ -19,7 +19,7 @@ Thanks for your interest. This repo is the source of truth for the **AgenticVBen
    cd agentic-vbench
    git checkout -b fix/short-description
    ```
-3. Install Harbor (see the `README.md` Quick start).
+3. Install Harbor (see [`docs/V1.md`](docs/V1.md#install)).
 4. Make the change. Sanity-check with the free oracle smoke before opening a PR:
    ```bash
    ./avb run <some-task> -a oracle -e docker
