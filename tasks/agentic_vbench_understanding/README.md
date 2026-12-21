@@ -12,7 +12,7 @@ unambiguous question, and grades the answer with deterministic code. The answer 
 count, an event, a time span, a yes/no — so scoring is clean and the task resists
 contamination.
 
-## Hard requirements (enforced by `tools/check_task.py`)
+## Hard requirements (enforced by `scripts/understanding/check_task.py`)
 
 Every task in this family must satisfy all of these, and ships a filled-in **Spec
 Card** (`TASK_SPEC.md`; copy it into your task folder as `SPEC.md`) stating each
