@@ -56,7 +56,7 @@ MODEL_PREFIX_ENV = {
 # Per-family: which env var Harbor needs `--ve` to inject for the verifier.
 # repurpose runs a Gemini-based rubric judge; others use deterministic CPU code.
 FAMILY_VERIFIER_ENV = {
-    "agentic_vbench_repurpose": ["GEMINI_API_KEY"],
+    "agentic_vbench_repurpose": ["GEMINI_API_KEY", "ANTHROPIC_API_KEY"],
     "agentic_vbench_pro":       ["GEMINI_API_KEY"],
 }
 
